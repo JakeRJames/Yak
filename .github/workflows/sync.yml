@@ -2,7 +2,7 @@ name: Deploy YAK sync
 on:
   push:
     branches: [dev, main]
-    paths: ['worker/**', '.github/workflows/sync.yml', 'index.html', 'sw.js', 'manifest.webmanifest']
+    paths: ['worker/**', '.github/workflows/sync.yml', 'index.html', 'sw.js', 'manifest.webmanifest', 'tools/release.py']
   workflow_dispatch:
 permissions:
   contents: write
@@ -13,6 +13,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Check the release is complete (versions match, sw.js not empty)
+        run: python3 tools/release.py check
       - uses: actions/setup-node@v4
         with:
           node-version: 22
