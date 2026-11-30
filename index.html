@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>YAK – Ethereal 1.5.2</title>
-<meta name="version" content="5.5.2">
-<meta name="release" content="Ethereal 1.5.2">
+<title>YAK – Ethereal 1.5.3</title>
+<meta name="version" content="5.5.3">
+<meta name="release" content="Ethereal 1.5.3">
 <meta name="apple-mobile-web-app-title" content="YAK"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#262624"><script>try{var t=localStorage.getItem("yak.theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -362,9 +362,10 @@ details.fold table{border:0;border-radius:0;border-top:1px solid var(--line)}
 <div class="tour" id="tour" hidden role="dialog" aria-modal="true" aria-label="Welcome tour"></div>
 <input id="imp" type="file" accept=".json,application/json" class="hide" onchange="doImport(this)">
 <script>
-const VERSION='5.5.2',REL='Ethereal 1.5.2'; // VERSION is the number YAK uses to check for updates and stamp files. REL is the release name people see: dev builds are Ethereal 0.1.0, main starts at Ethereal 1.0.0, then 1.0.1 for fixes and 1.1.0 for features.
+const VERSION='5.5.3',REL='Ethereal 1.5.3'; // VERSION is the number YAK uses to check for updates and stamp files. REL is the release name people see: dev builds are Ethereal 0.1.0, main starts at Ethereal 1.0.0, then 1.0.1 for fixes and 1.1.0 for features.
 // Versioning: MAJOR = breaking changes to saved data or layout, MINOR = new features, PATCH = fixes and tweaks. Add newest entry first, with at most three short bullet points (n).
 const CHANGELOG=[
+{v:'5.5.3',r:'Ethereal 1.5.3',d:'30 Nov 2026',n:['A damaged backup file is now refused with the reason, and can no longer replace your data','If saved data is ever damaged, YAK offers to restore a backup or start fresh instead of not opening']},
 {v:'5.5.2',r:'Ethereal 1.5.2',d:'29 Nov 2026',n:['Behind the scenes: automated tests now check every update before it goes out']},
 {v:'5.5.1',r:'Ethereal 1.5.1',d:'29 Nov 2026',n:['Behind the scenes: every release is now checked so a half-finished update cannot go out']},
 {v:'5.5.0',r:'Ethereal 1.5.0',d:'23 Nov 2026',n:['New This month strip on Home: what is left to pay and the next bill leaving','At a glance now only shows what the chart below does not, so no figure appears twice','House bills and Personal bills are called the same thing everywhere']},
@@ -456,9 +457,11 @@ me:{salary:0,spend:0,fromAcct:null,bills:[
 {n:'Phone Bill (Combined)',a:0},{n:'Apple Music',a:0},{n:'Gym Membership',a:0},{n:'Ring Plan',a:0},
 {n:'Uber One',a:0},{n:'Car',a:0},{n:'Car Insurance',a:0},{n:'Gap Insurance',a:0},{n:'Road Tax',a:0},
 {n:'iCloud Storage',a:0},{n:'Fuel',a:0},{n:'Personal Trainer',a:0},{n:'Xbox Game Pass',a:0}]}};
+const MKEY=/^\d{4}-\d{2}$/,TABS=['dash','home','me','pay','fc','hist','sim','log','help'];
 let S;
-let HAD=false;
-try{const raw=localStorage.getItem(KEY);HAD=!!raw;S=JSON.parse(raw)||structuredClone(seed)}catch(e){S=structuredClone(seed)}
+let HAD=false,RAW0=null,BROKEN=null; // BROKEN: saved data YAK could not read. It is left untouched until the person chooses what to do (recScreen)
+try{RAW0=localStorage.getItem(KEY)}catch(e){}HAD=!!RAW0;
+try{const d=JSON.parse(RAW0);S=d?cleanData(d):structuredClone(seed)}catch(e){BROKEN={why:e instanceof SyntaxError?'The saved data is not readable.':e.message};S=structuredClone(seed)}
 S.fc=S.fc||{};S.fcStart=S.fcStart||0;
 let M={dirty:false,last:null,lastOpen:null,fresh:false,src:null};
 try{M=Object.assign(M,JSON.parse(localStorage.getItem('budgit.meta')))}catch(e){}
@@ -502,6 +505,41 @@ function iso(){return new Date().toISOString()}
 function dd(i){return i?new Date(i).toLocaleDateString('en-GB',{dateStyle:'medium'}):'-'}
 function ut(path){return `<small class="ut">Updated ${dd((S.upd||{})[path])}</small>`}
 const SCALARS=['home.people','home.rentTotal','home.budget','home.months','me.salary','me.spend','fcStart'];
+/* Ethereal 1.5.3: check data before YAK uses it, both what is saved on this device and any file being imported.
+   Fixes what it safely can (numbers saved as text, a missing list, an unknown tab) and refuses anything else, naming the problem,
+   so a damaged file can never replace good data or stop YAK opening. */
+function cleanData(d){const bad=t=>{throw new Error(t)},obj=x=>!!x&&typeof x==='object'&&!Array.isArray(x),str=x=>x===undefined||x===null?'':String(x),
+  num=(x,w)=>{if(x===undefined||x===null||x==='')return 0;const v=typeof x==='number'?x:Number(String(x).replace(/[£,\s]/g,''));if(!Number.isFinite(v))bad(w+' is not a number ("'+String(x).slice(0,20)+'").');return v},
+  bills=(a,w,house)=>{if(a===undefined)return[];if(!Array.isArray(a))bad('The '+w+' bills are damaged.');return a.map((b,i)=>{if(!obj(b))bad('Bill '+(i+1)+' in '+w+' bills is damaged.');const n=str(b.n).trim()||'Bill',o=Object.assign({},b,{n,a:num(b.a,'The amount for '+n),d:str(b.d)});if(house)o.t=b.t==='each'?'each':'split';return o})},
+  months=(m,w,f)=>{if(m===undefined||m===null)return{};if(!obj(m))bad(w+' is damaged.');const o={};for(const k in m)if(MKEY.test(k)){const v=f?f(m[k],k):m[k];if(v!==undefined)o[k]=v}return o};
+ if(!obj(d)||!obj(d.home)||!obj(d.me))bad('This does not look like a YAK data file.');
+ const h=Object.assign({},d.home),m=Object.assign({},d.me),o=Object.assign({},d,{home:h,me:m});
+ h.bills=bills(h.bills,'house',true);m.bills=bills(m.bills,'personal',false);
+ h.people=Math.max(1,Math.round(num(h.people,'The number of people'))||1);h.budget=num(h.budget,'The house budget');h.months=num(h.months,'The months');
+ if(h.rentTotal!==undefined)h.rentTotal=num(h.rentTotal,'The rent');if(h.rentDate!==undefined)h.rentDate=str(h.rentDate);
+ m.salary=num(m.salary,'Your income');m.spend=num(m.spend,'Your spending');
+ o.fcStart=num(o.fcStart,'The starting balance');
+ o.fc=months(o.fc,'The forecast',(a,k)=>{if(!Array.isArray(a))bad('The forecast for '+k+' is damaged.');return a.filter(obj).map(x=>Object.assign({},x,{n:str(x.n),a:num(x.a,'A forecast amount in '+k)}))});
+ if(o.goal!==undefined)o.goal=obj(o.goal)?Object.assign({},o.goal,{a:num(o.goal.a,'The savings goal')}):{a:0};
+ if(o.snap!==undefined)o.snap=obj(o.snap)?months(o.snap,'History',v=>obj(v)?v:undefined):{};
+ if(obj(o.dd)&&obj(o.dd.m))o.dd=Object.assign({},o.dd,{m:months(o.dd.m,'Direct debits',v=>obj(v)?v:undefined)});
+ if(obj(o.pay)){o.pay=Object.assign({},o.pay);if(Array.isArray(o.pay.mates))o.pay.mates=o.pay.mates.filter(obj);if(obj(o.pay.m))o.pay.m=months(o.pay.m,'Payments',v=>obj(v)?v:undefined)}
+ if(o.log!==undefined&&!Array.isArray(o.log))o.log=[];
+ if(o.upd!==undefined&&!obj(o.upd))o.upd={};
+ if(!TABS.includes(o.tab))o.tab='dash';
+ return o}
+const pkOK=h=>!!h&&typeof h==='object'&&Array.isArray(h.bills)&&h.bills.every(b=>b&&typeof b==='object');
+/* Shown instead of YAK when the data saved on this device can't be read. Either choice first keeps a copy of the damaged data (yak.broken) */
+const recHide=h=>document.querySelectorAll('header nav,header .hacts').forEach(e=>e.style.visibility=h?'hidden':'');
+function recScreen(){document.getElementById('bnav').innerHTML='';recHide(true);const why=BROKEN&&BROKEN.why?String(BROKEN.why).replace(/\.$/,''):'';
+ document.getElementById('app').innerHTML=`<div class="card" style="margin:20px 0"><b>YAK couldn't read your saved data</b><p class="lbl" style="margin:8px 0 14px">Something in the data saved on this device is damaged${why?': '+esc(why.charAt(0).toLowerCase()+why.slice(1)):''}. Nothing has been changed. Restore your latest backup, or start fresh. Either way, a copy of the damaged data is kept on this device.</p>
+ <button class="btn" onclick="recImport()">Import a backup</button> <button class="btn" ${OUT} onclick="recFresh()">Start fresh</button>
+ <p style="margin-top:14px"><button class="ghost" onclick="recSave()">Download the damaged data</button></p></div>`}
+function recKeep(){try{localStorage.setItem('yak.broken',JSON.stringify({at:iso(),why:BROKEN&&BROKEN.why||'',raw:RAW0}))}catch(e){}}
+function recSave(){dl('yak-damaged-data.json',RAW0||'')}
+function recDone(){recKeep();BROKEN=null;S=structuredClone(seed);migrate();recHide(false);M.fresh=true;saveMeta()}
+function recImport(){recDone();render();openImport()}
+function recFresh(){recDone();try{localStorage.removeItem(KEY)}catch(e){}location.reload()}
 function migrate(){let ch=false;const n=iso();
  if(S.home.rentTotal===undefined){const i=S.home.bills.findIndex(b=>/^rent$/i.test(b.n));let t=0,d='15th';
   if(i>=0){const b=S.home.bills[i];t=b.t==='each'?b.a*(+S.home.people||1):b.a;d=b.d||d;S.home.bills.splice(i,1)}
@@ -517,7 +555,7 @@ function migrate(){let ch=false;const n=iso();
  SCALARS.forEach(k=>{if(!S.upd[k]){S.upd[k]=n;ch=true}});
  [...S.home.bills,...S.me.bills].forEach(b=>{if(!b.u){b.u=n;ch=true}});
  return ch}
-function save(quiet){if(quiet!==true){S.lastChange=iso();M.dirty=true;saveMeta()}snapTake();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}syQueue();rmQueue()}
+function save(quiet){if(BROKEN)return;if(quiet!==true){S.lastChange=iso();M.dirty=true;saveMeta()}snapTake();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}syQueue();rmQueue()}
 function needsReview(){const ref=Math.max(Date.parse(S.lastChange)||0,Date.parse(S.reviewed)||0),t=new Date(ref);t.setMonth(t.getMonth()+3);return Date.now()>=t.getTime()}
 function reviewDone(){S.reviewed=iso();save(true);render()}
 function reviewBox(){if(!needsReview())return '';
@@ -555,15 +593,17 @@ function openImport(){NOLOCK=Date.now()+60000;const i=document.getElementById('i
 function doImport(inp){
  const f=inp.files[0];if(!f)return;const rd=new FileReader();
  rd.onload=()=>{try{const j=JSON.parse(rd.result);
-  if(j&&j.type==='household-pack'){if(!j.home||!Array.isArray(j.home.bills))throw new Error('This household pack is incomplete.');PPK=pkPend(j,f.name);PEND=null;MSG=null;render();inp.value='';return}
-  const d=j.data||j;
-  if(!d||!d.home||!d.me)throw new Error('This does not look like a YAK data file.');
+  if(j&&j.type==='household-pack'){if(!pkOK(j.home))throw new Error('This household pack is incomplete.');PPK=pkPend(j,f.name);PEND=null;MSG=null;render();inp.value='';return}
+  const d=cleanData(j&&j.data||j);
   const fl=Date.parse(d.lastChange)||Date.parse(j.exported)||0,ll=Date.parse(S.lastChange)||0;
-  PEND={d,name:f.name,device:j.device||'',exported:j.exported||'',fl,ll,older:!!(!M.fresh&&fl&&ll&&fl<ll),loc:!M.fresh&&!!M.dirty,hh:j.household&&j.household.home&&Array.isArray(j.household.home.bills)?j.household:null,hs:syOK(j.sync)?{id:j.sync.id,k:j.sync.k}:null};PPK=null;
+  PEND={d,name:f.name,device:j.device||'',exported:j.exported||'',fl,ll,older:!!(!M.fresh&&fl&&ll&&fl<ll),loc:!M.fresh&&!!M.dirty,hh:j.household&&pkOK(j.household.home)?j.household:null,hs:syOK(j.sync)?{id:j.sync.id,k:j.sync.k}:null};PPK=null;
   MSG=null;render()}catch(e){MSG='Import failed: '+e.message;render()}inp.value=''};
  rd.onerror=()=>{MSG='That file could not be read.';render()};
  rd.readAsText(f)}
-function applyImport(){const p=PEND;if(!p)return;const sn0=S&&S.snap,sy0=S&&S.sync,hh0=S&&S.hh,HH0=HH;S=p.d;S.snap=Object.assign({},sn0&&typeof sn0==='object'?sn0:{},S.snap&&typeof S.snap==='object'&&!Array.isArray(S.snap)?S.snap:{});S.fc=S.fc||{};S.fcStart=S.fcStart||0;S.tab=S.tab||'dash';migrate();HH=p.hh?{pack:p.hh,imported:iso(),name:p.name,diff:[]}:null;if(HH&&p.hs)HH.sync={id:p.hs.id,k:p.hs.k,at:null};
+function applyImport(){if(!PEND)return;const keep=[KEY,HKEY,'budgit.meta'].map(k=>{try{return[k,localStorage.getItem(k)]}catch(e){return[k,null]}}),S0=S,HH0=HH,M0=Object.assign({},M);
+ try{applyImport1()}catch(e){keep.forEach(([k,v])=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(_){}});S=S0;HH=HH0;M=M0;PEND=null;
+  MSG='Import failed: this file could not be used, so nothing was changed.';try{render()}catch(_){}}}
+function applyImport1(){const p=PEND;if(!p)return;const sn0=S&&S.snap,sy0=S&&S.sync,hh0=S&&S.hh,HH0=HH;S=p.d;S.snap=Object.assign({},sn0&&typeof sn0==='object'?sn0:{},S.snap&&typeof S.snap==='object'&&!Array.isArray(S.snap)?S.snap:{});S.fc=S.fc||{};S.fcStart=S.fcStart||0;S.tab=S.tab||'dash';migrate();HH=p.hh?{pack:p.hh,imported:iso(),name:p.name,diff:[]}:null;if(HH&&p.hs)HH.sync={id:p.hs.id,k:p.hs.k,at:null};
  // Ethereal: an older file without sharing details must not switch sharing off on this device
  if(sy0&&!S.sync){S.sync=sy0;if(hh0)S.hh=Object.assign({},S.hh||{},{id:hh0.id})}
  if(S.sync&&hh0&&(!S.hh||(+S.hh.seq||0)<(+hh0.seq||0)))S.hh=Object.assign({},S.hh||{},{id:hh0.id,seq:hh0.seq});
@@ -1455,7 +1495,7 @@ async function syPull(force){if(!HH||!HH.sync||SYBUSY||window.YAKDEMO)return;if(
    SYS='ok';PLAY=true;render();return}
   saveHH();sySet('ok')}
  catch(e){SYBUSY=false;sySet('paused')}}
-function sySync(force){if(LOCKED)return;if(HH&&HH.sync)syPull(force);else if(S.sync&&!HM())syPush()}
+function sySync(force){if(LOCKED||BROKEN)return;if(HH&&HH.sync)syPull(force);else if(S.sync&&!HM())syPush()}
 /* ================= Ethereal 1.1: bill reminders =================
    Web Push at 7pm the evening before. This page builds a small copy of what reminders need (rmMirror) and hands it to the
    service worker (sw.js), which works out the evenings and sends only those dates to the sync service. The service's nudge
@@ -1567,7 +1607,7 @@ function syCard(){const j=HH.pack,pz=SYS==='paused';
 addEventListener('hashchange',()=>{const h=location.hash||'';if(/join=/.test(h)){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}if(LOCKED)JOINP=h;else syJoin(h)}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)sySync()});
 addEventListener('online',()=>sySync(true));
-setInterval(()=>{if(document.hidden||LOCKED)return;if(SYS==='paused')sySync(true);else if(HH&&HH.sync&&Date.now()-SYLAST>3e5)syPull()},60000);
+setInterval(()=>{if(document.hidden||LOCKED||BROKEN)return;if(SYS==='paused')sySync(true);else if(HH&&HH.sync&&Date.now()-SYLAST>3e5)syPull()},60000);
 /* ---------- Check for updates: fetch the live page fresh and reload if it is newer ---------- */
 let UPD='',NEWV='',UCHK=0,LIVEREL='';
 function newer(a,b){const x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){const d=(x[i]||0)-(y[i]||0);if(d)return d>0}return false}
@@ -1862,6 +1902,7 @@ function render(){
  QR=false;
  if(LOCKED){MO=false;sheetClose();document.getElementById('app').innerHTML='';showLock();return}
  document.getElementById('lock').hidden=true;LSHOWN='';
+ if(BROKEN){recScreen();return}
  if(PAYOFF()&&S.tab==='pay')S.tab='dash';
  if(snapTake())save(true);
  const c=calc(),PN=HM()?0:paySync(c);if(DDON())ddSync(c);
@@ -1880,11 +1921,9 @@ function render(){
 }
 let LW=document.documentElement.clientWidth;
 addEventListener('resize',()=>{const w=document.documentElement.clientWidth;if(w!==LW){LW=w;if(S.tab==='fc'||S.tab==='sim'||S.tab==='hist')render()}});
-if(migrate())save(true);
-render();
-autoCheckUpdate();
-sySync(true);
-setTimeout(()=>rmSend(),4000);
+if(!BROKEN)try{if(migrate())save(true);render()}catch(e){BROKEN={why:'YAK could not open it ('+String(e&&e.message||e).slice(0,60)+')'};try{RAW0===null?localStorage.removeItem(KEY):localStorage.setItem(KEY,RAW0)}catch(_){}}
+if(BROKEN)render();
+else{autoCheckUpdate();sySync(true);setTimeout(()=>rmSend(),4000)}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)autoCheckUpdate()});
 addEventListener('pageshow',e=>{if(e.persisted)autoCheckUpdate()});
 </script></body></html>

@@ -1,4 +1,5 @@
 """Data safety tests: nothing gets lost when YAK saves, exports, imports or upgrades old files."""
+import pytest
 import json
 from conftest import household
 
@@ -114,3 +115,105 @@ def test_housemate_house_bills_are_read_only(open_app):
     taps = app.page.eval_on_selector_all('[onclick]', 'els => els.map(e => e.getAttribute("onclick"))')
     assert not [t for t in taps if "billSheet('home'" in t or 'rentSheet(' in t], 'a housemate can open a house bill to edit it'
     app.no_errors()
+
+
+# ---------- Damaged files and damaged saved data (Ethereal 1.5.3) ----------
+
+def stored(app):
+    return app.js('localStorage.getItem("budgit.v1")')
+
+
+def try_import(app, tmp_path, data):
+    path = tmp_path / 'damaged.json'
+    path.write_text(json.dumps(data))
+    app.page.set_input_files('#imp', str(path))
+    app.page.wait_for_function('() => !!PEND || !!MSG')
+    return app.js('MSG')
+
+
+def test_damaged_file_is_refused_with_the_reason_and_nothing_changes(open_app, tmp_path):
+    app = open_app(data=household(), mobile=False)
+    before = stored(app)
+    bad = household(name='Damaged')
+    bad['home']['bills'][1]['a'] = 'abc'
+    msg = try_import(app, tmp_path, bad)
+    assert msg.startswith('Import failed') and 'Water' in msg and 'not a number' in msg
+    assert app.js('PEND') is None and stored(app) == before and app.js('S.name') == 'Jake'
+    for broken in [{'home': {}, 'me': {'bills': 'x'}}, {'home': {'bills': [None]}, 'me': {}}, {'home': [], 'me': {}}, [1, 2]]:
+        app.js('(MSG=null,0)')
+        assert try_import(app, tmp_path, broken).startswith('Import failed'), broken
+    assert stored(app) == before
+    app.no_errors()
+
+
+def test_numbers_saved_as_text_and_odd_values_are_tidied_on_import(open_app, tmp_path):
+    d = household(tab='nope', goal='x', snap=[1])
+    d['me']['salary'] = '£3,000'
+    d['home']['bills'][0]['a'] = '120'
+    d['home']['bills'][0]['t'] = 'weird'
+    app = open_app(data=household(), mobile=False)
+    assert try_import(app, tmp_path, d) in (None, '')
+    app.js('applyImport()')
+    S = app.js('S')
+    assert S['me']['salary'] == 3000 and S['home']['bills'][0]['a'] == 120 and S['home']['bills'][0]['t'] == 'split'
+    assert S['tab'] == 'dash' and S['goal'] == {'a': 0} and S['snap'] != [1]
+    assert app.js('calc().save') == pytest.approx(1795)
+    app.no_errors()
+
+
+def test_if_applying_an_import_fails_everything_is_put_back(open_app, tmp_path):
+    app = open_app(data=household(), mobile=False)
+    before = stored(app)
+    assert try_import(app, tmp_path, household(name='New')) in (None, '')
+    app.js('(window.hhApply0=hhApply, hhApply=()=>{throw new Error("boom")}, 0)')
+    app.js('applyImport()')
+    assert 'nothing was changed' in app.js('MSG')
+    assert stored(app) == before and app.js('S.name') == 'Jake'
+
+
+@pytest.mark.parametrize('raw', ['{"home":{"bills":[{"a":"abc"}]},"me":{"bills":"x"}}', '{not json', '{"home":{"bills":[]},"me":{"bills":[{"n":"Car","a":{}}]}}'])
+def test_damaged_saved_data_shows_the_recovery_screen_and_is_left_alone(open_app, raw):
+    app = open_app(extra={'budgit.v1': raw})
+    t = app.text()
+    assert "couldn't read your saved data" in t and 'Import a backup' in t and 'Start fresh' in t
+    assert 'needs a web browser' not in t
+    app.page.wait_for_timeout(500)
+    assert stored(app) == raw, 'the damaged data was changed before the person chose'
+    app.no_errors()
+
+
+def test_start_fresh_keeps_a_copy_of_the_damaged_data(open_app):
+    raw = '{"home":{"bills":"x"},"me":{}}'
+    app = open_app(extra={'budgit.v1': raw})
+    app.page.click('button:has-text("Start fresh")')
+    app.page.wait_for_load_state()
+    app.page.wait_for_function('() => typeof calc === "function"')
+    app.page.wait_for_timeout(300)
+    assert json.loads(app.js('localStorage.getItem("yak.broken")'))['raw'] == raw
+    assert "couldn't read" not in app.text() and app.js('BROKEN') is None
+    app.no_errors()
+
+
+def test_import_a_backup_from_the_recovery_screen(open_app, tmp_path):
+    app = open_app(extra={'budgit.v1': '{not json'})
+    path = tmp_path / 'backup.json'
+    path.write_text(json.dumps({'app': 'YAK', 'version': '5.5.2', 'data': household(name='Restored')}))
+    with app.page.expect_file_chooser() as fc:
+        app.page.click('button:has-text("Import a backup")')
+    fc.value.set_files(str(path))
+    app.page.wait_for_function('() => !!PEND')
+    app.js('applyImport()')
+    assert app.js('S.name') == 'Restored'
+    assert json.loads(stored(app))['name'] == 'Restored'
+    assert json.loads(app.js('localStorage.getItem("yak.broken")'))['raw'] == '{not json'
+    app.no_errors()
+
+
+def test_recovery_screen_waits_behind_the_passcode(open_app):
+    app = open_app(data=household())
+    app.page.evaluate("async () => { await lockSet('4821') }")
+    app.js('(localStorage.setItem("budgit.v1","{not json"),0)')
+    app.page.reload()
+    app.page.wait_for_function('() => typeof calc === "function"')
+    app.page.wait_for_timeout(300)
+    assert app.js('LOCKED') is True and 'Download the damaged data' not in app.text()
