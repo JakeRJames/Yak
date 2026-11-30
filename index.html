@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>YAK – Ethereal 1.5.3</title>
-<meta name="version" content="5.5.3">
-<meta name="release" content="Ethereal 1.5.3">
+<title>YAK – Ethereal 1.6.0</title>
+<meta name="version" content="5.6.0">
+<meta name="release" content="Ethereal 1.6.0">
 <meta name="apple-mobile-web-app-title" content="YAK"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#262624"><script>try{var t=localStorage.getItem("yak.theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -353,6 +353,8 @@ details.fold table{border:0;border-radius:0;border-top:1px solid var(--line)}
 .hdl{display:inline-block;margin-top:8px;font:700 12px var(--f);color:#fff;background:rgba(255,255,255,.1);border:0;border-radius:99px;padding:5px 11px;cursor:pointer}.hdl .hd.up{color:#8fd19e}.hdl .hd.dn{color:#ff9d94}.hdl::after{content:' ›';color:#d6d3ca}
 .hbr{fill:var(--acc);transform-box:fill-box;transform-origin:bottom}.hbr.neg{fill:var(--bad);transform-origin:top}.hbr.cur{opacity:.6}.hbar{cursor:pointer}.hbar.on .hbr{opacity:1;stroke:var(--ink);stroke-width:2}.hbr.anim{animation:hbup .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*35ms)}@keyframes hbup{from{transform:scaleY(0)}}
 .hsum td:last-child{white-space:nowrap}.hch{list-style:none;margin:0;padding:0}.hch li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}.hch li:last-child{border-bottom:0}.hch small{color:var(--mute);text-align:right;white-space:nowrap}
+.dlt{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:120;max-width:520px;margin:0 auto;display:flex;align-items:center;gap:10px;background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 8px 10px 16px;font-size:14px;box-shadow:0 8px 30px rgba(0,0,0,.3)}.dlt span{flex:1}.dlt button{font:700 14px var(--f);background:var(--acc);color:#fff;border:0;border-radius:10px;padding:8px 12px;cursor:pointer;white-space:nowrap}.dlt .dltx{background:none;color:inherit;font-size:20px;padding:4px 8px}@media(min-width:641px){.dlt{bottom:20px}}
+.sum.adm{font-size:12.5px;width:100%}.sum.adm td{text-align:left!important;vertical-align:top;padding:5px 4px;word-break:break-word}.sum.adm td:first-child{color:var(--mute);white-space:nowrap;padding-right:10px}.adml{border-bottom:1px solid var(--line);padding:6px 2px;font-size:13px;word-break:break-word}.adml summary{cursor:pointer}.adml pre{white-space:pre-wrap;font:11.5px/1.45 ui-monospace,monospace;color:var(--mute);margin:6px 0 2px}
 </style></head><body>
 <header><h1 onclick="tab('dash')">YAK<span>.</span></h1><nav><button id="t-dash" onclick="tab('dash')">Home</button><button id="t-home" onclick="tab('home')">House</button><button id="t-me" onclick="tab('me')">Personal</button><button id="t-pay" onclick="tab('pay')">Payments</button><button id="t-fc" onclick="tab('fc')">Forecast</button><button id="t-hist" onclick="tab('hist')">History</button><button id="t-sim" onclick="tab('sim')">Simulator</button><button id="t-log" onclick="tab('log')">Changes</button><button id="t-help" onclick="tab('help')">Instructions</button></nav><span class="hacts"><button class="sx" id="sx" hidden onclick="syWhy()">Sync paused</button><button class="hx" id="hx" onclick="doExport()" aria-label="Export your data"></button><button class="hx ic" onclick="moreOpen()" aria-label="More options"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button></span></header>
 <div class="lockscr" id="lock" hidden></div>
@@ -362,9 +364,10 @@ details.fold table{border:0;border-radius:0;border-top:1px solid var(--line)}
 <div class="tour" id="tour" hidden role="dialog" aria-modal="true" aria-label="Welcome tour"></div>
 <input id="imp" type="file" accept=".json,application/json" class="hide" onchange="doImport(this)">
 <script>
-const VERSION='5.5.3',REL='Ethereal 1.5.3'; // VERSION is the number YAK uses to check for updates and stamp files. REL is the release name people see: dev builds are Ethereal 0.1.0, main starts at Ethereal 1.0.0, then 1.0.1 for fixes and 1.1.0 for features.
+const VERSION='5.6.0',REL='Ethereal 1.6.0'; // VERSION is the number YAK uses to check for updates and stamp files. REL is the release name people see: dev builds are Ethereal 0.1.0, main starts at Ethereal 1.0.0, then 1.0.1 for fixes and 1.1.0 for features.
 // Versioning: MAJOR = breaking changes to saved data or layout, MINOR = new features, PATCH = fixes and tweaks. Add newest entry first, with at most three short bullet points (n).
 const CHANGELOG=[
+{v:'5.6.0',r:'Ethereal 1.6.0',d:'30 Nov 2026',n:['Admin page: tap Ethereal 4 times, passcode protected','Diagnostics log with error stack traces, never figures or names','Copy details when something goes wrong, for quick support']},
 {v:'5.5.3',r:'Ethereal 1.5.3',d:'30 Nov 2026',n:['A damaged backup file is now refused with the reason, and can no longer replace your data','If saved data is ever damaged, YAK offers to restore a backup or start fresh instead of not opening']},
 {v:'5.5.2',r:'Ethereal 1.5.2',d:'29 Nov 2026',n:['Behind the scenes: automated tests now check every update before it goes out']},
 {v:'5.5.1',r:'Ethereal 1.5.1',d:'29 Nov 2026',n:['Behind the scenes: every release is now checked so a half-finished update cannot go out']},
@@ -447,6 +450,33 @@ const CHANGELOG=[
 {v:'1.0.1',d:'10 Nov 2026',n:['Fixed the tagline overlapping the logo']},
 {v:'1.0.0',d:'10 Nov 2026',n:['First release: Home, House, Personal and Forecast, saved in the browser']}
 ];
+/* ---------- Ethereal 1.6: diagnostics log ----------
+   yak.log keeps the last 200 events on this device: errors with their stack traces, and sync, reminder, import, update and recovery events.
+   It never holds figures or names: messages are scrubbed when logged, and bill and people names are blanked again when a report is made.
+   Not exported, and kept when data is cleared, so it can explain what happened. Read it on the admin page (admOpen) or via Copy details. */
+const DLK='yak.log',DLMAX=200;
+function dlGet(){try{const a=JSON.parse(localStorage.getItem(DLK));return Array.isArray(a)?a:[]}catch(e){return []}}
+function dlScrub(t){return String(t==null?'':t)
+ .replace(/(The amount for ).+?( is not)/g,'$1[bill]$2') // cleanData names the bill
+ .replace(/(["'`“‘])[^"'`”’\n]{1,200}(["'`”’])/g,'$1…$2') // quoted values (JSON errors quote the data)
+ .replace(/£\s?[\d,.]+/g,'£…')
+ .replace(/#[^\s)]*/g,'#…') // link fragments carry invite keys
+ .replace(/\?[^\s):#]*/g,'')
+ .replace(/[A-Za-z0-9_+\/=-]{24,}/g,'[id]')} // household ids, keys, tokens
+const dlFrames=s=>String(s||'').split('\n').map(l=>l.trim()).filter(l=>/^at |@/.test(l)).slice(0,6).map(l=>dlScrub(l).slice(0,160)).join('\n');
+function dlog(k,m,st){try{const L=dlGet(),msg=dlScrub(m).slice(0,240),s=dlFrames(st),last=L[L.length-1];
+ if(last&&last.k===k&&last.m===msg&&(last.s||'')===s){last.n=(last.n||1)+1;last.t=iso()}
+ else{const e={t:iso(),k,m:msg};if(s)e.s=s;L.push(e)}
+ while(L.length>DLMAX)L.shift();localStorage.setItem(DLK,JSON.stringify(L))}catch(e){}}
+let DLT=0;
+function dlCrash(m,err,file){m=String(m||(err&&err.message)||err||'Unknown error');dlog('error',m,err&&err.stack);
+ if(/^Script error\.?$|ResizeObserver/.test(m)||file&&file.indexOf(location.origin)!==0)return; // other sites' scripts and browser noise: logged only
+ dlToast()}
+function dlToast(){if(Date.now()-DLT<60000||!document.body)return;DLT=Date.now();let t=document.getElementById('dlt');
+ if(!t){t=document.createElement('div');t.id='dlt';t.className='dlt';t.setAttribute('role','alert');document.body.appendChild(t)}
+ t.innerHTML='<span>Something went wrong in YAK.</span><button type="button" onclick="dlCopy(this)">Copy details</button><button type="button" class="dltx" aria-label="Close" onclick="this.parentNode.remove()">×</button>'}
+addEventListener('error',e=>{if(e&&(e.message||e.error))dlCrash(e.message,e.error,e.filename)});
+addEventListener('unhandledrejection',e=>{const r=e&&e.reason;dlCrash('Unhandled: '+(r&&r.message||String(r)),r instanceof Error?r:null,'')});
 const KEY='budgit.v1'; // storage key kept from budg.it so existing saved data carries over
 const seed={tab:'dash',fc:{},fcStart:0,
 home:{people:1,budget:0,months:0,rentTotal:0,rentDate:'15th',bills:[
@@ -534,12 +564,12 @@ const recHide=h=>document.querySelectorAll('header nav,header .hacts').forEach(e
 function recScreen(){document.getElementById('bnav').innerHTML='';recHide(true);const why=BROKEN&&BROKEN.why?String(BROKEN.why).replace(/\.$/,''):'';
  document.getElementById('app').innerHTML=`<div class="card" style="margin:20px 0"><b>YAK couldn't read your saved data</b><p class="lbl" style="margin:8px 0 14px">Something in the data saved on this device is damaged${why?': '+esc(why.charAt(0).toLowerCase()+why.slice(1)):''}. Nothing has been changed. Restore your latest backup, or start fresh. Either way, a copy of the damaged data is kept on this device.</p>
  <button class="btn" onclick="recImport()">Import a backup</button> <button class="btn" ${OUT} onclick="recFresh()">Start fresh</button>
- <p style="margin-top:14px"><button class="ghost" onclick="recSave()">Download the damaged data</button></p></div>`}
+ <p style="margin-top:14px"><button class="ghost" onclick="recSave()">Download the damaged data</button><br><button class="ghost" onclick="dlCopy(this)">Copy details</button></p></div>`}
 function recKeep(){try{localStorage.setItem('yak.broken',JSON.stringify({at:iso(),why:BROKEN&&BROKEN.why||'',raw:RAW0}))}catch(e){}}
 function recSave(){dl('yak-damaged-data.json',RAW0||'')}
 function recDone(){recKeep();BROKEN=null;S=structuredClone(seed);migrate();recHide(false);M.fresh=true;saveMeta()}
-function recImport(){recDone();render();openImport()}
-function recFresh(){recDone();try{localStorage.removeItem(KEY)}catch(e){}location.reload()}
+function recImport(){dlog('data','Recovery: chose Import a backup');recDone();render();openImport()}
+function recFresh(){dlog('data','Recovery: chose Start fresh');recDone();try{localStorage.removeItem(KEY)}catch(e){}location.reload()}
 function migrate(){let ch=false;const n=iso();
  if(S.home.rentTotal===undefined){const i=S.home.bills.findIndex(b=>/^rent$/i.test(b.n));let t=0,d='15th';
   if(i>=0){const b=S.home.bills[i];t=b.t==='each'?b.a*(+S.home.people||1):b.a;d=b.d||d;S.home.bills.splice(i,1)}
@@ -585,7 +615,7 @@ async function doExport(){
   }
   if(!done)dl(name,txt);
   kept=true;save(true);M.dirty=false;M.last=now.toISOString();saveMeta();render();
- }catch(e){say('Export failed: '+(e&&e.message||'unknown error'))}
+ }catch(e){dlog('export','Export failed: '+(e&&e.message),e&&e.stack);say('Export failed: '+(e&&e.message||'unknown error'))}
  finally{if(!kept){const i=S.log.lastIndexOf(ent);if(i>=0)S.log.splice(i,1)}}
 }
 function say(t){MSG=t;render()}
@@ -597,11 +627,11 @@ function doImport(inp){
   const d=cleanData(j&&j.data||j);
   const fl=Date.parse(d.lastChange)||Date.parse(j.exported)||0,ll=Date.parse(S.lastChange)||0;
   PEND={d,name:f.name,device:j.device||'',exported:j.exported||'',fl,ll,older:!!(!M.fresh&&fl&&ll&&fl<ll),loc:!M.fresh&&!!M.dirty,hh:j.household&&pkOK(j.household.home)?j.household:null,hs:syOK(j.sync)?{id:j.sync.id,k:j.sync.k}:null};PPK=null;
-  MSG=null;render()}catch(e){MSG='Import failed: '+e.message;render()}inp.value=''};
+  MSG=null;render()}catch(e){dlog('import','Import refused: '+e.message);MSG='Import failed: '+e.message;render()}inp.value=''};
  rd.onerror=()=>{MSG='That file could not be read.';render()};
  rd.readAsText(f)}
 function applyImport(){if(!PEND)return;const keep=[KEY,HKEY,'budgit.meta'].map(k=>{try{return[k,localStorage.getItem(k)]}catch(e){return[k,null]}}),S0=S,HH0=HH,M0=Object.assign({},M);
- try{applyImport1()}catch(e){keep.forEach(([k,v])=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(_){}});S=S0;HH=HH0;M=M0;PEND=null;
+ try{applyImport1()}catch(e){dlog('import','Import failed and was rolled back: '+(e&&e.message),e&&e.stack);keep.forEach(([k,v])=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(_){}});S=S0;HH=HH0;M=M0;PEND=null;
   MSG='Import failed: this file could not be used, so nothing was changed.';try{render()}catch(_){}}}
 function applyImport1(){const p=PEND;if(!p)return;const sn0=S&&S.snap,sy0=S&&S.sync,hh0=S&&S.hh,HH0=HH;S=p.d;S.snap=Object.assign({},sn0&&typeof sn0==='object'?sn0:{},S.snap&&typeof S.snap==='object'&&!Array.isArray(S.snap)?S.snap:{});S.fc=S.fc||{};S.fcStart=S.fcStart||0;S.tab=S.tab||'dash';migrate();HH=p.hh?{pack:p.hh,imported:iso(),name:p.name,diff:[]}:null;if(HH&&p.hs)HH.sync={id:p.hs.id,k:p.hs.k,at:null};
  // Ethereal: an older file without sharing details must not switch sharing off on this device
@@ -634,7 +664,7 @@ async function lkUnlock(e){e.preventDefault();const i=document.getElementById('l
  else{FAILS++;i.value='';if(FAILS%5===0){WAITUNTIL=Date.now()+30000;er.textContent='Too many attempts. Try again in 30 seconds.'}else er.textContent='That passcode is not right.';if(i.getAttribute('inputmode')&&!document.getElementById('lkalt'))er.insertAdjacentHTML('afterend','<button class="ghost lkf" id="lkalt" onclick="lkAlt()">Use letters and numbers</button>');i.focus()}
  return false}
 function lkAlt(){const i=document.getElementById('lkin');if(!i)return;i.removeAttribute('inputmode');i.removeAttribute('pattern');const b=document.getElementById('lkalt');if(b)b.remove();i.blur();i.focus()}
-function lkWipe(){try{[KEY,'budgit.meta',LKEY,HKEY].forEach(k=>localStorage.removeItem(k))}catch(e){}HH=null;PPK=null;LEAVE=false;
+function lkWipe(){dlog('lock','Cleared this device from the lock screen');try{[KEY,'budgit.meta',LKEY,HKEY].forEach(k=>localStorage.removeItem(k))}catch(e){}HH=null;PPK=null;LEAVE=false;
  S=structuredClone(seed);migrate();M={dirty:false,last:null,lastOpen:null,fresh:true,src:null};saveMeta();save(true);LOCKED=false;LKF=false;ASK=false;PEND=null;LK={mode:null,err:''};PLAY=true;render()}
 function lockNow(){if(!lockInfo())return;LOCKED=true;LKF=false;render()}
 // Locks as soon as you leave the app. The clock check is a backup for phones that pause a page without saying it was hidden.
@@ -1469,7 +1499,7 @@ async function syReq(method,id,body,tok){
  if(!syCount())throw new Error('cap');
  const r=await fetch(SYNC_URL+'/h/'+id,{method,body,cache:'no-store',headers:tok?{Authorization:'Bearer '+tok}:{}});
  if(!r.ok)throw new Error('status '+r.status);return r.json()}
-function sySet(st){if(SYS===st)return;SYS=st;sxSync();if(S.tab==='home'&&!SH&&!syTyping())render()}
+function sySet(st){if(SYS===st)return;if(st==='paused'||SYS==='paused')dlog('sync','Sync '+(st==='ok'?'working again':st));SYS=st;sxSync();if(S.tab==='home'&&!SH&&!syTyping())render()}
 const syTyping=()=>{const a=document.activeElement;return !!(a&&/^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName))};
 function sxSync(){const b=document.getElementById('sx');if(b)b.hidden=!(SYS==='paused'&&(S.sync||(HH&&HH.sync)))}
 function syWhy(){say(HM()?'Sync is paused. YAK cannot reach the sharing service right now, so you are seeing the last household bills it received. It will catch up by itself.':'Sync is paused. YAK cannot reach the sharing service right now. Your changes are safe on this device and will send by themselves when it is back.');scrollTo(0,0)}
@@ -1480,7 +1510,7 @@ async function syPush(force){const sy=S.sync;if(!sy||HM()||SYBUSY)return false;c
   await syReq('PUT',sy.id,await sySeal(sy.id,sy.k,mkPack(hs.id,seq,now)),sy.w);
   S.hh={id:hs.id,seq,last:hs.last,sig:hs.sig};sy.sig=sig;sy.at=now.toISOString();SYBUSY=false;save(true);sySet('ok');
   if(homeSig()!==sig)syQueue();return true}
- catch(e){SYBUSY=false;sySet('paused');return false}}
+ catch(e){SYBUSY=false;dlog('sync','Send failed: '+(e&&e.message));sySet('paused');return false}}
 /* housemate: fetch the latest bills and apply them quietly */
 async function syPull(force){if(!HH||!HH.sync||SYBUSY||window.YAKDEMO)return;if(!force&&Date.now()-SYLAST<60000)return;SYLAST=Date.now();
  SYBUSY=true;try{const sy=HH.sync,r=await syReq('GET',sy.id),j=await syOpen(sy.id,sy.k,r.d);SYBUSY=false;
@@ -1494,7 +1524,7 @@ async function syPull(force){if(!HH||!HH.sync||SYBUSY||window.YAKDEMO)return;if(
    if(df.lines.length)MSG='Household bills updated'+(packBy(j)?' by '+packBy(j):'')+': '+df.lines.join(' · ')+'.';
    SYS='ok';PLAY=true;render();return}
   saveHH();sySet('ok')}
- catch(e){SYBUSY=false;sySet('paused')}}
+ catch(e){SYBUSY=false;dlog('sync','Fetch failed: '+(e&&e.message));sySet('paused')}}
 function sySync(force){if(LOCKED||BROKEN)return;if(HH&&HH.sync)syPull(force);else if(S.sync&&!HM())syPush()}
 /* ================= Ethereal 1.1: bill reminders =================
    Web Push at 7pm the evening before. This page builds a small copy of what reminders need (rmMirror) and hands it to the
@@ -1534,7 +1564,7 @@ async function rmTestNow(){const tell=t=>{say(t);scrollTo(0,0)};
  if(!sw||!sw.ok){try{const r=await navigator.serviceWorker.getRegistration();if(r)r.update()}catch(e){}return tell('YAK is updating its notification helper. Close YAK fully, open it again, then try the test once more.')}
  await rmSend(true);const sub=await rmSub();if(!sub)return tell('This phone is not signed up for notifications any more. Open Bill reminders in More, turn them off and on again, then try the test.');
  let st=0;try{const r=await fetch(SYNC_URL+'/p/test',{method:'POST',body:JSON.stringify({sub:sub.toJSON(),k:'test'}),headers:{'Content-Type':'application/json'}});st=r.status;if(r.ok){const j=await r.json().catch(()=>({}));if(j.ok===false)st=j.status||502}}catch(e){}
- logc({k:'sys',l:'Sent a test notification',x:st>=200&&st<300?'Sent':'Not sent ('+(st||'offline')+')'});save(true);
+ dlog('remind','Test notification: '+(st||'offline'));logc({k:'sys',l:'Sent a test notification',x:st>=200&&st<300?'Sent':'Not sent ('+(st||'offline')+')'});save(true);
  if(st>=200&&st<300)return tell('Test sent. A notification should arrive within a few seconds. If it does not, check YAK is allowed to send notifications in your phone\'s Settings.');
  if(st===429)return tell('A test was sent less than a minute ago. Wait a moment and try again.');
  if(st===404)return tell('This phone\'s reminders were not found by the service. Open Bill reminders in More, turn them off and on again, then try the test.');
@@ -1548,7 +1578,7 @@ async function rmTurnOn(){if(!RMOK())return rmSheet();
   rmPut({on:true});const r=await rmSend(true);if(!r||!r.ok)throw new Error('save');
   rmTest('hello');logc({k:'sys',l:'Turned on bill reminders on this device'});save(true);sheetClose();
   say('Bill reminders are on. YAK sends a notification at 7pm the evening before'+(DDON()?' your direct debit leaves.':' a bill is due.'));scrollTo(0,0)}
- catch(e){rmPut({});sheetClose();say('YAK could not turn on bill reminders. Check your connection and try again.');scrollTo(0,0)}}
+ catch(e){dlog('remind','Turn on failed: '+(e&&e.message));rmPut({});sheetClose();say('YAK could not turn on bill reminders. Check your connection and try again.');scrollTo(0,0)}}
 async function rmTurnOff(){rmPut({x:true});if(!window.YAKDEMO)try{await swAsk({type:'yak-remind-off'})}catch(e){}logc({k:'sys',l:'Turned off bill reminders on this device'});save(true);sheetClose();say('Bill reminders are off on this device.');scrollTo(0,0)}
 function rmPreview(){const c=calc(),full=!HM()&&S.me.fromAcct==='yes',L=dueList(c).filter(x=>x.next&&(full?x.full:x.mine)>.004),o=[],m=rmMirror();
  if(DDON()&&+S.dd.a>0)o.push(['Direct debit tomorrow',gbp(+S.dd.a)+' to '+esc(mgrN())+' leaves your account tomorrow.']);else if(L.length)o.push([esc(L[0].n)+' is due tomorrow',gbp(full?L[0].full:L[0].mine)+(full||c.p<2?'':', your share')]);
@@ -1624,8 +1654,8 @@ async function checkUpdate(){
  try{
   const v=await liveVersion();
   if(v===VERSION){NEWV='';UPD='';say('You have the latest version ('+REL+').');scrollTo(0,0)}
-  else{UPD='Updating to '+(LIVEREL||'v'+v)+'...';render();setTimeout(()=>location.reload(),600)}
- }catch(e){UPD='';say('Could not check for updates. You may be offline.');scrollTo(0,0)}
+  else{dlog('update','Updating to '+(LIVEREL||'v'+v));UPD='Updating to '+(LIVEREL||'v'+v)+'...';render();setTimeout(()=>location.reload(),600)}
+ }catch(e){dlog('update','Update check failed: '+(e&&e.message));UPD='';say('Could not check for updates. You may be offline.');scrollTo(0,0)}
 }
 /* Quiet check each time YAK opens (and when it comes back from the background), so nobody has to remember to press the button */
 async function autoCheckUpdate(){
@@ -1810,7 +1840,7 @@ function themeSet(t){try{if(t==='auto')localStorage.removeItem('yak.theme');else
  document.querySelectorAll('#thseg button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));render()}
 themeMeta();try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',themeMeta)}catch(e){}
 /* offline app and storage that the browser should keep */
-if('serviceWorker' in navigator&&SWHOST)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+if('serviceWorker' in navigator&&SWHOST)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(e=>dlog('sw','Service worker failed to start: '+(e&&e.message))));
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persisted().then(p=>{if(!p)return navigator.storage.persist()}).catch(()=>{})}catch(e){}
 /* ---------- v4.2 Housemate direct debit: one payment to whoever manages the bills ----------
    S.dd = {on, a: monthly amount, d: day of the month, start:'YYYY-MM', m:{'YYYY-MM':{due, p, t}}} is the housemate's own data and is exported with it.
@@ -1892,6 +1922,55 @@ function hmBillList(c){const h=S.home;
  return `<div class="list">${rows}${rent}<div class="li tot"><span class="tx"><b>Your share each month</b></span><span class="am">${gbp(c.share)}</span></div></div>`}
 /* ---------- Page names (the desktop tabs; phones use the bottom tab bar) ---------- */
 const TITLES={hmpay:'My Payments',home:'House Finances',hmhome:'Household Bills',me:'Personal Finances',pay:'Payments',fc:'Savings Forecast',hist:'Monthly History',sim:'Scenario Simulator',log:'Change Log',help:'How to use YAK'};
+/* ---------- Ethereal 1.6: admin page ----------
+   Four quick taps on the release name in the footer open it, behind its own passcode. Only a PBKDF2 hash of that passcode is here,
+   and nothing behind it is secret: it shows this device's diagnostics and log (see yak.log above), which never include figures or names. */
+let ADMIN={s:'/SPp6XyMLHhLDDcSRES/9A==',i:150000,h:'UPvkv3cmfIEVVr1y0udSna33bZO7pnFEmhbiv4tv9Cw=',n:true},ADMOK=false,ADMF=0,ADMW=0,ADMT=[];
+function admTap(){const n=Date.now();ADMT=ADMT.filter(t=>n-t<1500);ADMT.push(n);if(ADMT.length>=4){ADMT=[];admOpen()}}
+function admOpen(){if(ADMOK)return admSheet();SH={k:'adm'};
+ sheetOpen(`<h3>Admin</h3><form onsubmit="return admTry(event)"><input id="admin" type="password" placeholder="Admin passcode" autocomplete="off" aria-label="Admin passcode"${ADMIN.n?' inputmode="numeric" pattern="[0-9]*"':''}><button class="btn" type="submit" style="width:100%;margin-top:10px">Open</button></form><p id="admerr" role="alert" style="min-height:20px;margin:8px 0 0;color:var(--bad);font-size:14px"></p>`,'#admin')}
+async function admTry(e){if(e)e.preventDefault();const i=document.getElementById('admin'),er=document.getElementById('admerr');if(!i)return false;
+ if(Date.now()<ADMW){er.textContent='Too many tries. Wait a minute, then try again.';return false}
+ let ok=false;try{ok=lockOK()&&(await lh(i.value,unb64(ADMIN.s),ADMIN.i))===ADMIN.h}catch(x){}
+ if(ok){ADMOK=true;ADMF=0;dlog('admin','Admin page opened');admSheet()}
+ else{if(++ADMF>=5){ADMF=0;ADMW=Date.now()+60000}i.value='';er.textContent='That passcode is not right.'}
+ return false}
+const dlTime=t=>{const d=new Date(t);return isNaN(d)?String(t):d.toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',second:'2-digit'})};
+/* names in this device's data, blanked from log messages in reports */
+function dlNames(){const o=new Set(),walk=(x,d)=>{if(!x||typeof x!=='object'||d>6)return;for(const k in x){const v=x[k];if(typeof v==='string'){if(/^(n|name|from)$/.test(k)&&v.trim().length>2)o.add(v.trim())}else walk(v,d+1)}};
+ try{walk(S,0)}catch(e){}try{walk(HH,0)}catch(e){}return[...o].sort((a,b)=>b.length-a.length)}
+function dlInfo(){const g=f=>{try{const v=f();return v===undefined||v===null||v===''?'-':String(v)}catch(e){return '?'}},yn=b=>b?'yes':'no',
+ sz=k=>{try{const v=localStorage.getItem(k);return v==null?null:v.length}catch(e){return null}};
+ return[['Version',REL+' ('+VERSION+')'],['Report made',g(()=>new Date().toLocaleString('en-GB'))+' '+g(()=>Intl.DateTimeFormat().resolvedOptions().timeZone)],
+ ['Page',location.origin+location.pathname+(window.YAKDEMO?' (demo)':'')],['Device',navigator.userAgent],
+ ['Screen',g(()=>innerWidth+'×'+innerHeight+' @'+devicePixelRatio+'x, theme '+themeGet())],
+ ['Installed app',g(()=>yn(matchMedia('(display-mode: standalone)').matches||navigator.standalone))],['Online',yn(navigator.onLine)],
+ ['Mode',g(()=>HM()?'Housemate':'Manager')],['Open tab',g(()=>S.tab)],['Saved data',g(()=>BROKEN?'damaged: '+dlScrub(BROKEN.why):HAD?'read OK':'none yet (starting values)')],
+ ['House bills',g(()=>S.home.bills.length)],['Personal bills',g(()=>S.me.bills.length)],['Months of history',g(()=>Object.keys(S.snap||{}).length)],
+ ['Changes logged',g(()=>(S.log||[]).length)],['Last change',g(()=>S.lastChange&&dlTime(S.lastChange))],['Last export',g(()=>M.last?dlTime(M.last):'never')],
+ ['Live sharing',g(()=>HH?(HH.sync?'joined, live':'pack files'):S.sync?'on (manager)':'off')],['Sync status',g(()=>SYS||'not run')],
+ ['Last sync',g(()=>{const a=HH&&HH.sync?HH.sync.at:S.sync&&S.sync.at;return a?dlTime(a):'never'})],
+ ['Sync requests today',g(()=>{const c=JSON.parse(localStorage.getItem(SYCK))||{};return(c.d===new Date().toISOString().slice(0,10)?c.n:0)+' of '+SYCAP})],
+ ['Bill reminders',g(()=>(rmGet().on?'on':'off')+', permission '+(window.Notification?Notification.permission:'n/a'))],
+ ['Service worker',g(()=>!('serviceWorker' in navigator)?'not supported':navigator.serviceWorker.controller?'running':'not running')],
+ ['Passcode lock',g(()=>yn(lockInfo()))],['Damaged data copy kept',g(()=>{const b=JSON.parse(localStorage.getItem('yak.broken'));return b?'yes, '+dlTime(b.at):'no'})],
+ ['Storage',[KEY,'budgit.meta',HKEY,LKEY,'yak.sync','yak.remind','yak.broken',DLK].map(k=>[k,sz(k)]).filter(x=>x[1]!==null).map(x=>x[0]+' '+x[1]).join(', ')||'-']]}
+function dlReport(){const N=dlNames(),R=t=>N.reduce((a,n)=>a.split(n).join('[name]'),String(t||'')),L=dlGet().slice().reverse();
+ return 'YAK diagnostics\n'+dlInfo().map(x=>x[0]+': '+x[1]).join('\n')+'\n\nLog, newest first ('+L.length+'):\n'+
+  (L.length?L.map(x=>dlTime(x.t)+'  '+x.k+'  '+R(x.m)+(x.n>1?'  (×'+x.n+')':'')+(x.s?'\n    '+x.s.split('\n').join('\n    '):'')).join('\n'):'(empty)')}
+async function dlCopy(b){const t=dlReport();let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){}
+ if(ok){const s=b&&(b.querySelector('span')||b);if(s){const o=s.innerHTML;s.textContent='Copied';setTimeout(()=>{s.innerHTML=o},1800)}return}
+ const d=document.getElementById('dlt');if(d)d.remove();
+ SH={k:'dlr'};sheetOpen(`<h3>Details</h3><p class="lbl" style="margin:0 0 8px">Select all of this and copy it.</p><textarea id="dlrt" readonly style="width:100%;height:50vh;font:12px/1.4 ui-monospace,monospace;text-align:left;padding:10px;box-sizing:border-box">${esc(t)}</textarea>`,'#dlrt')}
+function admSheet(){SH={k:'adm'};const L=dlGet().slice().reverse(),N=dlNames(),R=t=>N.reduce((a,n)=>a.split(n).join('[name]'),String(t||''));
+ sheetOpen(`<h3>Admin</h3><p class="lbl" style="margin:0 0 10px">Diagnostics for this device. Figures and names are never included.</p>
+ <table class="sum adm">${dlInfo().map(x=>`<tr><td>${esc(x[0])}</td><td>${esc(x[1])}</td></tr>`).join('')}</table>
+ <div class="mlinks" style="margin-top:12px"><button onclick="dlCopy(this)">${ico('exp')}<span>Copy report<small>Paste it into a message or a chat with Claude</small></span></button><button onclick="admTest()">${ico('help')}<span>Log a test error<small>Checks logging and the Copy details message</small></span></button><button onclick="admRefresh()">${ico('upd')}<span>Clear offline copy and reload<small>Gets the latest YAK. Your data stays.</small></span></button><button class="dz" onclick="admClear()">${ico('rst')}<span>Clear log</span></button></div>
+ <div class="shd">Log, newest first (${L.length})</div>${L.length?L.map(x=>`<details class="adml"><summary><small>${esc(dlTime(x.t))}${x.n>1?' ×'+x.n:''}</small> <b>${esc(x.k)}</b> ${esc(R(x.m))}</summary>${x.s?`<pre>${esc(x.s)}</pre>`:''}</details>`).join(''):'<p class="lbl">Nothing logged yet.</p>'}`)}
+function admClear(){try{localStorage.removeItem(DLK)}catch(e){}admSheet()}
+function admTest(){sheetClose();DLT=0;setTimeout(()=>{throw new Error('Test error from the admin page')},0)}
+async function admRefresh(){dlog('admin','Cleared offline copy and reloaded');try{const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}catch(e){}
+ try{const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(e){}location.reload()} // never unregisters: that would end bill reminders
 const PAGES=[['dash','Home'],['home','House'],['me','Personal'],['pay','Payments'],['fc','Forecast'],['hist','History'],['sim','Simulator'],['log','Changes'],['help','Instructions']];
 let MO=false;
 function mSync(){const b=document.getElementById('mbtn'),l=document.getElementById('mlist');if(!b||!l)return;b.setAttribute('aria-expanded',String(MO));l.classList.toggle('open',MO)}
@@ -1910,7 +1989,7 @@ function render(){
  PAGES.forEach(p=>{document.getElementById('t-'+p[0]).className=S.tab===p[0]?'on':''});
  document.getElementById('bnav').innerHTML=bnav();hxSync();sxSync();
  document.getElementById('app').innerHTML=banner()+(TITLES[tkey()]?`<h2 class="ptitle">${S.tab==='me'&&nm()?esc(nm())+'\'s Personal Finances':TITLES[tkey()]}</h2>`:'')+(S.tab==='dash'?(HM()?hmDash(c):dash(c)):S.tab==='home'?(HM()?hmHouse(c):home(c)):S.tab==='pay'?(HM()?hmPayPage(c):payPage(c,PN)):S.tab==='fc'?(noInc()||fc(c)):S.tab==='sim'?(noInc()||simPage(c)):S.tab==='hist'?(noInc()||hist(c)):S.tab==='log'?logPage():S.tab==='help'?helpPage():me(c))+`<p style="margin-top:30px"><small>Saved automatically in this browser. </small><span class="foot-acts"><button class="ghost" style="color:var(--acc)" onclick="openImport()">Import latest data</button><button class="ghost" onclick="reset()">Reset to starting values</button><br><button class="ghost" style="color:var(--acc)" onclick="checkUpdate()">Check for updates</button></span> <small>${UPD}</small></p>
- <details><summary><small>${REL}: version history</small></summary><table class="sum" style="margin-top:8px">${CHANGELOG.map(x=>`<tr><td><b>${x.r||'v'+x.v}</b> <small>${x.d}</small></td><td style="text-align:left"><ul style="margin:0;padding-left:18px">${x.n.map(t=>'<li>'+esc(t)+'</li>').join('')}</ul></td></tr>`).join('')}</table></details>`;
+ <details><summary onclick="admTap()"><small>${REL}: version history</small></summary><table class="sum" style="margin-top:8px">${CHANGELOG.map(x=>`<tr><td><b>${x.r||'v'+x.v}</b> <small>${x.d}</small></td><td style="text-align:left"><ul style="margin:0;padding-left:18px">${x.n.map(t=>'<li>'+esc(t)+'</li>').join('')}</ul></td></tr>`).join('')}</table></details>`;
  if(S.tab==='sim')simDraw(PLAY);
  if(PLAY)countUp();
  const ap=document.getElementById('app');if(ENTER&&!RM){ap.classList.remove('enter');void ap.offsetWidth;ap.classList.add('enter');clearTimeout(ENT);ENT=setTimeout(()=>ap.classList.remove('enter'),700)}ENTER=false;
@@ -1921,8 +2000,9 @@ function render(){
 }
 let LW=document.documentElement.clientWidth;
 addEventListener('resize',()=>{const w=document.documentElement.clientWidth;if(w!==LW){LW=w;if(S.tab==='fc'||S.tab==='sim'||S.tab==='hist')render()}});
-if(!BROKEN)try{if(migrate())save(true);render()}catch(e){BROKEN={why:'YAK could not open it ('+String(e&&e.message||e).slice(0,60)+')'};try{RAW0===null?localStorage.removeItem(KEY):localStorage.setItem(KEY,RAW0)}catch(_){}}
-if(BROKEN)render();
+if(!BROKEN)try{if(migrate())save(true);render()}catch(e){dlog('error','Startup: '+(e&&e.message||e),e&&e.stack);BROKEN={why:'YAK could not open it ('+String(e&&e.message||e).slice(0,60)+')'};try{RAW0===null?localStorage.removeItem(KEY):localStorage.setItem(KEY,RAW0)}catch(_){}}
+dlog('open','Opened '+REL+(matchMedia('(display-mode: standalone)').matches||navigator.standalone?' (installed app)':' (browser)'));
+if(BROKEN){dlog('data','Saved data could not be read: '+BROKEN.why);render()}
 else{autoCheckUpdate();sySync(true);setTimeout(()=>rmSend(),4000)}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)autoCheckUpdate()});
 addEventListener('pageshow',e=>{if(e.persisted)autoCheckUpdate()});
