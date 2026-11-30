@@ -1925,10 +1925,10 @@ const TITLES={hmpay:'My Payments',home:'House Finances',hmhome:'Household Bills'
 /* ---------- Ethereal 1.6: admin page ----------
    Four quick taps on the release name in the footer open it, behind its own passcode. Only a PBKDF2 hash of that passcode is here,
    and nothing behind it is secret: it shows this device's diagnostics and log (see yak.log above), which never include figures or names. */
-let ADMIN={s:'X58XGsS8hoDugZXzQ3uO5w==',i:150000,h:'3ldyMP2gc/LpWsZVWKQm3DGCgLxJY23g978Y+O6FeNs='},ADMOK=false,ADMF=0,ADMW=0,ADMT=[];
+let ADMIN={s:'/SPp6XyMLHhLDDcSRES/9A==',i:150000,h:'UPvkv3cmfIEVVr1y0udSna33bZO7pnFEmhbiv4tv9Cw=',n:true},ADMOK=false,ADMF=0,ADMW=0,ADMT=[];
 function admTap(){const n=Date.now();ADMT=ADMT.filter(t=>n-t<1500);ADMT.push(n);if(ADMT.length>=4){ADMT=[];admOpen()}}
 function admOpen(){if(ADMOK)return admSheet();SH={k:'adm'};
- sheetOpen(`<h3>Admin</h3><form onsubmit="return admTry(event)"><input id="admin" type="password" placeholder="Admin passcode" autocomplete="off" aria-label="Admin passcode"><button class="btn" type="submit" style="width:100%;margin-top:10px">Open</button></form><p id="admerr" role="alert" style="min-height:20px;margin:8px 0 0;color:var(--bad);font-size:14px"></p>`,'#admin')}
+ sheetOpen(`<h3>Admin</h3><form onsubmit="return admTry(event)"><input id="admin" type="password" placeholder="Admin passcode" autocomplete="off" aria-label="Admin passcode"${ADMIN.n?' inputmode="numeric" pattern="[0-9]*"':''}><button class="btn" type="submit" style="width:100%;margin-top:10px">Open</button></form><p id="admerr" role="alert" style="min-height:20px;margin:8px 0 0;color:var(--bad);font-size:14px"></p>`,'#admin')}
 async function admTry(e){if(e)e.preventDefault();const i=document.getElementById('admin'),er=document.getElementById('admerr');if(!i)return false;
  if(Date.now()<ADMW){er.textContent='Too many tries. Wait a minute, then try again.';return false}
  let ok=false;try{ok=lockOK()&&(await lh(i.value,unb64(ADMIN.s),ADMIN.i))===ADMIN.h}catch(x){}

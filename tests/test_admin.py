@@ -58,7 +58,7 @@ def test_wrong_passcode_is_refused_and_right_one_opens(open_app):
 
 def test_passcode_is_not_in_the_page(open_app):
     app = open_app(data=household())
-    assert app.js('Object.keys(ADMIN).sort().join()') == 'h,i,s'
+    assert app.js('Object.keys(ADMIN).sort().join()') == 'h,i,n,s'
 
 
 def test_uncaught_error_is_logged_with_stack_and_offers_copy_details(open_app):
