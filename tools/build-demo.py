@@ -83,6 +83,9 @@ const common=[
  ['Your name',()=>{},()=>nameSheet()],
  ['Savings goal',()=>{},()=>goalSheet()],
  ['Set a passcode',()=>{LK={mode:'set',err:''}},()=>{const c=document.getElementById('lkc');if(c)c.scrollIntoView({block:'center'})}],
+ ['Admin: passcode (4 taps on the release name)',()=>{ADMOK=false},()=>admOpen()],
+ ['Admin page',()=>{ADMOK=true;dlog('sync','Fetch failed: Failed to fetch');dlog('error','Example error','Error\n    at demo (index.html:1:1)')},()=>admSheet()],
+ ['Something went wrong (Copy details)',()=>{},()=>{DLT=0;dlToast()}],
  ['Lock screen (passcode 1234)',async()=>{await lockSet('1234');LOCKED=true}]];
 const T={
  mgr:{note:'You manage the house bills and share them with housemates, live or as pack files.',items:[
@@ -156,7 +159,7 @@ const T={
   ...common]}};
 const lab=()=>{document.getElementById('tourb').textContent='Demo: '+(UT==='hm'?'Housemate':'Manager');document.querySelectorAll('#tourut button').forEach(b=>b.classList.toggle('on',b.dataset.u===UT));document.getElementById('tourn').textContent=T[UT].note;
  document.getElementById('tourl').innerHTML='<div class="h">Screens and prompts</div>'+T[UT].items.map((t,i)=>`<button data-i="${i}">${t[0]}</button>`).join('')};
-const run=async it=>{clr();try{if(it)await it[1]()}catch(x){MSG='Demo: '+x.message}PLAY=true;ENTER=true;render();scrollTo(0,0);if(it&&it[2])setTimeout(it[2],120)};
+const run=async it=>{clr();{const d=document.getElementById('dlt');if(d)d.remove()}try{if(it)await it[1]()}catch(x){MSG='Demo: '+x.message}PLAY=true;ENTER=true;render();scrollTo(0,0);if(it&&it[2])setTimeout(it[2],120)};
 document.getElementById('tourb').onclick=()=>{document.getElementById('tourp').hidden^=1};
 document.getElementById('tourut').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.u===UT)return;UT=b.dataset.u;lab();run(null)};
 document.getElementById('tourl').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.getElementById('tourp').hidden=true;run(T[UT].items[+b.dataset.i])};
@@ -169,7 +172,7 @@ s = s.replace('<script>\nconst VERSION', seed).rstrip()[:-len('</body></html>')]
 h1 = '<h1 onclick="tab(\'dash\')">YAK<span>.</span></h1>'
 assert s.count(h1) == 1
 s = s.replace(h1, h1 + '<span class="demopill" title="This is a demo with sample figures, not your live YAK">Demo</span>')
-s = s.replace('</style></head>', 'header .demopill{align-self:center;margin-left:-14px;font:800 11px var(--f);letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--dot);border-radius:99px;padding:4px 10px;line-height:1.2}@media(max-width:640px){header .demopill{margin-left:0}}</style></head>', 1)
+s = s.replace('</style></head>', 'header .demopill{align-self:center;margin-left:-14px;font:800 11px var(--f);letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--dot);border-radius:99px;padding:4px 10px;line-height:1.2}@media(max-width:640px){header .demopill{margin-left:0}}.dlt{top:calc(70px + env(safe-area-inset-top,0px));bottom:auto!important}</style></head>', 1)
 import re
 rel = re.search(r'<meta name="release" content="([^"]+)"', s)
 s, n = re.subn(r'<title>[^<]*</title>', '<title>YAK demo (%s)</title>' % (rel.group(1) if rel else 'v' + ver), s, count=1)
