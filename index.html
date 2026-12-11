@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>YAK – Ethereal 1.6.0</title>
-<meta name="version" content="5.6.0">
-<meta name="release" content="Ethereal 1.6.0">
+<title>YAK – Liquid 0.1.0</title>
+<meta name="version" content="6.0.0">
+<meta name="release" content="Liquid 0.1.0">
 <meta name="apple-mobile-web-app-title" content="YAK"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#262624"><script>try{var t=localStorage.getItem("yak.theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -364,9 +364,10 @@ details.fold table{border:0;border-radius:0;border-top:1px solid var(--line)}
 <div class="tour" id="tour" hidden role="dialog" aria-modal="true" aria-label="Welcome tour"></div>
 <input id="imp" type="file" accept=".json,application/json" class="hide" onchange="doImport(this)">
 <script>
-const VERSION='5.6.0',REL='Ethereal 1.6.0'; // VERSION is the number YAK uses to check for updates and stamp files. REL is the release name people see: dev builds are Ethereal 0.1.0, main starts at Ethereal 1.0.0, then 1.0.1 for fixes and 1.1.0 for features.
+const VERSION='6.0.0',REL='Liquid 0.1.0'; // VERSION is the number YAK uses to check for updates and stamp files. REL is the release name people see: dev builds are Ethereal 0.1.0, main starts at Ethereal 1.0.0, then 1.0.1 for fixes and 1.1.0 for features.
 // Versioning: MAJOR = breaking changes to saved data or layout, MINOR = new features, PATCH = fixes and tweaks. Add newest entry first, with at most three short bullet points (n).
 const CHANGELOG=[
+{v:'6.0.0',r:'Liquid 0.1.0',d:'11 Dec 2026',n:['Liquid redesign begins: new look with dark and light themes, Liquid Glass tab bar and header']},
 {v:'5.6.0',r:'Ethereal 1.6.0',d:'30 Nov 2026',n:['Admin page: tap Ethereal 4 times, passcode protected','Diagnostics log with error stack traces, never figures or names','Copy details when something goes wrong, for quick support']},
 {v:'5.5.3',r:'Ethereal 1.5.3',d:'30 Nov 2026',n:['A damaged backup file is now refused with the reason, and can no longer replace your data','If saved data is ever damaged, YAK offers to restore a backup or start fresh instead of not opening']},
 {v:'5.5.2',r:'Ethereal 1.5.2',d:'29 Nov 2026',n:['Behind the scenes: automated tests now check every update before it goes out']},
