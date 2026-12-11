@@ -3,9 +3,9 @@
   "name": "yak-sync",
   "ok": true,
   "url": "https://yak-sync.jake-rjames.workers.dev",
-  "sha": "d6a3607b0108f1928b517ad24e10ff3eaa3f40dc",
-  "at": "2026-11-30T11:57:22.327Z",
-  "log": "\n ⛅️ wrangler 4.169.1\n────────────────────\n\nCloudflare collects anonymous telemetry about your usage of Wrangler. Learn more at https://github.com/cloudflare/workers-sdk/tree/main/packages/wrangler/telemetry.md\nTotal Upload: 11.17 KiB / gzip: 3.87 KiB\nYour Worker has access to the following bindings:\nBinding                                        Resource          \nenv.KV (ed61b56281b344298eaa2e84759f6158)      KV Namespace      \n\nUploaded yak-sync (1.57 sec)\nDeployed yak-sync triggers (0.75 sec)\n  https://yak-sync.jake-rjames.workers.dev\n  schedule: 0 18 * * *\n  schedule: 0 19 * * *\nCurrent Version ID: b12e02ac-ae2a-4acf-a2a0-06486fa3c6fd\n",
+  "sha": "d7027368d864293a5e6f8bbea8621815548f3a6b",
+  "at": "2026-12-11T14:43:13.471Z",
+  "log": "\n ⛅️ wrangler 4.173.1\n────────────────────\n\nCloudflare collects anonymous telemetry about your usage of Wrangler. Learn more at https://github.com/cloudflare/workers-sdk/tree/main/packages/wrangler/telemetry.md\nTotal Upload: 11.17 KiB / gzip: 3.87 KiB\nYour Worker has access to the following bindings:\nBinding                                        Resource          \nenv.KV (ed61b56281b344298eaa2e84759f6158)      KV Namespace      \n\nUploaded yak-sync (1.79 sec)\nDeployed yak-sync triggers (0.70 sec)\n  https://yak-sync.jake-rjames.workers.dev\n  schedule: 0 18 * * *\n  schedule: 0 19 * * *\nCurrent Version ID: 24d72da5-977d-40aa-9171-d2302e463401\n",
   "secrets": {
     "CLOUDFLARE_API_TOKEN": true,
     "CLOUDFLARE_ACCOUNT_ID": false,
