@@ -361,6 +361,50 @@ details.fold table{border:0;border-radius:0;border-top:1px solid var(--line)}
 .tour .tcol{display:grid;gap:8px;margin-top:20px}.tour .tcol .btn{width:100%;min-height:48px;justify-content:center}
 .tour .tin{animation:tin .32s cubic-bezier(.2,.8,.2,1)}@keyframes tin{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
 @media(prefers-reduced-motion:reduce){.tour *{transition:none!important;animation:none!important}}
+/* ================= Liquid layer: shared components restyled to v5 ================= */
+main{max-width:720px}@media(min-width:900px){main{max-width:980px}}
+.card{border-radius:22px;padding:16px 18px}
+h2{font:700 12px var(--f);color:var(--mute);text-transform:uppercase;letter-spacing:1px;margin:22px 2px 10px}
+.ptitle{font:800 32px var(--f);letter-spacing:-1px;color:var(--ink);text-transform:none;margin:8px 0 14px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.greet{font-size:15px;color:var(--mute);margin:6px 2px 12px}
+.btn{border-radius:999px;background:var(--acc);color:var(--onacc);border-color:var(--acc);font-weight:700}
+.btn.out{background:var(--chip);color:var(--ink);border-color:var(--line)}
+.btn.sm{border-radius:999px}
+.tdr .btn{background:var(--accbg);color:var(--acc);border:0;height:36px;padding:0 12px}
+:where(input:not([type=range]),select){background:var(--chip);border-radius:14px}
+table{border-radius:18px}
+.sheet{background:var(--sheet);border-radius:28px 28px 0 0}@media(min-width:641px){.sheet{border-radius:28px}}
+.sheet .grab{background:var(--faint)}
+.list{border-radius:22px}
+.todo{border-radius:18px}.todo .cnt{background:var(--acc);color:var(--onacc)}
+.yhero{background:var(--glass);color:var(--ink);border:1px solid var(--gborder);box-shadow:var(--gshadow);border-radius:28px;-webkit-backdrop-filter:blur(24px) saturate(165%);backdrop-filter:blur(24px) saturate(165%)}
+.yhero::before{opacity:.5}.yhero .hl,.yhero .hs{color:var(--mute)}.yhero .hi{color:var(--mute)}
+.lnk{background:none;border:0;padding:0;color:var(--acc);font:inherit;font-weight:700;cursor:pointer}
+.big2{font:800 40px var(--f);letter-spacing:-1.5px;margin:4px 0 8px}
+/* Home graph card */
+.lqh{border-radius:28px;padding:20px 18px 14px;margin-bottom:14px}
+.lqt{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.lqt .cap{font-size:12px;color:var(--mute)}.lqt .amt{font:800 38px var(--f);letter-spacing:-1.5px;line-height:1.1;font-variant-numeric:tabular-nums}
+.lqfree{text-align:right;background:none;border:0;color:var(--ink);padding:0;font:inherit;cursor:pointer;flex:none}.lqfree span,.lqfree small{display:block;font-size:12px;color:var(--mute)}.lqfree small{font-size:11px}.lqfree b{display:block;font:800 22px var(--f);color:var(--acc)}
+.lqbub{height:26px;margin-top:6px;position:relative}.lqbub span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--chip);color:var(--mute);transition:left .15s}
+.lqbub span.k{background:var(--accbg);color:var(--acc)}.lqbub span.p{background:var(--goodbg);color:var(--good)}
+.lqg{display:block;width:100%;height:auto;max-height:180px;overflow:visible;touch-action:none;cursor:ew-resize}
+.lqg .ga{fill:var(--area)}.lqg .gh{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}.lqg .gf{fill:none;stroke:var(--acc);stroke-width:2.5;stroke-dasharray:2 6;stroke-linecap:round}
+.lqg .gk{fill:var(--acc)}.lqg .gd{fill:var(--faint)}.lqg .gp{fill:var(--good)}.lqg .gs{stroke:var(--faint);stroke-width:1}.lqg .gr{fill:none;stroke:var(--faint);stroke-width:2}.lqg .gdot{fill:var(--ink)}
+.lqax{display:flex;justify-content:space-between;font-size:11px;color:var(--mute);margin-top:6px}.lqax .pd{color:var(--good);font-weight:700}
+.lqh hr{border:0;height:1px;background:var(--line);margin:14px 0 12px}
+.lqnone{font-size:14px;color:var(--mute);margin:14px 0 0}
+.lqsave{width:100%;display:flex;align-items:center;gap:12px;background:none;border:0;color:var(--ink);padding:0;text-align:left;font:13px/1.4 var(--f);cursor:pointer}.lqsave small{color:var(--mute);font-size:13px}.lqsave>svg:last-child{width:16px;height:16px;margin-left:auto;color:var(--mute);flex:none}
+.lqsave .hd.up{color:var(--good)}.lqsave .hd.dn{color:var(--bad)}
+.lqring{width:40px;height:40px;flex:none}.lqring circle{fill:none;stroke:var(--chip);stroke-width:6}.lqring .v{stroke:var(--good);stroke-linecap:round}
+.lqup{display:flex;gap:10px;overflow-x:auto;margin:0 -24px;padding:0 24px 2px;scrollbar-width:none}.lqup::-webkit-scrollbar{display:none}
+@media(max-width:640px){.lqup{margin:0 -16px;padding:0 16px 2px}}
+.lqup .card{flex:none;width:118px;border-radius:18px;padding:12px 14px;text-align:left;color:var(--ink);font:inherit;cursor:pointer}
+.lqup .w{display:block;font-size:11px;font-weight:700;color:var(--mute)}.lqup .w.a{color:var(--acc)}.lqup b{display:block;font-size:14px;font-weight:600;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lqup em{display:block;font-style:normal;font-size:17px;font-weight:800;margin-top:2px}.lqup i{display:block;height:4px;border-radius:2px;background:var(--acc);margin-top:10px}.lqup i.me{background:var(--good)}
+.lqrow{width:100%;margin-top:14px;border-radius:18px;padding:14px 16px;display:flex;align-items:center;gap:12px;color:var(--ink);text-align:left;font:inherit;cursor:pointer}.lqrow>svg{width:22px;height:22px;color:var(--acc);flex:none}.lqrow>svg:last-child{width:16px;height:16px;color:var(--mute)}
+.lqrow span{flex:1}.lqrow b{display:block;font-size:15px}.lqrow small{display:block;font-size:12px;color:var(--mute)}.lqrow em{font-style:normal;color:var(--bad);font-weight:700}
+.dchips{display:flex;flex-wrap:wrap;gap:6px}.dchips button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--chip);color:var(--ink);font:600 14px var(--f);cursor:pointer}.dchips button.on{background:var(--acc);color:var(--onacc);border-color:var(--acc)}.dchips button.wide{width:auto;border-radius:999px;padding:0 14px}
 @media(prefers-reduced-motion:reduce){#app.enter>*,.mpanel,.ring .rv.anim,.inR,.inL,.up,.drop{animation:none!important}.sheet,.scrim,.lgon,.bnav button,.mtitle{transition:none!important}}
 @media(prefers-reduced-motion:reduce){.dseg,.ln,.ar,.pt{animation:none!important}.sdseg{transition:none}.mbtn,.mbtn svg,.mlist,.mlist>div,.mlist button{transition:none!important}}
 .hd{font-weight:700;font-size:.85em;white-space:nowrap}.hd.up{color:var(--good,#5b9a6a)}.hd.dn{color:var(--bad)}
@@ -1180,10 +1224,65 @@ function monthStrip(c){const m=outSum(c);if(!m.D.length)return '';
 /* House bills and Personal bills tiles only show on Home while the chart is empty (no income yet), as the chart key shows them otherwise */
 const shTile=c=>tcard(c.p>1?'House bills (your share)':'House bills',gbp(c.share),'home');
 const glanceBox=t=>t.trim()?`<h2>At a glance</h2><div class="glance2">${t}</div>`:'';
-function dash(c){const inc=+S.me.salary>0;
- return heroBox(c)+todoCard()+monthStrip(c)+glanceBox(`${payTile(c)}${inc?'':shTile(c)+tcard('Personal bills',gbp(c.mine),'me')}${c.yes?card('Owed back to you each month',gbp(c.back)):(S.me.fromAcct===null?tcard('Household bills paid from','Not set yet','me'):'')}`)+`
- <h2>Where your income goes</h2>${donutCard(c)}
- <div style="margin-top:16px" id="lkc">${LK.mode?lockCard():''}</div>`}
+function dash(c){const n=nm();
+ return `<p class="greet">${greet()}${n?', '+esc(n):''}</p>`+lqHero(c)+todoCard()+lqComing(c)+lqPayRow(c)+`<div style="margin-top:16px" id="lkc">${LK.mode?lockCard():''}</div>`}
+/* ---------- Liquid Home: left to pay by day (step graph), Free till payday, saving line ----------
+   Figures come from outList (what leaves your account: the full bill when you are the main bill payer) and calc(). Nothing new is saved
+   apart from an optional payday (S.me.payday, a day of the month) set from the Free till payday sheet. */
+let LQD=null,LQM=null,LQG=false;
+const payDay=()=>{const d=Math.round(+S.me.payday||0);return d>=1&&d<=31?d:0};
+function freeInfo(){const now=new Date(),y=now.getFullYear(),mo=now.getMonth(),td=now.getDate(),L=new Date(y,mo+1,0).getDate(),sp=+S.me.spend||0,pd=payDay();
+ let nx=pd?new Date(y,mo,Math.min(pd,L)):new Date(y,mo,L);if(nx.getDate()<=td){const L2=new Date(y,mo+2,0).getDate();nx=new Date(y,mo+1,Math.min(pd||L2,L2))}
+ const days=Math.round((nx-new Date(y,mo,td))/864e5),day=sp/L;return {sp,L,day:rd2(day),days,free:rd2(Math.min(sp,day*days)),nx,pd,set:!!pd}}
+function lqModel(c){const m=outSum(c),now=new Date(),L=new Date(now.getFullYear(),now.getMonth()+1,0).getDate(),td=now.getDate(),D=m.D,tot=m.tot;
+ const left=d=>rd2(tot-sum(D.filter(x=>x.day<=d),x=>x.a)),fi=freeInfo(),pd=fi.nx.getMonth()===now.getMonth()?fi.nx.getDate():0;
+ const keys=[...new Set(D.map(x=>x.day).concat(pd?[pd]:[]))];return {m,L,td,D,tot,left,keys,pd,mon:now.toLocaleString('en-GB',{month:'short'}),mlong:m.mname}}
+const lqX=(d,L)=>4+(d-1)*(304/(L-1)),lqY=(v,t)=>12+(1-v/Math.max(1,t))*120;
+function lqStep(M,a,b){let p=`M${lqX(a,M.L).toFixed(1)} ${lqY(M.left(a),M.tot).toFixed(1)} `;for(let d=a+1;d<=b;d++)p+=`L${lqX(d,M.L).toFixed(1)} ${lqY(M.left(d-1),M.tot).toFixed(1)} L${lqX(d,M.L).toFixed(1)} ${lqY(M.left(d),M.tot).toFixed(1)} `;return p}
+function lqHero(c){const M=LQM=lqModel(c),fi=freeInfo(),sal=+S.me.salary||0;if(LQD==null||LQD>M.L)LQD=M.td;
+ const share=c.yes&&c.p>1?rd2(sum(M.D.filter(x=>x.w!=='me'),x=>x.w==='rent'?(+S.home.rentTotal||0)/c.p:(()=>{const b=S.home.bills[x.i];return b.t==='each'?+b.a||0:(+b.a||0)/c.p})())+sum(M.D.filter(x=>x.w==='me'),x=>x.a)):0;
+ const free=fi.sp>0?`<button class="lqfree" onclick="freeSheet()"><span>Free till payday</span><b>${gbp(fi.free)}</b><small>${gbp(fi.day)} a day</small></button>`:'';
+ const graph=M.D.length?`<div class="lqbub"><span id="lqbub"></span></div>
+  <svg class="lqg" id="lqg" viewBox="0 0 312 150" aria-hidden="true" onpointerdown="lqDown(event)" onpointermove="lqMove(event)" onpointerup="lqUp(event)" onpointercancel="lqUp(event)"><rect width="312" height="150" fill="transparent"/>
+  <path class="ga" d="${lqStep(M,1,M.L)}L${lqX(M.L,M.L).toFixed(1)} 150 L${lqX(1,M.L).toFixed(1)} 150 Z"/><path class="gh" d="${lqStep(M,1,M.td)}"/><path class="gf" d="${lqStep(M,M.td,M.L)}"/>
+  ${M.keys.map(d=>`<circle cx="${lqX(d,M.L).toFixed(1)}" cy="146" r="${d===M.pd?4:3}" class="${d===M.pd?'gp':d<M.td?'gd':'gk'}"/>`).join('')}
+  <line id="lqsl" y1="0" y2="150" class="gs"/><circle id="lqsr" r="12" class="gr"/><circle id="lqsd" r="7" class="gdot"/></svg>
+  <label class="sr">Day in ${M.mlong}<input type="range" min="1" max="${M.L}" value="${LQD}" oninput="lqDay(+this.value)"></label>
+  <div class="lqax"><span>1 ${M.mon}</span><span>Drag to see any day</span><span class="${M.pd?'pd':''}">${M.pd?'Payday '+M.pd:M.L+' '+M.mon}</span></div>`
+  :`<p class="lqnone">Give your bills the day they are taken and YAK draws what is left to pay each day. <button class="lnk" onclick="tab('home')">Add dates</button></p>`;
+ const sv=sal?`<button class="lqsave" onclick="tab('hist')">${lqRing()}<span><b>${c.yes?'Once repaid, you save ':'You save '}${gbp(c.save)} a month</b> · ${Math.round(c.save/sal*100)}% of income<br><small>${+S.goal.a?'Goal '+Math.round(Math.min(1,(+S.fcStart||0)/(+S.goal.a))*100)+'% · ':''}${heroDelta().replace(/<\/?button[^>]*>/g,'')||'Tap to see your timeline'}</small></span>${ico('chev')}</button>`
+  :`<button class="lqsave" onclick="incGo()">${lqRing()}<span><b>Add your income</b><br><small>On Personal, to see what you can save</small></span>${ico('chev')}</button>`;
+ return `<section class="lqh glass"><div class="lqt"><div><div class="cap" id="lqcap"></div><div class="amt" id="lqamt"></div><div class="cap">${M.D.length?`of ${gbp(M.tot)} this month · ${gbp(M.m.paid)} paid${share?' · your share '+gbp(share):''}`:''}</div></div>${free}</div>${graph}<hr>${sv}</section>`}
+function lqRing(){const G=+S.goal.a||0,p=G?Math.max(0,Math.min(1,(+S.fcStart||0)/G)):0;return `<svg class="lqring" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="23"/><circle class="v" cx="28" cy="28" r="23" stroke-dasharray="${(p*144.5).toFixed(1)} 144.5" transform="rotate(-90 28 28)"/></svg>`}
+function lqPaint(){const M=LQM;if(!M)return;const d=Math.max(1,Math.min(M.L,LQD||M.td)),$=i=>document.getElementById(i);if(!$('lqcap'))return;
+ $('lqcap').textContent='Left to pay · '+(d===M.td?'Today, '+d+' '+M.mon:fdd(new Date(new Date().getFullYear(),new Date().getMonth(),d)));
+ $('lqamt').textContent=gbp(M.D.length?M.left(d):0);if(!$('lqg'))return;
+ const x=lqX(d,M.L),y=lqY(M.left(d),M.tot),ev=M.D.filter(z=>z.day===d),key=M.keys.includes(d);
+ $('lqsl').setAttribute('x1',x);$('lqsl').setAttribute('x2',x);['lqsr','lqsd'].forEach(i=>{$(i).setAttribute('cx',x);$(i).setAttribute('cy',y)});$('lqsr').setAttribute('r',key?12:9);
+ let t=d===M.td?'Drag the graph to see any day':d<M.td?'Already paid by then':'Everyday spending only';
+ if(ev.length)t=ev.map(z=>z.n+' '+gbp(z.a)).join(' · ')+(d===M.td?' leaves today':d===M.td+1?' leaves tomorrow':d<M.td?' paid':' on the '+d+ordS(d));
+ if(d===M.pd)t='Payday'+(c0().yes?' · housemates pay you back too':' · your pay arrives');
+ const b=$('lqbub');b.textContent=t;b.className=key?(d===M.pd?'k p':'k'):'';b.style.left=Math.min(78,Math.max(22,x/312*100))+'%';
+ const r=document.querySelector('.lqh input[type=range]');if(r&&+r.value!==d)r.value=d}
+const c0=()=>calc(),ordS=d=>(d%10===1&&d!==11)?'st':(d%10===2&&d!==12)?'nd':(d%10===3&&d!==13)?'rd':'th';
+function lqDayAt(e){const M=LQM,r=e.currentTarget.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*312;let d=Math.min(M.L,Math.max(1,Math.round((x-4)/(304/(M.L-1)))+1));const k=M.keys.find(k=>Math.abs(lqX(k,M.L)-x)<9);return k||d}
+function lqDay(d){if(d===LQD)return;LQD=d;lqPaint()}
+function lqDown(e){LQG=true;try{e.currentTarget.setPointerCapture(e.pointerId)}catch(_){}lqDay(lqDayAt(e))}
+function lqMove(e){if(LQG)lqDay(lqDayAt(e))}
+function lqUp(){LQG=false}
+function freeSheet(){const f=freeInfo(),pd=f.pd;SH={k:'free'};
+ sheetOpen(`<h3>Free till payday</h3><p class="big2">${gbp(f.free)}</p><p class="lbl" style="margin:0 0 12px">YAK does not see your bank balance. It takes the <b>${gbp(f.sp)}</b> you allocate for everyday spending each month (on Personal), spreads it evenly over ${f.L} days (<b>${gbp(f.day)} a day</b>), and counts the <b>${f.days} day${f.days===1?'':'s'}</b> until payday on ${fdd(f.nx)}.</p>
+ <p class="lbl" style="margin:0 0 6px">It is a guide to what is left for everyday spending, not what is in your account.</p>
+ <div class="sf"><span>Payday</span><div class="dchips">${[...Array(31)].map((_,i)=>`<button class="${pd===i+1?'on':''}" onclick="paySet(${i+1})" aria-pressed="${pd===i+1}">${i+1}</button>`).join('')}<button class="${pd?'':'on'} wide" onclick="paySet(0)" aria-pressed="${!pd}">Last day of the month</button></div></div>
+ <div class="acts"><button class="btn" onclick="sheetClose()">Done</button></div>`)}
+function paySet(d){const o=payDay();if(d===o)return;if(d)S.me.payday=d;else delete S.me.payday;logc({k:'chg',p:'me.payday',l:'Payday',f:'text',o:o?'Day '+o:'Last day of the month',n:d?'Day '+d:'Last day of the month'});save();render();freeSheet()}
+function lqComing(c){const m=outSum(c),U=[...m.T,...m.F].slice(0,8);if(!U.length)return '';const mx=Math.max(1,...U.map(x=>x.a));
+ return `<h2>Coming up</h2><div class="lqup scroll">${U.map(x=>`<button class="card" onclick="tab('pay')"><span class="w${x.st==='today'||whenTxt(x.dt)==='Tomorrow'?' a':''}">${x.st==='today'?'Today':whenTxt(x.dt)}</span><b>${esc(x.n)}</b><em>${gbp(x.a)}</em><i style="width:${Math.max(14,x.a/mx*100).toFixed(0)}%" class="${x.w==='me'?'me':''}"></i></button>`).join('')}</div>`}
+function lqPayRow(c){if(PAYOFF())return '';const m=outSum(c);let l='',ov='';
+ if(c.p>1&&S.me.fromAcct==='yes'){let o=0,out=0;payMonths().forEach(k=>{for(let i=0;i<nOf(k,c);i++){const s=pst(k,i,c);out+=s.out;if(s.st==='over')o+=s.out}});
+  l=out>.005?gbp(out)+' still to be paid back':'Everyone has paid you back';if(o>.005)ov=gbp(o)+' overdue'}
+ else l=m.D.length?(m.done?'All paid for '+m.mname:gbp(m.left)+' of bills still to leave'):'Bills out this month';
+ return `<button class="card lqrow" onclick="tab('pay')">${ico('pay')}<span><b>Payments</b><small>${l}${ov?' · <em>'+ov+'</em>':''}</small></span>${ico('chev')}</button>`}
 /* ---------- v4.3 Monthly snapshots: S.snap = {'YYYY-MM': {i,h,b,s,v,d,hb,pb,fd,f}}
    v4.3.1: d/fd are that month's one-off costs from Forecast (S.fc), and v (could save) has them taken away. is kept in your data and exported with it.
    YAK saves the current month automatically whenever your figures change, and each month freezes when it ends.
@@ -1319,12 +1418,11 @@ function packCard(){if(!HH)return '';const j=HH.pack;if(HH.sync)return syCard();
  return `<div class="card" style="margin:16px 0"><div style="display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap"><span><b>Household pack</b> <span class="lkpill off">Read only</span><br><small>${packBy(j)?'From <b>'+esc(packBy(j))+'</b>. ':''}Pack ${+j.seq||1}, updated <b>${j.exported?stamp(j.exported):'unknown'}</b>${!packBy(j)&&j.device?' on '+esc(j.device):''}. Imported here ${dd(HH.imported)}.</small></span></div>${HH.diff&&HH.diff.length?`<p style="margin:8px 0 0"><small><b>Last update:</b> ${esc(HH.diff.join(' · '))}</small></p>`:''}<div class="bar" style="margin-top:12px"><button class="btn sm" onclick="openImport()">Import new pack</button><button class="btn sm out" onclick="LEAVE=true;render();scrollTo({top:0,behavior:'smooth'})">Leave housemate mode</button></div></div>`}
 function dueTable(c,L){
  return `<div class="scroll"><table><tr><th>Bill</th><th>Next due</th><th>Your share</th><th>Full bill</th></tr>${L.map(x=>`<tr><td>${esc(x.n)}${x.t==='each'?'<br><small>Each person pays this</small>':''}</td><td style="white-space:nowrap">${x.next?whenTxt(x.next):'<small>'+(esc(x.d)||'Not set')+'</small>'}</td><td><b>${gbp(x.mine)}</b></td><td><small>${gbp(x.full)}</small></td></tr>`).join('')}<tr class="tot"><td>Total each month</td><td></td><td>${gbp(c.share)}</td><td><small>${gbp(c.total)}</small></td></tr></table></div>${peopleNote(c)}`}
-function hmDash(c){const go=(t,h)=>`<button class="cta" onclick="tab('${t}')">${h}</button>`,L=dueList(c),nx=L.find(x=>x.next);
- return heroBox(c)+todoCard()+`${packCard()}
+function hmDash(c){const nn=nm(),go=(t,h)=>`<button class="cta" onclick="tab('${t}')">${h}</button>`,L=dueList(c),nx=L.find(x=>x.next);
+ return `<p class="greet">${greet()}${nn?', '+esc(nn):''}</p>`+heroBox(c)+todoCard()+`${packCard()}
  <h2>At a glance</h2>
  <div class="glance2">${DDON()?ddTile(c):''}${DDON()?(()=>{const n=ddNext();return `<button class="card tapc" onclick="tab('pay')"><div class="lbl">Next direct debit</div><div class="big">${whenTxt(n)}</div><small>${gbp(+S.dd.a||0)} to ${esc(mgrN())}</small></button>`})():`<button class="card tapc" onclick="tab('home')"><div class="lbl">Next bill due</div><div class="big">${nx?esc(nx.n):'No dates set'}</div>${nx?`<small>${whenTxt(nx.next)}, your share ${gbp(nx.mine)}</small>`:''}</button>`}${+S.me.salary>0?'':shTile(c)+tcard('Personal bills',gbp(c.mine),'me')}</div>
  ${DDON()?'':`<h2>Household bills</h2>${dueTable(c,L)}`}
- <h2>Where your income goes</h2>${donutCard(c)}
  <div style="margin-top:16px" id="lkc">${LK.mode?lockCard():''}</div>`}
 function hmHouse(c){const h=S.home,b=+h.budget||0,ok=c.share<=b;
  return `${packCard()}
@@ -1694,6 +1792,7 @@ const IC={home:'<rect x="3" y="3" width="7.5" height="9" rx="2"/><rect x="13.5" 
  sim:'<path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>',
  log:'<path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5"/><path d="M3.5 3.5v5h5"/><path d="M12 7.5V12l3 2"/>',
  help:'<circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.4c-.6.3-1 .9-1 1.6v.6"/><circle cx="12" cy="17" r=".8" fill="currentColor"/>',
+ chev:'<path d="M9 6l6 6-6 6"/>',
  exp:'<path d="M12 15V3.5M7.5 8 12 3.5 16.5 8"/><path d="M5 14v4.5A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V14"/>',
  imp:'<path d="M12 3.5V15M7.5 10.5 12 15l4.5-4.5"/><path d="M5 14v4.5A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V14"/>',
  lock:'<rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/>',
@@ -2020,6 +2119,7 @@ function render(){
  document.getElementById('app').innerHTML=banner()+(TITLES[tkey()]?`<h2 class="ptitle">${S.tab==='me'&&nm()?esc(nm())+'\'s Personal Finances':TITLES[tkey()]}</h2>`:'')+(S.tab==='dash'?(HM()?hmDash(c):dash(c)):S.tab==='home'?(HM()?hmHouse(c):home(c)):S.tab==='pay'?(HM()?hmPayPage(c):payPage(c,PN)):S.tab==='fc'?(noInc()||fc(c)):S.tab==='sim'?(noInc()||simPage(c)):S.tab==='hist'?(noInc()||hist(c)):S.tab==='log'?logPage():S.tab==='help'?helpPage():me(c))+`<p style="margin-top:30px"><small>Saved automatically in this browser. </small><span class="foot-acts"><button class="ghost" style="color:var(--acc)" onclick="openImport()">Import latest data</button><button class="ghost" onclick="reset()">Reset to starting values</button><br><button class="ghost" style="color:var(--acc)" onclick="checkUpdate()">Check for updates</button></span> <small>${UPD}</small></p>
  <details><summary onclick="admTap()"><small>${REL}: version history</small></summary><table class="sum" style="margin-top:8px">${CHANGELOG.map(x=>`<tr><td><b>${x.r||'v'+x.v}</b> <small>${x.d}</small></td><td style="text-align:left"><ul style="margin:0;padding-left:18px">${x.n.map(t=>'<li>'+esc(t)+'</li>').join('')}</ul></td></tr>`).join('')}</table></details>`;
  if(S.tab==='sim')simDraw(PLAY);
+ if(S.tab==='dash'&&!HM())lqPaint();
  if(PLAY)countUp();
  const ap=document.getElementById('app');if(ENTER&&!RM){ap.classList.remove('enter');void ap.offsetWidth;ap.classList.add('enter');clearTimeout(ENT);ENT=setTimeout(()=>ap.classList.remove('enter'),700)}ENTER=false;
  PLAY=false;
