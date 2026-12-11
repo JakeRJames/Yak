@@ -3,9 +3,9 @@
   "name": "yak-sync-dev",
   "ok": true,
   "url": "https://yak-sync-dev.jake-rjames.workers.dev",
-  "sha": "36672a8ac2b8e5afb5b8dc10bd042b78eec73769",
-  "at": "2026-12-11T13:13:48.317Z",
-  "log": "\n ⛅️ wrangler 4.173.1\n────────────────────\n\nCloudflare collects anonymous telemetry about your usage of Wrangler. Learn more at https://github.com/cloudflare/workers-sdk/tree/main/packages/wrangler/telemetry.md\n🌀 Building list of assets...\n✨ Read 6 files from the assets directory /home/runner/work/Yak/Yak/worker/site\n🌀 Starting asset upload...\n🌀 Found 1 new or modified static asset to upload. Proceeding with upload...\n+ /index.html\nUploaded 1 of 1 asset\n✨ Success! Uploaded 1 file (5 already uploaded) (0.98 sec)\n\nTotal Upload: 11.17 KiB / gzip: 3.87 KiB\nYour Worker has access to the following bindings:\nBinding                                            Resource          \nenv.KV (afb082efc9cd4452b63888dad850ad71)          KV Namespace      \nenv.ASSETS                                         Assets            \n\nUploaded yak-sync-dev (3.86 sec)\nDeployed yak-sync-dev triggers (0.46 sec)\n  https://yak-sync-dev.jake-rjames.workers.dev\n  schedule: 0 18 * * *\n  schedule: 0 19 * * *\nCurrent Version ID: fae8e1b9-b5d2-4ccc-a2a2-3663d8bc1925\n",
+  "sha": "d536f782c72b21e1f665ce43d67583e51f322ef1",
+  "at": "2026-12-11T13:18:40.261Z",
+  "log": "\n ⛅️ wrangler 4.173.1\n────────────────────\n\nCloudflare collects anonymous telemetry about your usage of Wrangler. Learn more at https://github.com/cloudflare/workers-sdk/tree/main/packages/wrangler/telemetry.md\n🌀 Building list of assets...\n✨ Read 6 files from the assets directory /home/runner/work/Yak/Yak/worker/site\n🌀 Starting asset upload...\n🌀 Found 1 new or modified static asset to upload. Proceeding with upload...\n+ /index.html\nUploaded 1 of 1 asset\n✨ Success! Uploaded 1 file (5 already uploaded) (1.02 sec)\n\nTotal Upload: 11.17 KiB / gzip: 3.87 KiB\nYour Worker has access to the following bindings:\nBinding                                            Resource          \nenv.KV (afb082efc9cd4452b63888dad850ad71)          KV Namespace      \nenv.ASSETS                                         Assets            \n\nUploaded yak-sync-dev (3.05 sec)\nDeployed yak-sync-dev triggers (0.47 sec)\n  https://yak-sync-dev.jake-rjames.workers.dev\n  schedule: 0 18 * * *\n  schedule: 0 19 * * *\nCurrent Version ID: 3a3608b9-c1c7-44c2-9e66-2c7cde099da5\n",
   "secrets": {
     "CLOUDFLARE_API_TOKEN": true,
     "CLOUDFLARE_ACCOUNT_ID": false,
