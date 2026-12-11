@@ -382,6 +382,25 @@ table{border-radius:18px}
 .yhero::before{opacity:.5}.yhero .hl,.yhero .hs{color:var(--mute)}.yhero .hi{color:var(--mute)}
 .lnk{background:none;border:0;padding:0;color:var(--acc);font:inherit;font-weight:700;cursor:pointer}
 .big2{font:800 40px var(--f);letter-spacing:-1.5px;margin:4px 0 8px}
+/* House */
+.phead{display:flex;justify-content:space-between;align-items:center;margin:8px 0 14px}.phead .ptitle{margin:0}
+.addb{width:44px;height:44px;border-radius:50%;border:0;background:var(--acc);color:var(--onacc);display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}.addb svg{width:20px;height:20px;stroke-width:2.6}
+.lqs{border-radius:28px;padding:18px;margin-bottom:12px}.lqst{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}.lqs .cap{font-size:12px;color:var(--mute)}.lqs .amt{font:800 36px var(--f);letter-spacing:-1.2px;font-variant-numeric:tabular-nums}
+.bpill{font:700 12px var(--f);border-radius:999px;padding:4px 10px;background:var(--chip);color:var(--mute);border:0;white-space:nowrap;cursor:pointer}.bpill.ok{background:var(--goodbg);color:var(--good)}.bpill.bad{background:var(--badbg);color:var(--bad)}
+.shb{display:flex;height:10px;border-radius:5px;overflow:hidden;margin-top:14px;gap:2px}.shb i{display:block;transition:width .4s}
+.lqrow small.bad{color:var(--bad);font-weight:600}.lqrow small.good{color:var(--good);font-weight:600}
+.hseg{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:18px 2px 10px}.hseg .cap{font:700 12px var(--f);color:var(--mute);text-transform:uppercase;letter-spacing:1px}
+.seg2{display:flex;background:var(--chip);border-radius:999px;padding:3px;flex:none}.seg2 button{height:32px;border-radius:999px;border:0;background:transparent;color:var(--mute);font:600 13px var(--f);padding:0 14px;cursor:pointer}.seg2 button.on{background:var(--card);color:var(--ink);font-weight:800;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.bl{border-radius:28px;padding:0;overflow:hidden}.br{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}.br:last-child{border-bottom:0}
+.bx{position:absolute;top:0;bottom:0;right:0;width:88px;border:0;background:var(--bad);color:#1f1e1d;font:800 13px var(--f);cursor:pointer}
+.bf{position:relative;width:100%;display:flex;align-items:center;gap:12px;min-height:60px;background:var(--sheet);border:0;color:var(--ink);padding:8px 16px;text-align:left;font:inherit;touch-action:pan-y;transition:transform .25s cubic-bezier(.2,.8,.2,1);cursor:pointer}
+div.bf{cursor:default}.bf .bc{width:8px;height:34px;border-radius:4px;flex:none}.bf .tx{flex:1;min-width:0}.bf .tx b{display:block;font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bf .tx small{display:block;font-size:12px;color:var(--mute)}.bf .tx small.a{color:var(--acc);font-weight:700}
+.bf .am{text-align:right;font-weight:700;font-size:16px;font-variant-numeric:tabular-nums}.bf .am small{display:block;font-size:11px;font-weight:500;color:var(--mute)}
+.hcal{border-radius:28px;padding:16px}.hcg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}.hcg b{font-size:11px;color:var(--mute);font-weight:600}
+.hcg button{height:40px;border:0;border-radius:12px;background:transparent;color:var(--ink);font:600 14px var(--f);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;padding:0}.hcg button.past{color:var(--mute)}.hcg button.td{background:var(--accbg);color:var(--acc);font-weight:800}.hcg i{width:5px;height:5px;border-radius:50%}
+.lqnote{border-radius:18px;padding:12px 14px;font-size:13px;color:var(--mute);margin-bottom:12px}.lqempty{border-radius:22px;color:var(--mute);font-size:14px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:70;display:flex;align-items:center;gap:14px;background:var(--ink);color:var(--bg);border-radius:999px;padding:10px 10px 10px 18px;font:600 14px var(--f);box-shadow:0 12px 30px rgba(0,0,0,.3);max-width:calc(100% - 32px)}.toast[hidden]{display:none}
+.toast button{border:0;background:none;color:var(--dot);font:800 14px var(--f);padding:6px 10px;cursor:pointer}@media(min-width:641px){.toast{bottom:24px}}
 /* Home graph card */
 .lqh{border-radius:28px;padding:20px 18px 14px;margin-bottom:14px}
 .lqt{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
@@ -892,16 +911,89 @@ function dHi(i){const d=DD;if(!d)return;
 function dLo(){DTI=-1;const d=DD;if(!d)return;
  d.it.forEach((x,j)=>{const e=document.getElementById('ds'+j);if(e)e.setAttribute('class','dseg')});
  const m=document.getElementById('dmid');if(m)m.innerHTML=d.mid}
-function home(c){
- const h=S.home,budgetOk=c.share<=h.budget;
- return `<div class="card inp"><div class="flds">${fld('home.people','People in household<small>Total in the house, including you</small>',{st:1})}${fld('home.rentTotal',c.p>1?'Total household rent ('+c.p+' people)':'Monthly rent',{cur:1})}${fld('home.budget','Monthly budget per person',{cur:1})}</div></div>
-<div class="grid">${card('Individual share each month',gbp(c.share),'hero')}${card('Household total each month',gbp(c.total))}</div>
-<div class="card"><span class="pill ${budgetOk?'ok':'warn'}">${budgetOk?'Within budget':'Over budget'}</span> <small>Individual share is ${gbp(c.share)} against a ${gbp(h.budget)} budget (${gbp(h.budget-c.share)} ${budgetOk?'spare':'over'}).</small></div>
-<h2>Bills</h2>${billList('home',c)}${shareCard(c)}
-<details class="fold"><summary>Per person, every month</summary><div class="scroll"><table><tr><th>Bill</th><th>Each person pays</th></tr>
-${h.bills.map(b=>{const s=b.t==='each'?b.a:b.a/c.p;return `<tr><td>${esc(b.n)}</td><td>${gbp(s)}</td></tr>`}).join('')}
-<tr><td>Rent</td><td>${gbp((+h.rentTotal||0)/c.p)}</td></tr>
-<tr class="tot"><td>Total</td><td>${gbp(c.share)}</td></tr></table></div></details>${driftNote(c)}`}
+/* ---------- Liquid House: share card, one-line setup, Owed to you, List / Calendar, swipe to delete with Undo ---------- */
+const HCOL=['#c15f3c','#f5c4ae','#8f8d86','#d9a441','#6f9fd8','#b58fd8'],RENTC='#e08a68';
+let HVIEW='list',SWO=null,SWM=0;
+const bShare=(b,c)=>b.t==='each'?+b.a||0:(+b.a||0)/c.p;
+const dSub=d=>{const n=dayOf(d),td=new Date().getDate();return n?(n===td?'today':n===td+1?'tomorrow':'the '+n+ordS(n)):''};
+function hShareCard(c,ro){const h=S.home,bg=+h.budget||0,sh=c.share,rent=(+h.rentTotal||0)/c.p;
+ const pill=bg?`<span class="bpill ${sh<=bg+.004?'ok':'bad'}">${sh<=bg+.004?gbp(bg-sh)+' under budget':gbp(sh-bg)+' over budget'}</span>`:(ro?'':`<button class="bpill" onclick="hhSheet()">Set a budget</button>`);
+ const parts=[[rent,RENTC]].concat(h.bills.map((b,i)=>[bShare(b,c),HCOL[i%HCOL.length]])).filter(x=>x[0]>0);
+ return `<section class="glass lqs"><div class="lqst"><div><div class="cap">Your share each month</div><div class="amt">${gbp(sh)}</div></div>${pill}</div>${parts.length?`<div class="shb" aria-hidden="true">${parts.map(x=>`<i style="width:${(x[0]/Math.max(.01,sh)*100).toFixed(1)}%;background:${x[1]}"></i>`).join('')}</div>`:''}</section>`}
+function hOwedRow(c){if(!(c.p>1&&S.me.fromAcct==='yes')||PAYOFF())return '';let o=0,out=0,who=new Set();
+ payMonths().forEach(k=>{for(let i=0;i<nOf(k,c);i++){const x=pst(k,i,c);out+=x.out;if(x.st==='over'){o+=x.out;const m=(S.pay&&S.pay.mates||[])[i];if(m&&m.n)who.add(m.n)}}});
+ return `<button class="card lqrow" onclick="tab('pay')">${ico('pay')}<span><b>Owed to you ${gbp(out)}</b><small class="${o>.005?'bad':'good'}">${o>.005?gbp(o)+' overdue'+(who.size?' · '+esc([...who].join(', ')):''):'Nothing overdue'}</small></span>${ico('chev')}</button>`}
+function hRows(c,ro){const h=S.home,rows=[];const td=new Date().getDate();
+ if(+h.rentTotal||h.rentDate)rows.push({k:'rent',n:'Rent',col:RENTC,sub:(c.p>1?'Split '+c.p+' ways':'Your rent')+(dSub(h.rentDate)?' · '+dSub(h.rentDate):''),soon:dayOf(h.rentDate)===td+1||dayOf(h.rentDate)===td,a:(+h.rentTotal||0)/c.p,full:+h.rentTotal||0});
+ h.bills.forEach((b,i)=>rows.push({k:i,n:b.n,col:HCOL[i%HCOL.length],sub:(b.t==='each'?'Each person pays':c.p>1?'Split '+c.p+' ways':'Your bill')+(dSub(b.d)?' · '+dSub(b.d):''),soon:dayOf(b.d)===td+1||dayOf(b.d)===td,a:bShare(b,c),full:+b.a||0}));
+ if(!rows.length)return `<div class="card lqempty">${ro?'No household bills yet.':'No household bills yet. Tap + to add the first one.'}</div>`;
+ return `<div class="card bl">${rows.map(r=>{const inner=`<span class="bc" style="background:${r.col}"></span><span class="tx"><b>${esc(r.n)}</b><small class="${r.soon?'a':''}">${r.sub}</small></span><span class="am">${gbp(r.a)}${c.p>1&&Math.abs(r.full-r.a)>.004?`<small>of ${gbp(r.full)}</small>`:''}</span>`;
+  if(ro)return `<div class="br"><div class="bf">${inner}</div></div>`;
+  const tap=r.k==='rent'?'hhSheet()':`billTap('home',${r.k})`;
+  return `<div class="br">${r.k==='rent'?'':`<button class="bx" onclick="billDelAt('home',${r.k})" tabindex="-1">Delete</button>`}<button class="bf"${r.k==='rent'?'':` data-sw="home:${r.k}"`} onclick="${tap}">${inner}</button></div>`}).join('')}</div>`}
+function hCal(c){const h=S.home,now=new Date(),y=now.getFullYear(),mo=now.getMonth(),L=new Date(y,mo+1,0).getDate(),td=now.getDate(),off=(new Date(y,mo,1).getDay()+6)%7,on={};
+ const put=(d,col,n)=>{const k=Math.min(dayOf(d),L);if(k){(on[k]=on[k]||[]).push([col,n])}};put(h.rentDate,RENTC,'Rent');h.bills.forEach((b,i)=>put(b.d,HCOL[i%HCOL.length],b.n));
+ let g='';for(let i=0;i<off;i++)g+='<span></span>';
+ for(let d=1;d<=L;d++){const e=on[d];g+=`<button class="${d===td?'td ':''}${d<td?'past':''}"${e?` onclick="say('${esc(e.map(x=>x[1]).join(', ')).replace(/'/g,'&#39;')} on the ${d}${ordS(d)}')"`:' tabindex="-1"'} aria-label="${d}${e?': '+esc(e.map(x=>x[1]).join(', ')):''}">${d}<i style="background:${e?e[0][0]:'transparent'}"></i></button>`}
+ return `<div class="card hcal"><div class="hcg">${['M','T','W','T','F','S','S'].map(x=>`<b>${x}</b>`).join('')}${g}</div></div>`}
+function home(c){const h=S.home,ro=false;
+ const line=`${c.p} ${c.p===1?'person':'people'} · rent ${gbp(+h.rentTotal||0)}${dayOf(h.rentDate)?' on the '+dayOf(h.rentDate)+ordS(dayOf(h.rentDate)):''} · ${+h.budget?gbp(+h.budget)+' budget':'no budget'}`;
+ return `<div class="phead"><h2 class="ptitle">House</h2><button class="addb" onclick="billNew('home')" aria-label="Add a house bill">${ico('plus')}</button></div>
+ ${hShareCard(c,ro)}<button class="card lqrow" onclick="hhSheet()">${ico('share')}<span>${line}</span>${ico('chev')}</button>${hOwedRow(c)}
+ <div class="hseg"><span class="cap">${HVIEW==='list'?'Your share · tap to edit, swipe left to delete':'Bill days this month'}</span><span class="seg2"><button class="${HVIEW==='list'?'on':''}" onclick="HVIEW='list';render()">List</button><button class="${HVIEW==='cal'?'on':''}" onclick="HVIEW='cal';render()">Calendar</button></span></div>
+ ${HVIEW==='cal'?hCal(c):hRows(c,ro)}${driftNote(c)}${shareCard(c)}`}
+/* household sheet: people, rent, rent day, budget (saves as you type) */
+function hhSheet(){if(HM())return;SH={k:'hh'};const h=S.home,rd=dayOf(h.rentDate);
+ sheetOpen(`<h3>Household</h3><p class="lbl" style="margin:0 0 6px">Saves as you go.</p><div class="flds">${fld('home.people','People in household<small>Total in the house, including you</small>',{st:1})}${fld('home.rentTotal','Total monthly rent',{cur:1})}${fld('home.budget','Monthly budget per person',{cur:1})}</div>
+ <div class="sf"><span>Rent is taken on</span>${dchips(rd,'rentDay')}</div><div class="acts"><button class="btn" onclick="sheetClose()">Done</button></div>`)}
+function dchips(sel,fn){return `<div class="dchips">${[...Array(31)].map((_,i)=>`<button type="button" class="${sel===i+1?'on':''}" onclick="${fn}(${i+1},this)" aria-pressed="${sel===i+1}">${i+1}</button>`).join('')}<button type="button" class="wide ${sel?'':'on'}" onclick="${fn}(0,this)" aria-pressed="${!sel}">No date</button></div>`}
+function chipOn(el){if(!el)return;el.parentNode.querySelectorAll('button').forEach(x=>{x.classList.toggle('on',x===el);x.setAttribute('aria-pressed',x===el)})}
+function rentDay(d,el){const v=d?d+ordS(d):'';if(v===(S.home.rentDate||''))return;setQ('home.rentDate',v);save();render();chipOn(el)}
+/* bills: tap opens the edit sheet (auto-save); swipe left or Delete removes with Undo */
+function billTap(w,i){if(Date.now()-SWM<350)return;if(SWO){swClose();return}billSheet(w,i)}
+function billNew(w){if(HM()&&w==='home')return;const nb=w==='home'?{n:'',a:0,d:'',t:'split',u:iso()}:{n:'',a:0,u:iso()};S[w].bills.push(nb);billSheet(w,S[w].bills.length-1,true)}
+function billSheet(w,i,isNew){if(HM()&&w==='home')return;const b=S[w].bills[i];if(!b)return;SH={k:'bill',w,i,isNew:!!isNew,onClose:billClosed};const hm=w==='home',d=dayOf(b.d);
+ sheetOpen(`<h3 id="bs-h">${isNew?(hm?'New house bill':'New personal bill'):esc(b.n||'Bill')}</h3><p class="lbl" style="margin:0">Saves as you go.</p>
+ <label class="sf"><span>Name</span><input id="bs-n" value="${esc(b.n)}" placeholder="${hm?'For example, Water':'For example, Netflix'}" maxlength="60" autocomplete="off" oninput="bsSet('n',this.value)"></label>
+ <label class="sf"><span>Monthly amount</span><span class="mny"><span class="cur">£</span><input id="bs-a" class="num" type="number" inputmode="decimal" step="any" value="${isNew?'':b.a}" placeholder="0.00" oninput="bsSet('a',this.value)"></span></label>
+ <div class="sf"><span>Taken on</span>${dchips(d,'bsDay')}</div>
+ ${hm?`<div class="sf"><span>How it is divided</span><div class="segc"><button type="button" class="${b.t==='each'?'':'on'}" onclick="bsSet('t','split');chipOn(this)">Split between everyone</button><button type="button" class="${b.t==='each'?'on':''}" onclick="bsSet('t','each');chipOn(this)">Each person pays this</button></div></div>`:''}
+ <div class="sf"><span>Whose bill</span><div class="segc"><button type="button" class="${hm?'on':''}" onclick="bsMove('home')">House</button><button type="button" class="${hm?'':'on'}" onclick="bsMove('me')">Personal</button></div></div>
+ ${isNew?'':`<p class="lbl" style="margin:14px 0 0">Last updated ${dd(b.u)}</p>`}
+ <div class="acts"><button type="button" class="btn out" style="color:var(--bad);border-color:var(--bad);flex:0 0 auto" onclick="billDel()">Delete</button><button type="button" class="btn" onclick="sheetClose()">Done</button></div>`,isNew?'#bs-n':null)}
+let BST=0;
+function bsSet(k,v){const s=SH;if(!s||s.k!=='bill')return;const b=S[s.w].bills[s.i];if(!b)return;const pre=s.w+'.bills.'+s.i+'.';
+ if(k==='a'){v=Math.round((parseFloat(v)||0)*100)/100;if(Math.abs((+b.a||0)-v)<1e-9)return}else if(String(b[k]||'')===String(v))return;
+ if(s.isNew){b[k]=v;b.u=iso()}else setQ(pre+k,v,k==='a'?1:0);
+ if(k==='n'){const h=document.getElementById('bs-h');if(h&&!s.isNew)h.textContent=v||'Bill'}
+ clearTimeout(BST);BST=setTimeout(()=>{save();render()},k==='n'||k==='a'?400:0)}
+function bsDay(d,el){bsSet('d',d?d+ordS(d):'');chipOn(el)}
+function bsMove(to){const s=SH;if(!s||s.k!=='bill'||s.w===to)return;const b=S[s.w].bills.splice(s.i,1)[0];if(!b)return;
+ const nb=to==='home'?{n:b.n,a:b.a,d:b.d||'',t:'split',u:iso()}:Object.assign({n:b.n,a:b.a,u:iso()},b.d?{d:b.d}:{});S[to].bills.push(nb);
+ if(!s.isNew)logc({k:'chg',l:'Moved "'+(b.n||'bill')+'" to '+(to==='home'?'House':'Personal'),x:gbp(+b.a||0)});
+ const isNew=s.isNew;SH=null;save();render();billSheet(to,S[to].bills.length-1,isNew)}
+function billClosed(s){clearTimeout(BST);const b=S[s.w]&&S[s.w].bills[s.i];if(!b)return;
+ if(s.isNew){if(!String(b.n).trim()&&!(+b.a)){S[s.w].bills.splice(s.i,1);render();return}
+  if(!String(b.n).trim())b.n=s.w==='home'?'New bill':'New expense';logc({k:'add',l:'Added '+(s.w==='home'?'house bill':'personal bill'),x:'"'+b.n+'"'+(+b.a?', '+gbp(+b.a):'')})}
+ else if(!String(b.n).trim())b.n=s.w==='home'?'New bill':'New expense';save();render()}
+function billDel(){const s=SH;if(!s||s.k!=='bill')return;s.onClose=null;sheetClose();if(s.isNew){S[s.w].bills.splice(s.i,1);render();return}billDelAt(s.w,s.i)}
+function billDelAt(w,i){const b=S[w].bills[i];if(!b)return;const snap=JSON.stringify(S);SWO=null;del(w,i);toast(`${esc(b.n||'Bill')} deleted`,()=>{S=JSON.parse(snap);logc({k:'add',l:'Undid delete of "'+b.n+'"',x:gbp(+b.a||0)});save();render()})}
+/* row swipe: drag a bill row left to show Delete */
+(()=>{let r=null;const W=88;
+ document.addEventListener('pointerdown',e=>{const f=e.target.closest&&e.target.closest('.bf[data-sw]');if(!f){if(SWO&&!(e.target.closest&&e.target.closest('.bx')))swClose();return}
+  r={f,x:e.clientX,y:e.clientY,base:SWO===f.dataset.sw?-W:0,go:false}});
+ document.addEventListener('pointermove',e=>{if(!r)return;const dx=e.clientX-r.x,dy=e.clientY-r.y;
+  if(!r.go){if(Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy)*1.2){r.go=true;if(SWO&&SWO!==r.f.dataset.sw)swClose()}else if(Math.abs(dy)>10){r=null;return}else return}
+  r.f.style.transition='none';r.f.style.transform=`translateX(${Math.max(-W-20,Math.min(0,r.base+dx))}px)`});
+ const up=e=>{if(!r)return;const x=r;r=null;if(!x.go)return;SWM=Date.now();const dx=e.clientX-x.x,open=x.base+dx<-W/2;x.f.style.transition='';x.f.style.transform=open?`translateX(-${W}px)`:'';SWO=open?x.f.dataset.sw:null};
+ document.addEventListener('pointerup',up);document.addEventListener('pointercancel',up)})();
+function swClose(){document.querySelectorAll('.bf[data-sw]').forEach(f=>{f.style.transform=''});SWO=null}
+/* toast with an optional Undo, above the tab bar */
+let TOT=0;
+function toast(t,undo){let el=document.getElementById('toast');if(!el){el=document.createElement('div');el.id='toast';el.className='toast';el.setAttribute('role','status');document.body.appendChild(el)}
+ clearTimeout(TOT);el.innerHTML=`<span>${t}</span>${undo?'<button>Undo</button>':''}`;el.hidden=false;el.classList.remove('up');void el.offsetWidth;el.classList.add('up');
+ const b=el.querySelector('button');if(b)b.onclick=()=>{el.hidden=true;undo()};TOT=setTimeout(()=>{el.hidden=true},5000)}
+
 function me(c){
  const m=S.me,others=c.p-1;
  const q=HM()?noInc()+ddRow(c)+ddAlerts(c,1):m.fromAcct===null?`<div class="card ask"><b>Do all the household bills come out of your account?</b><p class="lbl">Say yes if you pay them and the others pay you back. Say no if they are collected separately.</p><div class="bar"><button class="btn" onclick="ask('yes')">Yes, from my account</button><button class="btn" onclick="ask('no')">No, collected separately</button></div></div>`:
@@ -1424,12 +1516,9 @@ function hmDash(c){const nn=nm(),go=(t,h)=>`<button class="cta" onclick="tab('${
  <div class="glance2">${DDON()?ddTile(c):''}${DDON()?(()=>{const n=ddNext();return `<button class="card tapc" onclick="tab('pay')"><div class="lbl">Next direct debit</div><div class="big">${whenTxt(n)}</div><small>${gbp(+S.dd.a||0)} to ${esc(mgrN())}</small></button>`})():`<button class="card tapc" onclick="tab('home')"><div class="lbl">Next bill due</div><div class="big">${nx?esc(nx.n):'No dates set'}</div>${nx?`<small>${whenTxt(nx.next)}, your share ${gbp(nx.mine)}</small>`:''}</button>`}${+S.me.salary>0?'':shTile(c)+tcard('Personal bills',gbp(c.mine),'me')}</div>
  ${DDON()?'':`<h2>Household bills</h2>${dueTable(c,L)}`}
  <div style="margin-top:16px" id="lkc">${LK.mode?lockCard():''}</div>`}
-function hmHouse(c){const h=S.home,b=+h.budget||0,ok=c.share<=b;
- return `${packCard()}
-<div class="kgrid">${card('My share each month',gbp(c.share),'hero')}${card('Household total each month',gbp(c.total))}</div>
-${b?`<div class="card" style="margin-bottom:16px"><span class="pill ${ok?'ok':'warn'}">${ok?'Within budget':'Over budget'}</span> <small>Your share is ${gbp(c.share)} against a ${gbp(b)} budget per person (${gbp(Math.abs(b-c.share))} ${ok?'spare':'over'}).</small></div>`:''}
-<h2>Bills</h2>${hmBillList(c)}${peopleNote(c)}${driftNote(c)}
-<p><small>These figures come from the household pack and can only be changed by ${packBy(HH.pack)?esc(packBy(HH.pack)):'whoever manages the bills'}. ${HH.sync?'They update here by themselves.':'Import a new pack when they send you one.'}</small></p>`}
+function hmHouse(c){const by=packBy(HH.pack)?esc(packBy(HH.pack)):'whoever manages the bills';
+ return `<div class="phead"><h2 class="ptitle">House</h2></div>${packCard()}<div class="card lqnote">Shared by ${by}. ${HH.sync?'Updates live, read only for you.':'Read only for you. Import a new pack when they send one.'}</div>
+ ${hShareCard(c,true)}<div class="hseg"><span class="cap">Your share · read only</span></div>${hRows(c,true)}${peopleNote(c)}${driftNote(c)}`}
 function hmHelp(){
  const sec=(t,b,o)=>`<details${o?' open':''}><summary>${t}</summary><div class="hb">${b}</div></details>`;
  return `<div class="hp"><p class="lead">A short guide for housemates. Tap a heading to open it.</p>
@@ -1793,6 +1882,7 @@ const IC={home:'<rect x="3" y="3" width="7.5" height="9" rx="2"/><rect x="13.5" 
  log:'<path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5"/><path d="M3.5 3.5v5h5"/><path d="M12 7.5V12l3 2"/>',
  help:'<circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.4c-.6.3-1 .9-1 1.6v.6"/><circle cx="12" cy="17" r=".8" fill="currentColor"/>',
  chev:'<path d="M9 6l6 6-6 6"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',
  exp:'<path d="M12 15V3.5M7.5 8 12 3.5 16.5 8"/><path d="M5 14v4.5A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V14"/>',
  imp:'<path d="M12 3.5V15M7.5 10.5 12 15l4.5-4.5"/><path d="M5 14v4.5A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V14"/>',
  lock:'<rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/>',
@@ -1826,7 +1916,7 @@ function hxSync(){const h=document.getElementById('hx');if(!h)return;h.className
 function sheetOpen(html,focusSel){const s=document.getElementById('sheet'),r=document.getElementById('scrim');s.innerHTML='<div class="grab"></div>'+html;s.scrollTop=0;
  if(s.hidden){s.hidden=false;r.hidden=false;void s.offsetWidth;s.classList.add('open');r.classList.add('open');document.documentElement.style.overflow='hidden'}
  if(focusSel){const f=s.querySelector(focusSel);if(f)setTimeout(()=>f.focus({preventScroll:true}),RM?0:340)}}
-function sheetClose(){const s=document.getElementById('sheet'),r=document.getElementById('scrim');if(!s||s.hidden)return;SH=null;s.classList.remove('open');r.classList.remove('open');document.documentElement.style.overflow='';
+function sheetClose(){const s=document.getElementById('sheet'),r=document.getElementById('scrim');if(!s||s.hidden)return;const was=SH;SH=null;if(was&&was.onClose)try{was.onClose(was)}catch(e){dlog('sheet','Close failed: '+(e&&e.message),e&&e.stack)}s.classList.remove('open');r.classList.remove('open');document.documentElement.style.overflow='';
  const ae=document.activeElement;if(ae&&s.contains(ae))ae.blur();
  setTimeout(()=>{if(!s.classList.contains('open')){s.hidden=true;r.hidden=true;s.innerHTML='';s.style.transform=''}},RM?0:340)}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')sheetClose()});
@@ -1901,25 +1991,7 @@ function billList(w,c){const ro=HM()&&w==='home',B=S[w].bills,h=S.home;
   return `<button class="li${a?'':' zero'}" onclick="billSheet('${w}',${i})"><span class="ic">${ini(b.n)}</span><span class="tx"><b>${esc(b.n)}</b><small>${sub}</small></span><span class="am">${gbp(a)}${w==='home'&&c.p>1?`<small>${gbp(each)} each</small>`:''}</span><span class="chev"></span></button>`}).join('');
  const rent=w==='home'?`<button class="li rent" onclick="rentSheet()"><span class="ic">${ico('house')}</span><span class="tx"><b>Rent</b><small>${c.p>1?'Split '+c.p+' ways':'Your rent'}${h.rentDate?', taken '+esc(h.rentDate):''}</small></span><span class="am">${gbp(+h.rentTotal||0)}${c.p>1?`<small>${gbp((+h.rentTotal||0)/c.p)} each</small>`:''}</span><span class="chev"></span></button>`:'';
  const tot=w==='home'?`<div class="li tot"><span class="tx"><b>Your share each month</b></span><span class="am">${gbp(c.share)}</span></div>`:`<div class="li tot"><span class="tx"><b>Personal bills each month</b></span><span class="am">${gbp(c.mine)}</span></div>`;
- return `<div class="list">${rows}${rent}${tot}</div>${ro?'':`<button class="addrow" onclick="billSheet('${w}',-1)">+ ${w==='home'?'Add a bill':'Add an expense'}</button>`}`}
-function billSheet(w,i){if(HM()&&w==='home')return;const isNew=i<0,b=isNew?{n:'',a:0,d:'',t:'split'}:S[w].bills[i];if(!b)return;SH={k:'bill',w,i,t:b.t==='each'?'each':'split'};
- sheetOpen(`<h3>${isNew?(w==='home'?'New house bill':'New personal expense'):esc(b.n)}</h3><p class="lbl" style="margin:0">${w==='home'?'A household bill, shared as you choose below.':'Comes out of your own income each month.'}</p>
- <form onsubmit="event.preventDefault();billSave()">
- <label class="sf"><span>Name</span><input id="bs-n" value="${esc(b.n)}" placeholder="${w==='home'?'For example, Water':'For example, Netflix'}" maxlength="60" autocomplete="off"></label>
- <label class="sf"><span>Monthly amount</span><span class="mny"><span class="cur">£</span><input id="bs-a" class="num" type="number" inputmode="decimal" step="any" value="${isNew?'':b.a}" placeholder="0.00"></span></label>
- ${w==='home'?`<div class="sf"><span>How it is divided</span><div class="segc"><button type="button" class="${SH.t==='split'?'on':''}" onclick="bsT('split',this)">Split between everyone</button><button type="button" class="${SH.t==='each'?'on':''}" onclick="bsT('each',this)">Each person pays this</button></div></div>`:''}
- <label class="sf"><span>Date taken${w==='home'?'':' (optional)'}</span><input id="bs-d" value="${esc(b.d||'')}" placeholder="For example, 28th" maxlength="20" autocomplete="off"></label>
- ${isNew?'':`<p class="lbl" style="margin:14px 0 0">Last updated ${dd(b.u)}</p>`}
- <div class="acts">${isNew?'':`<button type="button" class="btn out" style="color:var(--bad);border-color:var(--bad);flex:0 0 auto" onclick="billDel()">Remove</button>`}<button class="btn" type="submit">${isNew?'Add':'Save'}</button></div></form>`,isNew?'#bs-n':null)}
-function bsT(t,el){if(!SH)return;SH.t=t;el.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===el))}
-function billSave(){const s=SH;if(!s||s.k!=='bill')return;const g=id=>{const e=document.getElementById(id);return e?e.value:''};
- const n=g('bs-n').trim().slice(0,60)||(s.w==='home'?'New bill':'New expense'),a=Math.round((parseFloat(g('bs-a'))||0)*100)/100,d=g('bs-d').trim();let ch=false;
- if(s.i<0){const nb=s.w==='home'?{n,a,d,t:s.t,u:iso()}:d?{n,a,d,u:iso()}:{n,a,u:iso()};S[s.w].bills.push(nb);logc({k:'add',l:'Added '+(s.w==='home'?'house bill':'personal bill'),x:'"'+n+'"'+(a?', '+gbp(a):'')});ch=true}
- else{const b=S[s.w].bills[s.i],pre=s.w+'.bills.'+s.i+'.';if(!b)return sheetClose();
-  if(b.n!==n)ch=setQ(pre+'n',n)||ch;if(Math.abs((+b.a||0)-a)>1e-9)ch=setQ(pre+'a',a,1)||ch;
-  if(s.w==='home'&&(b.t==='each'?'each':'split')!==s.t)ch=setQ(pre+'t',s.t)||ch;if((b.d||'')!==d)ch=setQ(pre+'d',d)||ch}
- sheetClose();if(ch){save();render()}}
-function billDel(){const s=SH;if(!s||s.k!=='bill'||s.i<0)return;sheetClose();del(s.w,s.i)}
+ return `<div class="list">${rows}${rent}${tot}</div>${ro?'':`<button class="addrow" onclick="billNew('${w}')">+ ${w==='home'?'Add a bill':'Add an expense'}</button>`}`}
 function rentSheet(){if(HM())return;SH={k:'rent'};const h=S.home,c=calc();
  sheetOpen(`<h3>Rent</h3><p class="lbl" style="margin:0">${c.p>1?`Your share is <b>${gbp((+h.rentTotal||0)/c.p)}</b> of ${gbp(+h.rentTotal||0)}, split ${c.p} ways.`:`${gbp(+h.rentTotal||0)} a month.`} Change the amount in the boxes at the top of the House tab.</p><form onsubmit="event.preventDefault();const v=document.getElementById('rs-d').value.trim();sheetClose();if(v!==(S.home.rentDate||'')){setQ('home.rentDate',v);save();render()}"><label class="sf"><span>Date taken</span><input id="rs-d" value="${esc(h.rentDate||'')}" maxlength="20" placeholder="For example, 15th" autocomplete="off"></label><div class="acts"><button class="btn" type="submit">Save</button></div></form>`)}
 /* savings goal */
@@ -2051,7 +2123,7 @@ function hmBillList(c){const h=S.home;
  const rent=+h.rentTotal?row('Rent','Split '+c.p+' ways'+(h.rentDate?', taken '+esc(h.rentDate):''),(+h.rentTotal)/c.p,+h.rentTotal,ico('house')).replace('class="li ro"','class="li ro rent"'):'';
  return `<div class="list">${rows}${rent}<div class="li tot"><span class="tx"><b>Your share each month</b></span><span class="am">${gbp(c.share)}</span></div></div>`}
 /* ---------- Page names (the desktop tabs; phones use the bottom tab bar) ---------- */
-const TITLES={hmpay:'My Payments',home:'House Finances',hmhome:'Household Bills',me:'Personal Finances',pay:'Payments',fc:'Savings Forecast',hist:'Monthly History',sim:'Scenario Simulator',log:'Change Log',help:'How to use YAK'};
+const TITLES={hmpay:'My Payments',me:'Personal Finances',pay:'Payments',fc:'Savings Forecast',hist:'Monthly History',sim:'Scenario Simulator',log:'Change Log',help:'How to use YAK'};
 /* ---------- Ethereal 1.6: admin page ----------
    Four quick taps on the release name in the footer open it, behind its own passcode. Only a PBKDF2 hash of that passcode is here,
    and nothing behind it is secret: it shows this device's diagnostics and log (see yak.log above), which never include figures or names. */
