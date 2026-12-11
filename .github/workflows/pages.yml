@@ -1,6 +1,7 @@
 name: Test and publish YAK (GitHub Pages)
 # The live site only updates after the release check and every test pass.
-# Needs Settings > Pages > Source set to "GitHub Actions" (not "Deploy from a branch").
+# To turn it on: Settings > Pages > Source = "GitHub Actions", and Settings > Secrets and variables > Actions > Variables:
+# PAGES_FROM_ACTIONS = true. Until both are set, Pages keeps publishing the main branch as before and only the tests run here.
 on:
   push:
     branches: [main]
@@ -38,6 +39,7 @@ jobs:
         run: python -m pytest tests -q
   publish:
     needs: test
+    if: vars.PAGES_FROM_ACTIONS == 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
