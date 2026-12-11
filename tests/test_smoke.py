@@ -6,7 +6,7 @@ for each user type, so a new screen added to the demo is tested automatically.
 import pytest
 from conftest import household
 
-TABS = ['dash', 'home', 'me', 'pay', 'fc', 'hist', 'sim', 'log', 'help']
+TABS = ['dash', 'home', 'me', 'pay', 'more', 'fc', 'hist', 'sim', 'log', 'help']
 
 
 def test_fresh_install_opens(open_app):

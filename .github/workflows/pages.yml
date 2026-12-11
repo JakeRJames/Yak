@@ -1,0 +1,58 @@
+name: Test and publish YAK (GitHub Pages)
+# The live site only updates after the release check and every test pass.
+# To turn it on: Settings > Pages > Source = "GitHub Actions", and Settings > Secrets and variables > Actions > Variables:
+# PAGES_FROM_ACTIONS = true. Until both are set, Pages keeps publishing the main branch as before and only the tests run here.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Release check (versions match, sw.js not empty)
+        run: python3 tools/release.py check
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Sync Worker tests
+        run: node --test tests/worker.test.mjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: tests/requirements.txt
+      - name: Install the test browser
+        run: |
+          pip install -r tests/requirements.txt
+          python -m playwright install --with-deps chromium
+      - name: App tests
+        run: python -m pytest tests -q
+  publish:
+    needs: test
+    if: vars.PAGES_FROM_ACTIONS == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Collect the site (everything the branch used to publish, minus repo tooling)
+        run: |
+          mkdir _site
+          tar --exclude=./.git --exclude=./.github --exclude=./_site -cf - . | tar -xf - -C _site
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4

@@ -51,8 +51,8 @@ seed = ('<script>window.YAKDEMO=1;try{["yak.lock","yak.household","yak.theme","y
         % (json.dumps(json.dumps(data)), json.dumps(json.dumps(meta))))
 
 tour = r'''<style>
-#tourb{position:fixed;right:14px;bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:70;font:700 13px var(--f);background:var(--ink);color:var(--bg);border:0;border-radius:99px;padding:10px 15px;box-shadow:0 6px 20px rgba(0,0,0,.3);cursor:pointer}
-#tourp{position:fixed;right:14px;bottom:calc(132px + env(safe-area-inset-bottom,0px));z-index:70;width:min(310px,calc(100% - 28px));max-height:64vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.3);padding:10px}
+#tourb{position:fixed;right:14px;bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:90;font:700 13px var(--f);background:var(--ink);color:var(--bg);border:0;border-radius:99px;padding:10px 15px;box-shadow:0 6px 20px rgba(0,0,0,.3);cursor:pointer}
+#tourp{position:fixed;right:14px;bottom:calc(132px + env(safe-area-inset-bottom,0px));z-index:90;width:min(310px,calc(100% - 28px));max-height:64vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.3);padding:10px}
 @media(min-width:641px){#tourb{bottom:20px}#tourp{bottom:66px}}
 #tourp[hidden]{display:none}#tourp .h{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.05em;font-weight:700;padding:10px 8px 2px}
 #tourp .segc{margin:2px 0 4px}
@@ -67,7 +67,7 @@ let UT='mgr',MGR=null;
 const hmOff=()=>{if(HM()){HH=null;saveHH();if(MGR)S.home=structuredClone(MGR)}S.me=structuredClone(BASE)};
 const hmOn=()=>{if(!HM())MGR=structuredClone(S.home);const j=structuredClone(PACK);j.exported=new Date(Date.now()-2*day).toISOString();HH={pack:j,imported:new Date().toISOString(),name:'yak-household-pack.json',diff:[]};saveHH();S.me=structuredClone(BASE);hhApply()};
 const ddDemo=m=>{const cur=ymk(new Date()),k1=ymk(kd(cur,0)),k2=ymk(kd(k1,0)),due=rd2(calc().share);S.dd={on:true,a:m==='short'?750:due,d:1,start:k2,m:{}};S.dd.m[k2]={due,p:m==='short'?750:due};S.dd.m[k1]={due,p:m==='owe'?500:m==='short'?750:due};S.dd.m[cur]={p:m==='ok'?due:m==='short'?750:0}};
-const clr=()=>{BROKEN=null;recHide(false);S.snap=structuredClone(SNAP0);S.fc=structuredClone(FC0);HSO=null;S.dd={on:false,a:0,d:1,start:null,m:{}};M.fresh=false;ASK=false;PEND=null;RST=false;NEWV='';MSG=null;PPK=null;LEAVE=false;LK={mode:null,err:''};TDO=false;sheetClose();delete S.hh;delete S.sync;SYS='';S.tab='dash';try{localStorage.removeItem('yak.lock');localStorage.removeItem('yak.remind')}catch(e){};UT==='hm'?hmOn():hmOff()};
+const clr=()=>{BROKEN=null;if(typeof askClose==='function')askClose();ASKM=[];HVIEW='list';PMINE=false;recHide(false);S.snap=structuredClone(SNAP0);S.fc=structuredClone(FC0);HSO=null;S.dd={on:false,a:0,d:1,start:null,m:{}};M.fresh=false;ASK=false;PEND=null;RST=false;NEWV='';MSG=null;PPK=null;LEAVE=false;LK={mode:null,err:''};TDO=false;sheetClose();delete S.hh;delete S.sync;SYS='';S.tab='dash';try{localStorage.removeItem('yak.lock');localStorage.removeItem('yak.remind')}catch(e){};UT==='hm'?hmOn():hmOff()};
 const imp=(older,loc)=>({d:structuredClone(S),name:'yak-data.json',device:'Mac',exported:new Date(Date.now()-(older?5:0)*day).toISOString(),fl:Date.now()-(older?5:0)*day,ll:Date.now()-(older?0:day),older,loc:!!loc,hh:HM()?HH.pack:null});
 const pk=seq=>{const j=structuredClone(PACK);j.seq=seq;j.exported=new Date().toISOString();if(seq>1){j.home.bills[0].a=155;j.home.bills.push({n:'Window cleaner',a:15,d:'1st',t:'split'})}return pkPend(j,'yak-household-pack.json')};
 const live=()=>({id:'d'.repeat(32),k:'A'.repeat(43),w:'e'.repeat(64),sig:homeSig(),at:new Date(Date.now()-36e5).toISOString(),inv:'x'}),hsy=()=>({id:'d'.repeat(32),k:'A'.repeat(43),at:new Date().toISOString()});
@@ -91,30 +91,36 @@ const T={
  mgr:{note:'You manage the house bills and share them with housemates, live or as pack files.',items:[
   ['Welcome tour (first time)',()=>{M.fresh=true},()=>tourStart()],
   ['Home with To do (4 reminders)',()=>{TDO=true}],
+  ['Free till payday (how it is worked out)',()=>{},()=>freeSheet()],
+  ['Ask YAK',()=>{},()=>{askOpen();askSend('How is free till payday worked out?');askSend('Can I afford £50?')}],
   ['House',()=>{S.tab='home'}],
+  ['House: calendar',()=>{S.tab='home';HVIEW='cal'}],
   ['Edit a bill',()=>{S.tab='home'},()=>billSheet('home',1)],
-  ['Add a bill',()=>{S.tab='home'},()=>billSheet('home',-1)],
-  ['Rent',()=>{S.tab='home'},()=>rentSheet()],
+  ['Add a bill',()=>{S.tab='home'},()=>billNew('home')],
+  ['Bill deleted (Undo)',()=>{S.tab='home'},()=>billDelAt('home',2)],
+  ['Household (people, rent, budget)',()=>{S.tab='home'},()=>hhSheet()],
   ['Personal',()=>{S.tab='me'}],
-  ['Payments',()=>{S.tab='pay';PSEG='bills'}],
-  ['Payments: housemates',()=>{S.tab='pay';PSEG='mates'}],
+  ['Personal: amount sheet',()=>{S.tab='me'},()=>amtSheet('me.spend')],
+  ['Payments: bills out',()=>{S.tab='pay';PSEG='bills';PMINE=false}],
+  ['Payments: my share',()=>{S.tab='pay';PSEG='bills';PMINE=true}],
+  ['Payments: paid back',()=>{S.tab='pay';PSEG='mates'}],
   ['Payments: a bill leaving today',()=>{S.tab='pay';PSEG='bills';S.home.bills[1].d=ord(new Date().getDate())}],
   ['Payments: all bills paid this month',()=>{S.tab='pay';if(new Date().getDate()<2)return;[...S.home.bills,...S.me.bills].forEach(b=>{if(b.d)b.d=ord(1)});S.home.rentDate=ord(1)}],
   ['Payments: no bill dates yet',()=>{S.tab='pay';[...S.home.bills,...S.me.bills].forEach(b=>{b.d=''});S.home.rentDate=''}],
-  ['Forecast',()=>{S.tab='fc'}],
-  ['History',()=>{S.tab='hist'}],
-  ['History: a month opened',()=>{S.tab='hist';HSO=ymk(new Date())}],
-  ['History: first month only',()=>{S.tab='hist';const k=ymk(new Date());S.snap={};snapTake()}],
-  ['History: no one-off costs in Forecast',()=>{S.tab='hist';S.fc={};Object.values(S.snap).forEach(o=>{o.v=rd2(o.v+(+o.d||0));o.d=0;o.fd=[]});snapTake()}],
+  ['Timeline: next 12 months',()=>{S.tab='fc'}],
+  ['Timeline: past',()=>{S.tab='hist'}],
+  ['Timeline: a past month opened',()=>{S.tab='hist';HSO=ymk(new Date())}],
+  ['Timeline: first month only',()=>{S.tab='hist';const k=ymk(new Date());S.snap={};snapTake()}],
+  ['Timeline: no one-off costs yet',()=>{S.tab='hist';S.fc={};Object.values(S.snap).forEach(o=>{o.v=rd2(o.v+(+o.d||0));o.d=0;o.fd=[]});snapTake()}],
   ['Simulator',()=>{S.tab='sim'}],
   ['Changes',()=>{S.tab='log'}],
   ['Instructions',()=>{S.tab='help'}],
-  ['More menu',()=>{},()=>moreOpen()],
+  ['More',()=>{S.tab='more'}],
   ['New on this device?',()=>{M.fresh=true}],
   ['No income entered yet',()=>{S.me.salary=0}],
   ['Personal: where do bills come from?',()=>{S.tab='me';S.me.fromAcct=null}],
   ['Payments: question not answered yet',()=>{S.tab='pay';S.me.fromAcct=null}],
-  ['Bills collected separately (no Payments)',()=>{S.me.fromAcct='no'}],
+  ['Bills collected separately: Payments shows your share',()=>{S.me.fromAcct='no';S.tab='pay'}],
   ['House bills changed since last pack',()=>{S.tab='home';S.hh={id:'demo',seq:2,last:new Date(Date.now()-3*day).toISOString(),sig:'old'}}],
   ['Live sharing: invite housemates',()=>{S.tab='home'},()=>syInvite()],
   ['Live sharing: on',()=>{S.tab='home';S.sync=live()}],
@@ -130,13 +136,16 @@ const T={
   ['Welcome tour (after joining)',()=>{},()=>tourStart()],
   ['Home with To do',()=>{TDO=true}],
   ['House (read only)',()=>{S.tab='home'}],
+  ['House: calendar',()=>{S.tab='home';HVIEW='cal'}],
   ['Personal',()=>{S.tab='me'}],
-  ['Forecast',()=>{S.tab='fc'}],
-  ['History',()=>{S.tab='hist'}],
-  ['History: no one-off costs in Forecast',()=>{S.tab='hist';S.fc={};Object.values(S.snap).forEach(o=>{o.v=rd2(o.v+(+o.d||0));o.d=0;o.fd=[]});snapTake()}],
+  ['Payments: your share of each bill',()=>{S.tab='pay'}],
+  ['Ask YAK',()=>{},()=>{askOpen();askSend('What do I owe?')}],
+  ['Timeline: next 12 months',()=>{S.tab='fc'}],
+  ['Timeline: past',()=>{S.tab='hist'}],
+  ['Timeline: no one-off costs yet',()=>{S.tab='hist';S.fc={};Object.values(S.snap).forEach(o=>{o.v=rd2(o.v+(+o.d||0));o.d=0;o.fd=[]});snapTake()}],
   ['Simulator',()=>{S.tab='sim'}],
   ['Instructions',()=>{S.tab='help'}],
-  ['More menu',()=>{},()=>moreOpen()],
+  ['More',()=>{S.tab='more'}],
   ['No income entered yet',()=>{S.me.salary=0}],
   ['Direct debit: set it up',()=>{S.tab='me'},()=>ddSheet()],
   ['Direct debit: Home when you owe',()=>{ddDemo('owe');TDO=true}],
