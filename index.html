@@ -401,6 +401,13 @@ div.bf{cursor:default}.bf .bc{width:8px;height:34px;border-radius:4px;flex:none}
 .lqnote{border-radius:18px;padding:12px 14px;font-size:13px;color:var(--mute);margin-bottom:12px}.lqempty{border-radius:22px;color:var(--mute);font-size:14px}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:70;display:flex;align-items:center;gap:14px;background:var(--ink);color:var(--bg);border-radius:999px;padding:10px 10px 10px 18px;font:600 14px var(--f);box-shadow:0 12px 30px rgba(0,0,0,.3);max-width:calc(100% - 32px)}.toast[hidden]{display:none}
 .toast button{border:0;background:none;color:var(--dot);font:800 14px var(--f);padding:6px 10px;cursor:pointer}@media(min-width:641px){.toast{bottom:24px}}
+/* Personal */
+.lqq{border-radius:22px;margin-bottom:12px}.lqq b{display:block;font-size:15px}.lqq small{display:block;font-size:12px;color:var(--mute);margin:2px 0 12px}.seg2.wide{display:flex}.seg2.wide button{flex:1;height:38px}
+.plist{border-radius:22px;padding:0 16px;margin:12px 0}.mrow{width:100%;display:flex;gap:12px;align-items:center;min-height:56px;background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink);padding:0;text-align:left;font:inherit;cursor:pointer}.mrow:last-child{border-bottom:0}
+.mrow>svg{width:20px;height:20px;color:var(--acc);flex:none}.mrow>svg:last-child{width:16px;height:16px;color:var(--mute)}.mrow .mt{flex:1;font-size:15px;font-weight:600}.mrow b{font-variant-numeric:tabular-nums}
+.adds{border-radius:22px}.adds div{display:flex;justify-content:space-between;padding:8px 0;font-size:14px;border-bottom:1px solid var(--line)}.adds div span{color:var(--mute)}.adds .tot{border:0;padding-top:12px;font-size:16px}.adds .bad{color:var(--bad)}
+.amtw{display:flex;align-items:baseline;gap:6px;border-bottom:2px solid var(--acc);padding-bottom:6px}.amtw span{font:800 30px var(--f);color:var(--mute)}
+.big3{font:800 44px var(--f)!important;letter-spacing:-1.5px;background:transparent!important;border:0!important;box-shadow:none!important;outline:0;color:var(--ink);width:100%;padding:0!important;min-width:0;text-align:left!important;height:auto!important}
 /* Home graph card */
 .lqh{border-radius:28px;padding:20px 18px 14px;margin-bottom:14px}
 .lqt{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
@@ -994,23 +1001,25 @@ function toast(t,undo){let el=document.getElementById('toast');if(!el){el=docume
  clearTimeout(TOT);el.innerHTML=`<span>${t}</span>${undo?'<button>Undo</button>':''}`;el.hidden=false;el.classList.remove('up');void el.offsetWidth;el.classList.add('up');
  const b=el.querySelector('button');if(b)b.onclick=()=>{el.hidden=true;undo()};TOT=setTimeout(()=>{el.hidden=true},5000)}
 
-function me(c){
- const m=S.me,others=c.p-1;
- const q=HM()?noInc()+ddRow(c)+ddAlerts(c,1):m.fromAcct===null?`<div class="card ask"><b>Do all the household bills come out of your account?</b><p class="lbl">Say yes if you pay them and the others pay you back. Say no if they are collected separately.</p><div class="bar"><button class="btn" onclick="ask('yes')">Yes, from my account</button><button class="btn" onclick="ask('no')">No, collected separately</button></div></div>`:
- `<div class="card" style="margin-bottom:16px"><small>Household bills: <b>${c.yes?'paid from your account':'collected separately'}</b></small> <button class="ghost" style="color:var(--acc)" onclick="ask(null)">Change</button></div>`;
- const owed=c.yes?`<h2>What comes back</h2><div class="grid">${card('Owed back in total',gbp(c.back),'hero')}${card('Owed by each of '+others+' '+(others===1?'person':'people'),others?gbp(c.back/others):'£0.00')}${card('Net cost of home bills to you',gbp(c.share))}</div>`:'';
- return q+nameRow()+`<div class="card inp"><div class="flds">${fld('me.salary','Monthly income (net)',{cur:1})}${fld('me.spend','Monthly spend allocated',{cur:1})}</div></div>
-<div class="grid">${(+m.salary?card(c.yes?'You will save each month once others repay you':'You can save each month',gbp(c.save),c.save>=0?'hero':'warn'):card('You can save each month','Add your income above'))}${card('Total deductions (lump sum out)',gbp(c.out))}</div>
-<h2>Where your income goes</h2>${donutCard(c)}
-<h2>How it adds up</h2><table class="sum">
-<tr><td>Income (net)</td><td>${gbp(m.salary)}</td></tr>
-<tr><td>Personal bills</td><td>- ${gbp(c.mine)}</td></tr>
-<tr><td>${c.dd?'Direct debit to '+esc(mgrN()):'Household bills '+(c.yes?'(full amount from your account)':'(individual share)')}</td><td>- ${gbp(c.yes?c.total:c.house)}</td></tr>
-<tr><td>Income minus bills</td><td>${gbp(c.left)}</td></tr>
-${c.yes?`<tr><td>Repaid by others</td><td>+ ${gbp(c.back)}</td></tr>`:''}
-<tr><td>Monthly spend allocated</td><td>- ${gbp(m.spend)}</td></tr>
-<tr class="tot"><td>${c.yes?'Savings once others have repaid you':'Savings after deductions'}</td><td>${gbp(c.save)}</td></tr></table>${owed}
-<h2>Personal bills</h2>${billList('me',c)}`}
+/* ---------- Liquid Personal: bills-from-your-account question, income / spend / goal rows (amount sheet), personal bills, ring chart, How it adds up ---------- */
+const PCOL=()=>document.documentElement.getAttribute('data-theme')==='dark'||(!document.documentElement.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme: dark)').matches)?'#f5c4ae':'#d98e6f';
+function pRows(c){const B=S.me.bills;if(!B.length)return `<div class="card lqempty">No personal bills yet. Tap + to add your phone, gym or subscriptions.</div>`;const col=PCOL();
+ return `<div class="card bl">${B.map((b,i)=>`<div class="br"><button class="bx" onclick="billDelAt('me',${i})" tabindex="-1">Delete</button><button class="bf" data-sw="me:${i}" onclick="billTap('me',${i})"><span class="bc" style="background:${col}"></span><span class="tx"><b>${esc(b.n||'Bill')}</b><small>${dSub(b.d)?'Taken '+dSub(b.d):'Updated '+dd(b.u)}</small></span><span class="am">${gbp(+b.a||0)}</span></button></div>`).join('')}</div>`}
+function me(c){const m=S.me,hm=HM(),G=+S.goal.a||0,fa=m.fromAcct;
+ const q=hm?noInc()+ddRow(c)+ddAlerts(c,1):`<div class="card lqq"><b>Do all the household bills come out of your account?</b><small>Yes means the others pay you back, and Payments tracks it.</small><span class="seg2 wide"><button class="${fa==='yes'?'on':''}" onclick="ask('yes')" aria-pressed="${fa==='yes'}">Yes</button><button class="${fa==='no'?'on':''}" onclick="ask('no')" aria-pressed="${fa==='no'}">No, collected separately</button></span></div>`;
+ const row=(ic,l,v,go,id)=>`<button class="mrow" onclick="${go}"${id?` id="${id}"`:''}>${ico(ic)}<span class="mt">${l}</span><b>${v}</b>${ico('chev')}</button>`;
+ const add=[['Income (net)',gbp(+m.salary||0)],['Personal bills','− '+gbp(c.mine)],[c.dd?'Direct debit to '+esc(mgrN()):c.yes?'House bills, full amount':'Your share of house bills','− '+gbp(c.yes?c.total:c.house)]]
+  .concat(c.yes?[['Paid back by housemates','+ '+gbp(c.back)]]:[]).concat([['Spend allocated','− '+gbp(+m.spend||0)]]);
+ return `<div class="phead"><h2 class="ptitle">${nm()?esc(nm())+'\'s Personal':'Personal'}</h2><button class="addb" onclick="billNew('me')" aria-label="Add a personal bill">${ico('plus')}</button></div>${q}${nameRow()}
+ <div class="card plist">${row('pay','Monthly income',+m.salary?gbp(+m.salary):'Add','amtSheet(\'me.salary\')','r-inc')}${row('fc','Monthly spend allocated',gbp(+m.spend||0),'amtSheet(\'me.spend\')','r-spend')}${hm?'':row('goal','Savings goal',G?gbp(G):'Set one','goalSheet()','r-goal')}</div>
+ <div class="hseg"><span class="cap">Personal bills · tap to edit, swipe left to delete</span></div>${pRows(c)}
+ <h2>Where your pay goes</h2>${donutCard(c)}
+ <h2>How it adds up</h2><div class="card adds">${add.map(r=>`<div><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')}<div class="tot"><b>${c.yes?'You will save, once repaid':'You will save'}</b><b class="${c.save<0?'bad':''}">${gbp(c.save)}</b></div></div>`}
+/* amount sheet: one big figure, saves as you type */
+const AMT={'me.salary':['Monthly income','What reaches your account each month, after tax.'],'me.spend':['Monthly spend allocated','Everyday spending: food, travel, going out. YAK spreads it over the month for Free till payday.']};
+function amtSheet(p){const t=AMT[p]||[p,''];SH={k:'amt',p,onClose:()=>{clearTimeout(BST);save();render()}};
+ sheetOpen(`<h3>${t[0]}</h3><p class="lbl" style="margin:0 0 14px">${t[1]}</p><label class="amtw"><span>£</span><input id="amt" class="big3" type="number" inputmode="decimal" step="any" value="${+gv(p)||''}" placeholder="0" aria-label="${t[0]}" oninput="amtSet(this.value)"></label><p class="lbl" style="margin:10px 0 0">Saves as you type. ${ut(p).replace(/<[^>]*>/g,'')}</p><div class="acts"><button class="btn" onclick="sheetClose()">Done</button></div>`,'#amt')}
+function amtSet(v){const s=SH;if(!s||s.k!=='amt')return;const n=Math.round((parseFloat(v)||0)*100)/100;if(Math.abs((+gv(s.p)||0)-n)<1e-9)return;setQ(s.p,n,1);clearTimeout(BST);BST=setTimeout(()=>{save();render()},400)}
 function months(){const d=new Date(),o=[];for(let i=0;i<12;i++){const x=new Date(d.getFullYear(),d.getMonth()+i,1);o.push({k:x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0'),l:x.toLocaleString('en-GB',{month:'long',year:'numeric'})})}return o}
 function fadd(k){const a=(S.fc[k]=S.fc[k]||[]);a.push({n:'Credit card',a:0,u:iso()});logc({k:'add',l:'Added deduction',x:mlab(k)});save();render();focusK('fc.'+k+'.'+(a.length-1)+'.n')}
 function fdel(k,i){const d=S.fc[k][i];if(d)logc({k:'del',l:'Removed deduction "'+d.n+'"',x:'Was '+gbp(+d.a||0)+' in '+mlab(k)});S.fc[k].splice(i,1);save();render()}
@@ -1365,9 +1374,9 @@ function lqUp(){LQG=false}
 function freeSheet(){const f=freeInfo(),pd=f.pd;SH={k:'free'};
  sheetOpen(`<h3>Free till payday</h3><p class="big2">${gbp(f.free)}</p><p class="lbl" style="margin:0 0 12px">YAK does not see your bank balance. It takes the <b>${gbp(f.sp)}</b> you allocate for everyday spending each month (on Personal), spreads it evenly over ${f.L} days (<b>${gbp(f.day)} a day</b>), and counts the <b>${f.days} day${f.days===1?'':'s'}</b> until payday on ${fdd(f.nx)}.</p>
  <p class="lbl" style="margin:0 0 6px">It is a guide to what is left for everyday spending, not what is in your account.</p>
- <div class="sf"><span>Payday</span><div class="dchips">${[...Array(31)].map((_,i)=>`<button class="${pd===i+1?'on':''}" onclick="paySet(${i+1})" aria-pressed="${pd===i+1}">${i+1}</button>`).join('')}<button class="${pd?'':'on'} wide" onclick="paySet(0)" aria-pressed="${!pd}">Last day of the month</button></div></div>
+ <div class="sf"><span>Payday</span><div class="dchips">${[...Array(31)].map((_,i)=>`<button class="${pd===i+1?'on':''}" onclick="pdSet(${i+1})" aria-pressed="${pd===i+1}">${i+1}</button>`).join('')}<button class="${pd?'':'on'} wide" onclick="pdSet(0)" aria-pressed="${!pd}">Last day of the month</button></div></div>
  <div class="acts"><button class="btn" onclick="sheetClose()">Done</button></div>`)}
-function paySet(d){const o=payDay();if(d===o)return;if(d)S.me.payday=d;else delete S.me.payday;logc({k:'chg',p:'me.payday',l:'Payday',f:'text',o:o?'Day '+o:'Last day of the month',n:d?'Day '+d:'Last day of the month'});save();render();freeSheet()}
+function pdSet(d){const o=payDay();if(d===o)return;if(d)S.me.payday=d;else delete S.me.payday;logc({k:'chg',p:'me.payday',l:'Payday',f:'text',o:o?'Day '+o:'Last day of the month',n:d?'Day '+d:'Last day of the month'});save();render();freeSheet()}
 function lqComing(c){const m=outSum(c),U=[...m.T,...m.F].slice(0,8);if(!U.length)return '';const mx=Math.max(1,...U.map(x=>x.a));
  return `<h2>Coming up</h2><div class="lqup scroll">${U.map(x=>`<button class="card" onclick="tab('pay')"><span class="w${x.st==='today'||whenTxt(x.dt)==='Tomorrow'?' a':''}">${x.st==='today'?'Today':whenTxt(x.dt)}</span><b>${esc(x.n)}</b><em>${gbp(x.a)}</em><i style="width:${Math.max(14,x.a/mx*100).toFixed(0)}%" class="${x.w==='me'?'me':''}"></i></button>`).join('')}</div>`}
 function lqPayRow(c){if(PAYOFF())return '';const m=outSum(c);let l='',ov='';
@@ -2115,7 +2124,7 @@ function ddMonthSave(){const s=SH;if(!s||s.k!=='ddm')return;const v=parseFloat(d
 /* housemate with a pack but no income yet: explain what is missing */
 function noInc(){if(!HM()||+S.me.salary)return '';const here=S.tab==='me';
  return `<div class="card review ddal" style="margin-bottom:16px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap"><span><b>Add your income to see your full picture</b><small>Your share of the household bills is ready from the pack. Until you add your monthly income${here?' below':' on the Personal tab'}, YAK cannot work out what you can save, your deductions, the forecast or scenarios.</small></span><button class="btn sm" onclick="incGo()">${here?'Add income':'Add your income'}</button></div>`}
-function incGo(){if(S.tab!=='me')tab('me');setTimeout(()=>{const e=document.querySelector('[data-k="me.salary"]');if(e){e.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'});setTimeout(()=>e.focus({preventScroll:true}),RM?0:350)}},60)}
+function incGo(){if(S.tab!=='me')tab('me');setTimeout(()=>amtSheet('me.salary'),60)}
 /* housemate House tab: read-only list rows */
 function hmBillList(c){const h=S.home;
  const row=(n,sub,mine,full,icn)=>`<div class="li ro"><span class="ic">${icn}</span><span class="tx"><b>${esc(n)}</b><small>${sub}</small></span><span class="am">${gbp(mine)}${c.p>1||full!==mine?`<small>of ${gbp(full)}</small>`:''}</span></div>`;
@@ -2123,7 +2132,7 @@ function hmBillList(c){const h=S.home;
  const rent=+h.rentTotal?row('Rent','Split '+c.p+' ways'+(h.rentDate?', taken '+esc(h.rentDate):''),(+h.rentTotal)/c.p,+h.rentTotal,ico('house')).replace('class="li ro"','class="li ro rent"'):'';
  return `<div class="list">${rows}${rent}<div class="li tot"><span class="tx"><b>Your share each month</b></span><span class="am">${gbp(c.share)}</span></div></div>`}
 /* ---------- Page names (the desktop tabs; phones use the bottom tab bar) ---------- */
-const TITLES={hmpay:'My Payments',me:'Personal Finances',pay:'Payments',fc:'Savings Forecast',hist:'Monthly History',sim:'Scenario Simulator',log:'Change Log',help:'How to use YAK'};
+const TITLES={hmpay:'My Payments',pay:'Payments',fc:'Savings Forecast',hist:'Monthly History',sim:'Scenario Simulator',log:'Change Log',help:'How to use YAK'};
 /* ---------- Ethereal 1.6: admin page ----------
    Four quick taps on the release name in the footer open it, behind its own passcode. Only a PBKDF2 hash of that passcode is here,
    and nothing behind it is secret: it shows this device's diagnostics and log (see yak.log above), which never include figures or names. */
