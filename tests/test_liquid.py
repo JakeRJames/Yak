@@ -24,7 +24,7 @@ def test_main_bill_payer_card(open_app):
     for want in ['Leaving account', '£260.00', 'of £1,910.00', 'Your share', '£220.00', 'of £790.00',
                  'Owed to you', '£1,150.00', 'Covering for housemates', '£40.00', 'Leaving today', 'Rent']:
         assert want in t, want
-    assert 'TV has no date taken' in t
+    assert 'TV (£45.00) has no date taken' in t
     app.no_errors()
 
 
@@ -123,4 +123,18 @@ def test_housemate_does_not_see_the_household_total(open_app):
     app.page.wait_for_timeout(400)
     t = app.text()
     assert 'read only' in t.lower() and 'household total' not in t.lower()
+    app.no_errors()
+
+
+def test_parity_figures_live_showed_are_still_shown(open_app):
+    """Regression against Ethereal 1.6.0: figures the old screens showed that the redesign must keep."""
+    app = open_app(data=household(me={**household()['me'], 'fromAcct': 'no'}))
+    app.js('tab("home")')
+    assert '£1,725.00 household total' in app.text()  # the manager still sees the household total
+    app.js('tab("me")')
+    t = app.text()
+    assert 'Total bills out of your account' in t and '£805.00' in t  # 575 share + 230 personal
+    assert 'Income minus bills' in t and '£2,195.00' in t
+    app.js('tab("pay")')
+    assert 'TV (£15.00) has no date taken' in app.text()
     app.no_errors()

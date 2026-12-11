@@ -405,7 +405,7 @@ div.bf{cursor:default}.bf .bc{width:8px;height:34px;border-radius:4px;flex:none}
 .lqq{border-radius:22px;margin-bottom:12px}.lqq b{display:block;font-size:15px}.lqq small{display:block;font-size:12px;color:var(--mute);margin:2px 0 12px}.seg2.wide{display:flex}.seg2.wide button{flex:1;height:38px}
 .plist{border-radius:22px;padding:0 16px;margin:12px 0}.mrow{width:100%;display:flex;gap:12px;align-items:center;min-height:56px;background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink);padding:0;text-align:left;font:inherit;cursor:pointer}.mrow:last-child{border-bottom:0}
 .mrow>svg{width:20px;height:20px;color:var(--acc);flex:none}.mrow>svg:last-child{width:16px;height:16px;color:var(--mute)}.mrow .mt{flex:1;font-size:15px;font-weight:600}.mrow b{font-variant-numeric:tabular-nums}
-.adds{border-radius:22px}.adds div{display:flex;justify-content:space-between;padding:8px 0;font-size:14px;border-bottom:1px solid var(--line)}.adds div span{color:var(--mute)}.adds .tot{border:0;padding-top:12px;font-size:16px}.adds .bad{color:var(--bad)}
+.adds{border-radius:22px}.adds div{display:flex;justify-content:space-between;padding:8px 0;font-size:14px;border-bottom:1px solid var(--line)}.adds div span{color:var(--mute)}.adds .tot{border:0;padding-top:12px;font-size:16px}.adds .sub span{color:var(--ink);font-weight:600}.adds .bad{color:var(--bad)}
 .amtw{display:flex;align-items:baseline;gap:6px;border-bottom:2px solid var(--acc);padding-bottom:6px}.amtw span{font:800 30px var(--f);color:var(--mute)}
 .big3{font:800 44px var(--f)!important;letter-spacing:-1.5px;background:transparent!important;border:0!important;box-shadow:none!important;outline:0;color:var(--ink);width:100%;padding:0!important;min-width:0;text-align:left!important;height:auto!important}
 /* Payments */
@@ -952,7 +952,7 @@ const dSub=d=>{const n=dayOf(d),td=new Date().getDate();return n?(n===td?'today'
 function hShareCard(c,ro){const h=S.home,bg=+h.budget||0,sh=c.share,rent=(+h.rentTotal||0)/c.p;
  const pill=bg?`<span class="bpill ${sh<=bg+.004?'ok':'bad'}">${sh<=bg+.004?gbp(bg-sh)+' under budget':gbp(sh-bg)+' over budget'}</span>`:(ro?'':`<button class="bpill" onclick="hhSheet()">Set a budget</button>`);
  const parts=[[rent,RENTC]].concat(h.bills.map((b,i)=>[bShare(b,c),HCOL[i%HCOL.length]])).filter(x=>x[0]>0);
- return `<section class="glass lqs"><div class="lqst"><div><div class="cap">Your share each month</div><div class="amt">${gbp(sh)}</div></div>${pill}</div>${parts.length?`<div class="shb" aria-hidden="true">${parts.map(x=>`<i style="width:${(x[0]/Math.max(.01,sh)*100).toFixed(1)}%;background:${x[1]}"></i>`).join('')}</div>`:''}</section>`}
+ return `<section class="glass lqs"><div class="lqst"><div><div class="cap">Your share each month</div><div class="amt">${gbp(sh)}</div>${ro||c.p<2?'':`<div class="cap">of ${gbp(c.total)} household total each month</div>`}</div>${pill}</div>${parts.length?`<div class="shb" aria-hidden="true">${parts.map(x=>`<i style="width:${(x[0]/Math.max(.01,sh)*100).toFixed(1)}%;background:${x[1]}"></i>`).join('')}</div>`:''}</section>`}
 function owedNow(c){let o=0,out=0;const who=new Set();if(!(c.p>1&&S.me.fromAcct==='yes')||HM())return {o,out,who};
  payMonths().forEach(k=>{for(let i=0;i<nOf(k,c);i++){const x=pst(k,i,c);out+=x.out;if(x.st==='over'){o+=x.out;who.add(mn(i))}}});return {o:rd2(o),out:rd2(out),who}}
 function hOwedRow(c){if(!(c.p>1&&S.me.fromAcct==='yes'))return '';const {o,out,who}=owedNow(c);
@@ -1035,13 +1035,13 @@ function pRows(c){const B=S.me.bills;if(!B.length)return `<div class="card lqemp
 function me(c){const m=S.me,hm=HM(),G=+S.goal.a||0,fa=m.fromAcct;
  const q=hm?noInc()+ddRow(c)+ddAlerts(c,1):`<div class="card lqq"><b>Do all the household bills come out of your account?</b><small>Yes means the others pay you back, and Payments tracks it.</small><span class="seg2 wide"><button class="${fa==='yes'?'on':''}" onclick="ask('yes')" aria-pressed="${fa==='yes'}">Yes</button><button class="${fa==='no'?'on':''}" onclick="ask('no')" aria-pressed="${fa==='no'}">No, collected separately</button></span></div>`;
  const row=(ic,l,v,go,id)=>`<button class="mrow" onclick="${go}"${id?` id="${id}"`:''}>${ico(ic)}<span class="mt">${l}</span><b>${v}</b>${ico('chev')}</button>`;
- const add=[['Income (net)',gbp(+m.salary||0)],['Personal bills','− '+gbp(c.mine)],[c.dd?'Direct debit to '+esc(mgrN()):c.yes?'House bills, full amount':'Your share of house bills','− '+gbp(c.yes?c.total:c.house)]]
+ const add=[['Income (net)',gbp(+m.salary||0)],['Personal bills','− '+gbp(c.mine)],[c.dd?'Direct debit to '+esc(mgrN()):c.yes?'House bills, full amount':'Your share of house bills','− '+gbp(c.yes?c.total:c.house)],['Total bills out of your account','− '+gbp(c.out),'sub'],['Income minus bills',gbp(c.left),'sub']]
   .concat(c.yes?[['Paid back by housemates','+ '+gbp(c.back)]]:[]).concat([['Spend allocated','− '+gbp(+m.spend||0)]]);
  return `<div class="phead"><h2 class="ptitle">${nm()?esc(nm())+'\'s Personal':'Personal'}</h2><button class="addb" onclick="billNew('me')" aria-label="Add a personal bill">${ico('plus')}</button></div>${q}${nameRow()}
  <div class="card plist">${row('pay','Monthly income',+m.salary?gbp(+m.salary):'Add','amtSheet(\'me.salary\')','r-inc')}${row('fc','Monthly spend allocated',gbp(+m.spend||0),'amtSheet(\'me.spend\')','r-spend')}${hm?'':row('goal','Savings goal',G?gbp(G):'Set one','goalSheet()','r-goal')}</div>
  <div class="hseg"><span class="cap">Personal bills · tap to edit, swipe left to delete</span></div>${pRows(c)}
  <h2>Where your pay goes</h2>${donutCard(c)}
- <h2>How it adds up</h2><div class="card adds">${add.map(r=>`<div><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')}<div class="tot"><b>${c.yes?'You will save, once repaid':'You will save'}</b><b class="${c.save<0?'bad':''}">${gbp(c.save)}</b></div></div>`}
+ <h2>How it adds up</h2><div class="card adds">${add.map(r=>`<div${r[2]?' class="sub"':''}><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')}<div class="tot"><b>${c.yes?'You will save, once repaid':'You will save'}</b><b class="${c.save<0?'bad':''}">${gbp(c.save)}</b></div></div>`}
 /* amount sheet: one big figure, saves as you type */
 const AMT={'me.salary':['Monthly income','What reaches your account each month, after tax.'],'me.spend':['Monthly spend allocated','Everyday spending: food, travel, going out. YAK spreads it over the month for Free till payday.']};
 function amtSheet(p){const t=AMT[p]||[p,''];SH={k:'amt',p,onClose:()=>{clearTimeout(BST);save();render()}};
@@ -1111,7 +1111,7 @@ function outCard(c){const {o,D,U,P,T,F,mname,tot,paid,tA,left,pc,nx,done}=outSum
   return `<div class="br">${t?`<button class="bf" onclick="${t}">${inner}</button>`:`<div class="bf">${inner}</div>`}</div>`};
  const up=[...T,...F];
  const list=up.length?`<div class="hseg"><span class="cap">Still to come</span>${mp?`<span class="seg2"><button class="${mine?'':'on'}" onclick="PMINE=false;render()">Full</button><button class="${mine?'on':''}" onclick="PMINE=true;render()">My share</button></span>`:''}</div><div class="card bl">${up.map(row).join('')}</div>`:'';
- const nod=U.length?`<div class="card lqnod">${ico('cal')}<span>${esc(U.map(x=>x.n).join(', '))} ${U.length>1?'have':'has'} no date taken, so ${U.length>1?'they are':'it is'} not counted.</span>${tap(U[0])?`<button class="lnk" onclick="${tap(U[0])}">Add dates</button>`:''}</div>`:'';
+ const nod=U.length?`<div class="card lqnod">${ico('cal')}<span>${U.map(x=>esc(x.n)+' ('+gbp(x.a)+')').join(', ')} ${U.length>1?'have':'has'} no date taken, so ${U.length>1?'they are':'it is'} not counted.</span>${tap(U[0])?`<button class="lnk" onclick="${tap(U[0])}">Add dates</button>`:''}</div>`:'';
  const fold=P.length?`<details class="card fold2"><summary>Paid this month<span>${P.length} · ${gbp(paid)}</span></summary><div class="bl">${P.slice().reverse().map(row).join('')}</div></details>`:'';
  return hero+list+nod+fold}
 function payPageMates(c,N){
