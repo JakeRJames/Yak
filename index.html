@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>YAK – Liquid 1.0.1</title>
-<meta name="version" content="6.0.1">
-<meta name="release" content="Liquid 1.0.1">
+<title>YAK – Liquid 1.0.2</title>
+<meta name="version" content="6.0.2">
+<meta name="release" content="Liquid 1.0.2">
 <meta name="apple-mobile-web-app-title" content="YAK"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#f0eee6"><script>try{var t=localStorage.getItem("yak.theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -413,7 +413,7 @@ div.bf{cursor:default}.bf .bc{width:8px;height:34px;border-radius:4px;flex:none}
 .tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:10px}.tri div{min-width:0;padding-left:10px;border-left:1px solid var(--line)}.tri div:first-child{padding-left:0;border-left:0}.tri small{display:block;font-size:clamp(10.5px,3vw,11.5px);color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tri small:first-child{font-weight:600}.tri b{display:block;font:800 clamp(15px,4.6vw,20px)/1.2 var(--f);letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}.tri .ow.bad small:last-child{color:var(--bad);font-weight:700}@media(max-width:340px){.tri small{white-space:normal}}
 .lqpay .obar{margin:14px 0 6px;background:var(--chip)}.lqpay .obar i{background:var(--acc)}.lqpay .obar u{background:var(--acc);opacity:.45}.ost>div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}.lqpay .ost>div{border-top:1px solid var(--line)}.lqpay .ost span{display:block;text-align:left}.lqpay .ost span>b{display:block;font-size:14px;font-weight:700;text-align:left}.lqpay .ost .v b{font-size:16px;text-align:right}.lqpay .ost span>small{display:block;font-size:12px;font-weight:500;color:var(--mute)}.lqpay .ost .v{text-align:right}.ost .v{text-align:right}.ost .v b{font-variant-numeric:tabular-nums}
 .lqdone{display:flex;gap:14px;align-items:center}.lqdone>svg{width:40px;height:40px;color:var(--good);flex:none}.lqdone b{display:block;font-size:17px}.lqdone small{color:var(--mute)}
-.lqnod{display:flex;gap:10px;align-items:center;border-radius:18px;font-size:13px;color:var(--mute);margin-top:12px}.lqnod>svg{width:20px;height:20px;color:var(--acc);flex:none}.lqnod span{flex:1}
+
 .fold2{border-radius:22px;padding:0;margin-top:12px;overflow:hidden}.fold2 summary{list-style:none;display:flex;justify-content:space-between;padding:16px 18px;font-weight:700;cursor:pointer}.fold2 summary::-webkit-details-marker{display:none}.fold2 summary span{color:var(--mute);font-weight:500;font-size:13px}.fold2 .bl{border-top:1px solid var(--line);border-radius:0}
 /* More, Ask, back link */
 .backl{display:inline-flex;align-items:center;gap:2px;background:none;border:0;color:var(--acc);font:700 15px var(--f);padding:0;height:32px;margin-top:6px;cursor:pointer}.backl svg{width:18px;height:18px}
@@ -476,9 +476,10 @@ div.bf{cursor:default}.bf .bc{width:8px;height:34px;border-radius:4px;flex:none}
 <div class="tour" id="tour" hidden role="dialog" aria-modal="true" aria-label="Welcome tour"></div>
 <input id="imp" type="file" accept=".json,application/json" class="hide" onchange="doImport(this)">
 <script>
-const VERSION='6.0.1',REL='Liquid 1.0.1'; // VERSION is the number YAK uses to check for updates and stamp files. REL is the release name people see: dev builds are Ethereal 0.1.0, main starts at Ethereal 1.0.0, then 1.0.1 for fixes and 1.1.0 for features.
+const VERSION='6.0.2',REL='Liquid 1.0.2'; // VERSION is the number YAK uses to check for updates and stamp files. REL is the release name people see: dev builds are Ethereal 0.1.0, main starts at Ethereal 1.0.0, then 1.0.1 for fixes and 1.1.0 for features.
 // Versioning: MAJOR = breaking changes to saved data or layout, MINOR = new features, PATCH = fixes and tweaks. Add newest entry first, with at most three short bullet points (n).
 const CHANGELOG=[
+{v:'6.0.2',r:'Liquid 1.0.2',d:'14 Dec 2026',n:['Bills with no date now show as a list on Payments, one row each','Tap a row to open the bill and add its date']},
 {v:'6.0.1',r:'Liquid 1.0.1',d:'11 Dec 2026',n:['Export and household pack files on iPhone save as one file: the share sheet no longer adds a separate text file']},
 {v:'6.0.0',r:'Liquid 1.0.0',d:'11 Dec 2026',n:['Liquid redesign: new light and dark look, Liquid Glass tab bar, More page, swipe between tabs, Ask YAK answered on your phone','Home graph of what is left to pay with Free till payday; House and Personal edit in sheets that save as you type, with swipe to delete and Undo','Payments shows what leaves your account, your share and what you are owed; Timeline brings Past and the next 12 months together']},
 {v:'5.6.0',r:'Ethereal 1.6.0',d:'30 Nov 2026',n:['Admin page: tap Ethereal 4 times, passcode protected','Diagnostics log with error stack traces, never figures or names','Copy details when something goes wrong, for quick support']},
@@ -1112,7 +1113,9 @@ function outCard(c){const {o,D,U,P,T,F,mname,tot,paid,tA,left,pc,nx,done}=outSum
   return `<div class="br">${t?`<button class="bf" onclick="${t}">${inner}</button>`:`<div class="bf">${inner}</div>`}</div>`};
  const up=[...T,...F];
  const list=up.length?`<div class="hseg"><span class="cap">Still to come</span>${mp?`<span class="seg2"><button class="${mine?'':'on'}" onclick="PMINE=false;render()">Full</button><button class="${mine?'on':''}" onclick="PMINE=true;render()">My share</button></span>`:''}</div><div class="card bl">${up.map(row).join('')}</div>`:'';
- const nod=U.length?`<div class="card lqnod">${ico('cal')}<span>${U.map(x=>esc(x.n)+' ('+gbp(x.a)+')').join(', ')} ${U.length>1?'have':'has'} no date taken, so ${U.length>1?'they are':'it is'} not counted.</span>${tap(U[0])?`<button class="lnk" onclick="${tap(U[0])}">Add dates</button>`:''}</div>`:'';
+ const nrow=x=>{const t=tap(x),inner=`<span class="bc" style="background:${col(x)}"></span><span class="tx"><b>${esc(x.n)}</b><small>${t?'No date · tap to add':'No date'}${x.w==='me'?' · Personal':''}</small></span><span class="am">${gbp(x.a)}</span>`;
+  return `<div class="br">${t?`<button class="bf" onclick="${t}">${inner}</button>`:`<div class="bf">${inner}</div>`}</div>`};
+ const nod=U.length?`<div class="hseg"><span class="cap">No date yet · not counted</span><span class="cap">${U.length} · ${gbp(rd2(sum(U,x=>x.a)))}</span></div><div class="card bl">${U.map(nrow).join('')}</div>`:'';
  const fold=P.length?`<details class="card fold2"><summary>Paid this month<span>${P.length} · ${gbp(paid)}</span></summary><div class="bl">${P.slice().reverse().map(row).join('')}</div></details>`:'';
  return hero+list+nod+fold}
 function payPageMates(c,N){
