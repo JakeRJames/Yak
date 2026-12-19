@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <!-- YAK (Your Accounts Keeper). Copyright (c) 2026 Jake James. All rights reserved. See LICENSE. -->
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>YAK – Liquid 1.1.1</title>
-<meta name="version" content="6.1.1">
-<meta name="release" content="Liquid 1.1.1">
+<title>YAK – Liquid 1.2.1</title>
+<meta name="version" content="6.2.1">
+<meta name="release" content="Liquid 1.2.1">
 <meta name="apple-mobile-web-app-title" content="YAK"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#f0eee6"><script>try{var t=localStorage.getItem("yak.theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -82,8 +82,11 @@ select{padding-right:32px;text-align-last:center;cursor:pointer;background-image
 .hp details[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
 .hp .hb{padding:0 16px 14px}.hp .hb p{margin:0 0 10px}.hp .hb ul,.hp .hb ol{margin:0 0 10px;padding-left:20px}.hp .hb li{margin:0 0 6px}
 .hp .hb h3{font:700 14px var(--f);margin:14px 0 6px;color:var(--acc)}
-.hp .tip{background:var(--accbg);border-radius:8px;padding:10px 12px;margin:0 0 10px;font-size:14px}
+.hp .tip{display:block;position:static;pointer-events:auto;white-space:normal;box-shadow:none;color:inherit;line-height:inherit;background:var(--accbg);border-radius:8px;padding:10px 12px;margin:0 0 10px;font-size:14px} /* .tip is also the chart tooltip (hidden until hover), so undo that here */
 .hp .tip b{color:var(--acc)}
+.hp .tw{overflow-x:auto;margin:0 0 12px}.hp table.tn{width:100%;border-collapse:collapse;font-size:14px}.hp .tn th,.hp .tn td{text-align:left;vertical-align:top;padding:7px 8px;border-bottom:1px solid var(--line)}.hp .tn tr:first-child th{color:var(--mute);font-weight:600}.hp .tn th[scope=row]{font-weight:700;width:38%;overflow-wrap:anywhere}.hp .tn th small{display:block;font-weight:400;color:var(--mute);margin-top:2px}
+.hp .rk{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 10px}.hp .rkh{display:flex;flex-wrap:wrap;gap:6px 10px;justify-content:space-between;align-items:baseline;margin:0 0 6px}.hp .rk h3{margin:8px 0 4px}.hp .rkl{margin:6px 0 0!important;font-size:14px}
+.hp .rkr{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 8px;margin-left:4px;background:var(--accbg);color:var(--acc)}.hp .rkr.rH{background:#c4483e22;color:#c4483e}.hp .rkr.rM{background:#d9962a26;color:#b07415}.hp .rkr.rL{background:#3f8f5a22;color:#3f8f5a}
 .ptitle{font:800 26px var(--f);letter-spacing:-.5px;margin:6px 0 14px}
 .tb{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:nowrap;padding:3px 4px 3px 12px;margin-bottom:12px;font-size:12.5px;border-radius:8px}.tb>span{min-width:0;padding-top:2px}.tb .btn{padding:2px 12px;font-size:12px;line-height:1.5;flex:none}.pending.tb{border-width:1px}
 .xl{display:inline-flex;flex-wrap:wrap;gap:2px 18px;line-height:1.5}.xl .src{font-size:12px}
@@ -478,9 +481,11 @@ div.bf{cursor:default}.bf .bc{width:8px;height:34px;border-radius:4px;flex:none}
 <div class="tour" id="tour" hidden role="dialog" aria-modal="true" aria-label="Welcome tour"></div>
 <input id="imp" type="file" accept=".json,application/json" class="hide" onchange="doImport(this)">
 <script>
-const VERSION='6.1.1',REL='Liquid 1.1.1'; // VERSION is the number YAK uses to check for updates and stamp files. REL is the release name people see: dev builds are Ethereal 0.1.0, main starts at Ethereal 1.0.0, then 1.0.1 for fixes and 1.1.0 for features.
+const VERSION='6.2.1',REL='Liquid 1.2.1'; // VERSION is the number YAK uses to check for updates and stamp files. REL is the release name people see: dev builds are Ethereal 0.1.0, main starts at Ethereal 1.0.0, then 1.0.1 for fixes and 1.1.0 for features.
 // Versioning: MAJOR = breaking changes to saved data or layout, MINOR = new features, PATCH = fixes and tweaks. Add newest entry first, with at most three short bullet points (n).
 const CHANGELOG=[
+{v:'6.2.1',r:'Liquid 1.2.1',d:'19 Dec 2026',n:['Transparency notice no longer describes how the passcode wait can be got round','Removed offers to delete or withdraw household data on request, and added a warning about scam messages','Tip boxes in Instructions and the Transparency notice show again']},
+{v:'6.2.0',r:'Liquid 1.2.0',d:'19 Dec 2026',n:['New Transparency notice in More: exactly where your data is kept, how it moves and how it is protected','Covers on-device storage, the passcode lock, export, import, live sharing on the Cloudflare service and bill reminders','Lists each risk to your data with how YAK reduces it and what is left']},
 {v:'6.1.1',r:'Liquid 1.1.1',d:'19 Dec 2026',n:['Paid back shows two boxes: Owed to you, arrears included, and Overdue, with who owes each']},
 {v:'6.1.0',r:'Liquid 1.1.0',d:'19 Dec 2026',n:['Housemates can pay in advance, in the month or in arrears: set it under Pays for on Paid back','Due dates, overdue flags, what you are owed and reminders follow each housemate\'s timing']},
 {v:'6.0.3',r:'Liquid 1.0.3',d:'19 Dec 2026',n:['Copyright notice added: YAK is © 2026 Jake James, all rights reserved']},
@@ -607,7 +612,7 @@ me:{salary:0,spend:0,fromAcct:null,bills:[
 {n:'Phone Bill (Combined)',a:0},{n:'Apple Music',a:0},{n:'Gym Membership',a:0},{n:'Ring Plan',a:0},
 {n:'Uber One',a:0},{n:'Car',a:0},{n:'Car Insurance',a:0},{n:'Gap Insurance',a:0},{n:'Road Tax',a:0},
 {n:'iCloud Storage',a:0},{n:'Fuel',a:0},{n:'Personal Trainer',a:0},{n:'Xbox Game Pass',a:0}]}};
-const MKEY=/^\d{4}-\d{2}$/,TABS=['dash','home','me','pay','more','fc','hist','sim','log','help'];
+const MKEY=/^\d{4}-\d{2}$/,TABS=['dash','home','me','pay','more','fc','hist','sim','log','help','privacy'];
 let S;
 let HAD=false,RAW0=null,BROKEN=null; // BROKEN: saved data YAK could not read. It is left untouched until the person chooses what to do (recScreen)
 try{RAW0=localStorage.getItem(KEY)}catch(e){}HAD=!!RAW0;
@@ -1733,6 +1738,113 @@ ${sec('Timeline: past months',`<p>YAK keeps a snapshot of each month automatical
  <p>Your figures are stored in your web browser. If you clear your browser's website data or switch browsers, they will not be there. A recent export is your safety net, so get into the habit of exporting after you have made changes.</p>`)}
  </div>`}
 
+/* ---------- Liquid 1.2: Transparency notice (a plain-English transparency notice and DPIA), opened from More ----------
+   Describes exactly what this build stores, where, how it moves and how it is protected. Keep it in step with the code:
+   storage keys (KEY, HKEY, LKEY, DLK, SYCK, RMK, TKEY), export/import, sync (sySeal/syOpen, worker/worker.js) and sw.js. */
+function tnNow(){const sz=[KEY,'budgit.meta',HKEY,LKEY,SYCK,RMK,TKEY,DLK,'yak.theme','yak.broken'].reduce((n,k)=>{try{const v=localStorage.getItem(k);return n+(v?v.length:0)}catch(e){return n}},0);
+ return [['Your role',HM()?'Housemate (the house bills are shared with you)':'Managing the bills'],['Passcode lock',lockInfo()?'On':'Off'],
+  ['Live sharing',S.sync&&!HM()?'On: this device sends the house bills':HH&&HH.sync?'On: this device receives the house bills':'Off'],
+  ['Bill reminders',rmOn()?'On for this device':'Off'],['Last export',M.last?stamp(M.last):'Not exported yet'],['Saved by YAK in this browser',(sz/1024).toFixed(1)+' KB']]}
+function privacyPage(){
+ const sec=(t,b,o)=>`<details${o?' open':''}><summary>${t}</summary><div class="hb">${b}</div></details>`,
+  tb=(h,rows)=>`<div class="tw"><table class="tn">${h?`<tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>`:''}${rows.map(r=>`<tr>${r.map((x,i)=>i?`<td>${x}</td>`:`<th scope="row">${x}</th>`).join('')}</tr>`).join('')}</table></div>`,
+  rt=(a,b)=>`<span class="rkr r${a[0]}">Before: ${a}</span><span class="rkr r${b[0]}">After: ${b}</span>`,
+  rk=(n,t,a,b,risk,mit,left)=>`<div class="rk"><div class="rkh"><b>${n}. ${t}</b><span>${rt(a,b)}</span></div><p>${risk}</p><h3>How it is reduced</h3><ul>${mit.map(x=>'<li>'+x+'</li>').join('')}</ul><p class="rkl"><b>What is left:</b> ${left}</p></div>`;
+ return `<div class="hp tn-page"><p class="lead">Exactly where your data is kept, how it moves and how it is protected. Written as a transparency notice and data protection impact assessment (DPIA). Applies to ${REL}, last reviewed 19 Dec 2026. Tap a heading to open it.</p>
+ ${sec('The short version',`<ul>
+ <li><b>Your figures stay on this device.</b> YAK has no accounts and no server copy of your pay, personal bills, payments, forecast or simulator figures. Nobody, including the person who builds YAK, can see them.</li>
+ <li><b>YAK never connects to your bank</b>, and has no adverts, analytics, tracking, cookies or third-party code.</li>
+ <li><b>Two optional features use the internet.</b> <b>Live sharing</b> sends the house bills to your housemates, encrypted on the phone first so the sharing service cannot read them. <b>Bill reminders</b> send the service a list of dates, with no names or amounts.</li>
+ <li><b>Export files are not encrypted.</b> Keep yak-data.json somewhere private, like you would a bank statement.</li>
+ <li><b>The passcode lock hides YAK's screens</b> but does not encrypt the data saved in the browser. Your phone's own lock and encryption are the main protection.</li></ul>
+ <h3>On this device now</h3>${tb(null,tnNow())}`,true)}
+ ${sec('About this notice',`<p>A <b>transparency notice</b> tells you what happens to your data. A <b>data protection impact assessment (DPIA)</b> looks at what could go wrong and what is done about it. This page does both, in plain English, for every part of YAK that touches your data.</p>
+ <ul><li><b>Who runs YAK:</b> Jake James builds YAK and runs its sharing and reminder service. Questions can be raised on the YAK page on GitHub (github.com/JakeRJames/Yak).</li>
+ <li><b>Who controls your data:</b> you do. Everything you type is kept by your own browser, and only leaves the device when you export it, turn on live sharing or turn on bill reminders.</li>
+ <li><b>What YAK is for:</b> keeping track of a shared home's bills and your own money. Your data is never sold, shared with advertisers, used to profile you or used to train anything.</li>
+ <li><b>When this page changes:</b> it is updated with any YAK release that changes how data is stored, sent or protected, and the version history says so.</li></ul>`)}
+ ${sec('What data YAK holds',`<h3>What you type in</h3><ul>
+ <li>House: number of people, rent and its date, monthly budget, house bills (name, amount, day taken, split or each).</li>
+ <li>Personal: your first name (optional), monthly pay after tax, spending money, your own bills, savings goal.</li>
+ <li>Payments: housemates' names, how and when they pay, what has been paid back, and any direct debit you pay.</li>
+ <li>Timeline and forecast: one-off costs, monthly snapshots of past months, and the Changes log of what you edited.</li></ul>
+ <h3>What YAK works out or records itself</h3><ul>
+ <li>The type of device (for example "iPhone" or "Windows"), worked out from the browser, so export files and household packs can say where they came from. Never a device ID, model number or location.</li>
+ <li>When you last opened YAK, exported and imported, so it can remind you to back up and spot an older file.</li>
+ <li>A diagnostics log of the last 200 events (see Diagnostics below), with figures, names and keys removed.</li></ul>
+ <h3>What YAK never collects</h3>
+ <p>Bank logins or account numbers, card details, email address, phone number, contacts, location, photos, advertising IDs or analytics. YAK has no sign-up, so it has no password for you on any server.</p>`)}
+ ${sec('Where it is stored on your device',`<p>YAK saves everything in your browser's own storage for this website (jakerjames.github.io). Other websites cannot read it. YAK does <b>not</b> add its own encryption to this storage: it relies on your phone or computer, which encrypts its storage when it is locked with a passcode, Face ID or similar.</p>
+ ${tb(['Saved as','What it holds'],[
+  ['budgit.v1','All your figures: house, personal, payments, forecast, snapshots, Changes log, your name and goal. If you manage live sharing, also the household ID, read key and write token.','No'],
+  ['budgit.meta','When you last opened, exported and imported, and which device an import came from.','No'],
+  ['yak.household','Housemates only: the household pack shared with you, and the household ID and read key from your invite link.','No'],
+  ['yak.lock','Passcode lock: a salted PBKDF2 hash of your passcode, never the passcode itself.','Hashed'],
+  ['yak.remind','Whether bill reminders are on for this device.','No'],
+  ['yak.sync','How many requests this device has made to the sharing service today (a safety limit).','No'],
+  ['yak.log','Diagnostics log, with figures, names and keys removed.','No'],
+  ['yak.broken','Only if saved data was ever damaged: a copy of it, kept so it can be recovered.','No'],
+  ['yak.theme, yak.tour','Light or dark look, and whether you have seen the tour.','No'],
+  ['Database "yak"','Only with bill reminders on: the house bills, rent, payment and direct debit dates (and housemates\' names, for payment nudges) that reminders need, so the message can be written on the phone. Also the household ID and read key if you receive live sharing.','No'],
+  ['Offline copy','The YAK app files themselves, so YAK opens without signal. No figures.','Not needed']].map(r=>[r[0]+'<small>'+(r[2]==='No'?'Not encrypted by YAK':r[2])+'</small>',r[1]]))}
+ <div class="tip"><b>Good to know:</b> clearing your browser's website data, uninstalling YAK from the Home Screen or switching browser deletes all of this. Safari on iPhone can also clear data for websites you have not used for a while; YAK opened from the Home Screen is the safer place to keep it. Export regularly.</div>`)}
+ ${sec('Passcode lock',`<ul><li>When you set a passcode, YAK turns it into a hash with <b>PBKDF2-SHA-256</b>, <b>150,000 rounds</b> and a random 16-byte salt, and saves only that hash on this device. The passcode itself is never saved or sent anywhere.</li>
+ <li>YAK asks for it when it opens and as soon as you leave the app. After 5 wrong tries it makes you wait 30 seconds.</li>
+ <li>If you forget it, the only way back in is <b>Clear this device</b>, which deletes YAK's data here. Import your latest export afterwards.</li>
+ <li><b>Limits:</b> the lock stops someone casually opening YAK. It does not encrypt your figures, so someone with full access to your unlocked computer and the know-how could still read the browser's storage. A short number-only passcode is also easier to guess than letters and numbers.</li></ul>`)}
+ ${sec('Exporting your data',`<p><b>Export data</b> in More writes everything into one file, <b>yak-data.json</b>, made on this device. It goes only where you choose: the share sheet, Files, Downloads or a save dialog. YAK never uploads it.</p>
+ <ul><li><b>What is in it:</b> the app name and version, when and on what type of device it was exported, all of your figures (everything in budgit.v1), and for housemates the household pack. It includes the live sharing details: for a manager the household ID, read key and write token, for a housemate the household ID and read key.</li>
+ <li><b>What is not in it:</b> your passcode, the diagnostics log, your look and tour settings, and bill reminders (turn those on again on a new device).</li>
+ <li><b>How it is protected:</b> it is plain, readable text and <b>not encrypted</b>. Anyone who gets the file can read your figures, and with a manager's file could change the house bills your housemates see. Store it somewhere private and delete old copies you do not need.</li></ul>`)}
+ ${sec('Importing data and household packs',`<ul><li><b>Import latest data</b> reads the file you pick on this device only. Nothing is uploaded.</li>
+ <li>Before anything changes, YAK checks the file is a real YAK file, cleans up anything it cannot use, and shows you which device it came from and when. It warns you if the file is older than your data here, or if you have changes that have not been exported.</li>
+ <li>If an import fails part-way, YAK puts your previous data back exactly as it was.</li>
+ <li><b>Household packs</b> (yak-household-pack.json) are the file way of sharing the house bills. A pack holds only the number of people, the rent and its date, the budget, the house bills, a household number, when it was made, the device type and the sender's first name. Never anyone's personal figures. Packs are not encrypted, so send them only to your housemates.</li></ul>`)}
+ ${sec('Live sharing (the sharing service)',`<p>Live sharing is optional. It lets whoever manages the bills share the house bills, rent and budget with housemates, who see them read only. It runs on a small service called <b>yak-sync</b>, a Cloudflare Worker at yak-sync.jake-rjames.workers.dev, which stores data in Cloudflare Workers KV.</p>
+ <h3>Step by step</h3><ol>
+ <li><b>Invite.</b> The manager's phone makes three random values: a <b>household ID</b> (16 bytes), a <b>read key</b> (32 bytes, an AES-256 key) and a <b>write token</b> (32 bytes). They are made and kept on that phone.</li>
+ <li><b>Encrypt.</b> Whenever the house bills change, the phone builds a household pack (the same contents as the pack file above) and encrypts it with <b>AES-256-GCM</b>, using a fresh random 12-byte value each time and the household ID tied in, so the result cannot be swapped onto another household or altered without it being noticed.</li>
+ <li><b>Send.</b> The encrypted pack goes over HTTPS to the service, with the write token. The service keeps three things: the encrypted pack, the time it arrived, and a <b>SHA-256 hash</b> of the write token. The first send claims the household; after that, only a phone with the right write token can replace it.</li>
+ <li><b>Invite link.</b> The link looks like jakerjames.github.io/Yak/#join=ID.KEY. The read key sits after the <b>#</b>, and browsers never send that part to any server, so neither GitHub nor Cloudflare ever sees it. YAK removes it from the address bar as soon as the link opens.</li>
+ <li><b>Receive.</b> A housemate's YAK asks the service for the encrypted pack when it opens (at most once a minute), and decrypts it on their phone with the read key.</li></ol>
+ <h3>What the service can and cannot see</h3>${tb(['Can see','Cannot see'],[['The household ID, when the bills last changed, the size of the encrypted pack, and the network details any website receives (such as an IP address) when a phone connects.','Bill names, amounts, the rent, the budget, names, or anything from Personal, Payments, Timeline or the Simulator. It never has the read key, and holds only a hash of the write token.']])}
+ <ul><li><b>Limits:</b> a pack can be at most 200,000 characters, and each device makes at most 300 requests a day, so a fault can never run away.</li>
+ <li><b>How long it is kept:</b> the service keeps only the latest encrypted pack for each household, replacing it with every change. It stays encrypted for as long as it is kept (see the risks below).</li>
+ <li><b>Leaving:</b> a housemate can tap <b>Leave housemate mode</b>; their YAK stops fetching and keeps the last bills as their own.</li></ul>`)}
+ ${sec('Bill reminders (notifications)',`<p>Bill reminders are optional and turned on per device. They use <b>Web Push</b>, the standard way websites send notifications, through your phone's own push service (Apple, Google, Mozilla or Microsoft).</p>
+ <ol><li>When you turn them on, your phone asks its push service for a <b>push address</b>, using the sharing service's public key (VAPID). The address comes with two keys only your phone can use to read messages.</li>
+ <li>YAK's background helper (sw.js) works out, on the phone, which evenings need a reminder over the next 120 days. It sends the service only the push address and keys, a list of <b>dates and kinds</b> ("bill due", "payment", "direct debit") and, for housemates with live sharing, the household ID so they can be told when the bills change. <b>No bill names, amounts or people's names are sent.</b></li>
+ <li>At 7pm UK time the service sends each phone a nudge for that evening. Each nudge is encrypted for that one phone (RFC 8291, aes128gcm), so the push service cannot read it, and it says only which kind of reminder it is.</li>
+ <li>The phone writes the actual message ("Energy is due tomorrow, £40.00, your share") from the copy of the bills it already holds. For a "house bills changed" nudge, it fetches the encrypted pack and decrypts it on the phone.</li></ol>
+ <ul><li><b>Removal:</b> turning reminders off deletes this phone's record from the service and cancels the push address. Records are also deleted when a push service says an address no longer works, and when a phone has had no upcoming dates for 120 days.</li>
+ <li><b>Test notifications</b> send one nudge to this phone, at most once a minute.</li>
+ <li>The service will only ever send to the four push services above, never to any other address.</li></ul>`)}
+ ${sec('Other connections YAK makes',`${tb(['Connection','What it carries'],[
+  ['jakerjames.github.io (GitHub Pages)','Loads YAK and checks for updates','Only requests for the app\'s own files. GitHub receives normal website details such as your IP address and browser type. No figures.'],
+  ['yak-sync.jake-rjames.workers.dev (Cloudflare)','Live sharing and bill reminders, only if you turn them on','Encrypted house bills, reminder dates and push addresses, as described above.'],
+  ['Your phone\'s push service','Delivers bill reminders','Encrypted nudges it cannot read.']].map(r=>[r[0]+'<small>'+r[1]+'</small>',r[2]]))}
+ <p>Everything travels over <b>HTTPS</b>. YAK loads no fonts, scripts or images from anywhere else, and <b>Ask YAK</b> works out its answers on your phone: your questions are never sent anywhere.</p>
+ <p><b>Cloudflare and GitHub</b> host parts of YAK and handle the connection details above under their own privacy policies. Their data centres may be outside the UK. YAK's own service code does not record IP addresses or keep request logs, and it holds no personal figures, only encrypted packs and reminder dates.</p>`)}
+ ${sec('Diagnostics',`<p>YAK keeps a short log of the last 200 events on this device (yak.log), such as "sync paused" or an error, to help explain problems. Before anything is written to it, amounts, quoted text, link details, IDs and keys are removed, and names are blanked again when a report is made. It is never exported or sent automatically: it leaves the device only if you tap <b>Copy details</b> and paste it somewhere yourself.</p>`)}
+ ${sec('Your choices and control',`<ul><li><b>See everything:</b> every figure YAK holds is on screen, and the Changes page lists what was edited and when.</li>
+ <li><b>Take a copy:</b> Export data, at any time.</li><li><b>Correct it:</b> edit any figure directly.</li>
+ <li><b>Delete it:</b> Reset to starting values, Clear this device (from the lock screen), or clear this website's data in your browser settings.</li>
+ <li><b>Stop sending data:</b> turn bill reminders off, or as a housemate leave housemate mode. Without these features nothing leaves the device.</li>
+ <li><b>Household data on the service:</b> there is no button to remove it yet. It stays encrypted and cannot be read without your household's key.</li></ul><div class="tip"><b>Watch out for scams:</b> nobody from YAK will ever message you to ask for an invite link, an export file or your passcode, and household data is never changed or removed because someone asks. Treat any message like that as a scam.</div>`)}
+ ${sec('Risks and how they are reduced',`<p>Each risk is rated <b>before</b> and <b>after</b> the protections in YAK, as Low, Medium or High, based on how likely it is and how much harm it could do.</p>
+ ${rk('R1','Someone gets into your phone or computer','Medium','Low','A person with your unlocked device could open YAK and see your figures.',['The passcode lock asks for a passcode when YAK opens and as soon as you leave it, and slows down repeated guesses.','Only a salted PBKDF2 hash of the passcode is stored.','Your device\'s own lock and storage encryption protect YAK\'s data when the device is locked.'],'the passcode lock is a light barrier that does not encrypt the saved data, so it will not stop someone with full access to your device. Use a device passcode and a YAK passcode with letters and numbers.')}
+ ${rk('R2','An export file gets into the wrong hands','High','Medium','yak-data.json is readable text with all your figures, and a manager\'s file includes the write token for the shared house bills.',['Exports happen only when you tap Export, and go only where you choose.','The passcode is never included.','A file cannot change anything until someone imports it on their own device.'],'export files are not encrypted. Password-protected exports are being considered. Until then keep files private and delete old ones.')}
+ ${rk('R3','An invite link is passed beyond your household','Medium','Low','Anyone with the link can read the house bills, rent and budget.',['The link shares house bills only: never Personal, Payments, Timeline or Simulator figures.','It is read only: nobody can change the bills without the manager\'s write token, which is never in the link.','YAK warns you to share it only with your household.'],'access cannot be taken back from someone who already has the link, so share it only with the people you live with.')}
+ ${rk('R4','The sharing service is broken into','Medium','Low','Someone could get at the data stored by the service.',['House bills are encrypted with AES-256-GCM on the phone; the read key never reaches the service.','Write tokens are stored only as SHA-256 hashes.','Reminder records hold dates, kinds and push addresses, never names or amounts.'],'an attacker could see household IDs, how often bills change, how big each pack is, reminder dates and which phones share a household. None of this reveals your figures.')}
+ ${rk('R5','Someone tries to change or fake your house bills','Medium','Low','A stranger could try to overwrite the shared bills with false ones.',['Replacing a household\'s pack needs its write token; the service checks it against the stored hash and refuses anything else.','AES-GCM encryption is tamper-evident and tied to the household ID, so an altered or swapped pack will not open.','Housemates\' YAK rejects anything that is not a proper household pack.'],'anyone holding the manager\'s export file has the write token (see R2).')}
+ ${rk('R6','Notifications are misused','Low','Low','The service could be used to send unwanted notifications or to send requests elsewhere.',['It only sends to the official Apple, Google, Mozilla and Microsoft push services, and checks every push address.','Test notifications are limited to one a minute on the live service.','Nudge contents are encrypted for one phone and the phone writes the words itself.'],'very low. A nudge that cannot be matched to a reminder shows a general "open YAK" message.')}
+ ${rk('R7','Encrypted data stays on the service after you stop using it','Low','Low','The latest encrypted house bills for a household are kept with no expiry date.',['It is encrypted and unreadable without the read key, which only your household holds.','Only the latest version is kept; older ones are overwritten.','Unused reminder records are deleted automatically after 120 days.'],'it stays encrypted and unreadable. Clean-up of unused households is planned.')}
+ ${rk('R8','You lose your data','High','Medium','Clearing browser data, losing a phone, Safari clearing unused sites, or a fault could wipe what is saved.',['YAK shows "Unexported changes" and when you last exported, and asks about other devices.','A failed import puts your previous data back.','If saved data is damaged, YAK keeps a copy and offers to import a backup or download the damaged data.'],'with no server copy of your personal figures, an export is the only backup. Export after big changes.')}
+ ${rk('R9','Harmful code gets into YAK','Medium','Low','A bad change to the app could read the data saved in your browser.',['YAK is one file with no third-party libraries, fonts or scripts, served over HTTPS.','Every change is built on a test branch and checked by automated tests before it goes live.','Names you type or import are made safe before they are shown, so they cannot run as code.'],'if the GitHub or Cloudflare accounts behind YAK were compromised, a changed app could be published. They are looked after by Jake James.')}
+ ${rk('R10','Diagnostics give something away','Low','Low','A copied error report could include personal details.',['Amounts, quoted values, link details, IDs and keys are removed before anything is logged.','The log never leaves the device unless you copy it yourself.','It is capped at the last 200 events.'],'very low.')}
+ ${rk('R11','Cloudflare or GitHub see connection details','Low','Low','Hosting providers receive details such as IP addresses when YAK loads or syncs.',['YAK\'s own service code keeps no request logs or IP addresses.','No figures travel unencrypted, and nothing is sent unless you use sharing or reminders.'],'these providers handle connection details under their own policies, possibly outside the UK.')}`)}
+ <p class="lbl"><small>Nothing on this page is legal advice. It describes how this version of YAK works.</small></p></div>`}
+
 /* ================= Ethereal: live household sharing =================
    The manager's phone encrypts the household pack (AES-256-GCM) and leaves it with the sync service; housemates fetch and decrypt it.
    S.sync = {id, k, w, sig, at}  manager only: household id, read key, write token, what was last sent and when. Travels in the manager's own export.
@@ -1943,6 +2055,7 @@ const IC={home:'<rect x="3" y="3" width="7.5" height="9" rx="2"/><rect x="13.5" 
  cal:'<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
  exp:'<path d="M12 15V3.5M7.5 8 12 3.5 16.5 8"/><path d="M5 14v4.5A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V14"/>',
  imp:'<path d="M12 3.5V15M7.5 10.5 12 15l4.5-4.5"/><path d="M5 14v4.5A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V14"/>',
+ shield:'<path d="M12 3.5 19 6v5.5c0 4.4-2.9 7.8-7 9-4.1-1.2-7-4.6-7-9V6z"/><path d="m9 12 2.2 2.2L15.5 10"/>',
  lock:'<rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/>',
  upd:'<path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/>',
  rst:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
@@ -1955,7 +2068,7 @@ const ini=n=>esc((String(n||'').trim()[0]||'?').toUpperCase());
 /* bottom tab bar (phones) and the header Export button */
 const bnItems=()=>[['dash','Home','home'],['home','House','house'],['me','Personal','me'],['pay','Payments','pay'],['more','More','more']];
 const navCur=()=>bnItems().some(b=>b[0]===S.tab)?S.tab:'more';
-const navLbl=b=>b[0]==='more'&&navCur()==='more'?(PAGES.find(p=>p[0]===S.tab)||[,'More'])[1]:b[1];
+const navLbl=b=>{if(b[0]!=='more'||navCur()!=='more')return b[1];const p=PAGES.find(p=>p[0]===S.tab)||[,'More'];return p[2]||p[1]}; // p[2]: a shorter name for the tab bar
 const navGo=b=>`tab('${b[0]}')`;
 /* Both bars keep their buttons between renders, so the lens slides instead of jumping */
 function navSync(){const BN=bnItems(),cur=navCur(),i=Math.max(0,BN.findIndex(b=>b[0]===cur)),key=BN.map(navLbl).join('|');
@@ -2065,7 +2178,7 @@ function moreOpen(){tab('more')}
 function morePage(){const L=lockInfo(),hm=HM(),r=(t,ic,l,sub,cls)=>`<button class="mrow${cls?' '+cls:''}" onclick="${t}">${ico(ic)}<span class="mt"><span class="m1">${l}</span>${sub?`<span class="m2">${sub}</span>`:''}</span>${ico('chev')}</button>`,sec=(h,x)=>`<h2>${h}</h2><div class="card plist">${x}</div>`;
  return `<div class="phead"><h2 class="ptitle">More</h2></div>`
  +sec('Tools',r("tab('hist')",'hist','Timeline','Past months and the next 12 months')+r("tab('sim')",'sim','Simulator','Try what-if scenarios')+r("tab('log')",'log','Changes','Everything you have changed')+r("tab('help')",'help','Instructions','How YAK works')+r("tourStart()",'goal','Take the tour','A quick look round YAK'))
- +sec('Your data',r("doExport()",'exp','Export data',M.dirty?'<b style="color:var(--acc)">Unexported changes</b>'+(M.last?'. Last exported '+stamp(M.last):''):M.last?'Last exported '+stamp(M.last):'Not exported yet')+r("openImport()",'imp','Import latest data',srcText())+r("syMore()",'share','Household sharing',HH&&HH.sync?'Live'+(packBy(HH.pack)?' from '+esc(packBy(HH.pack)):''):S.sync&&!hm?'Live sharing is on':hm?'Join with an invite link':'Invite housemates or join a household')+r("nameSheet()",'me','Your name',nm()?esc(nm()):'Not set')+r("goalSheet()",'goal','Savings goal',+S.goal.a?gbp(+S.goal.a):'Not set')+(lockOK()?r(L?"lkMore()":"lkGo('set')",'lock','Passcode lock',L?'On':'Off'):''))
+ +sec('Your data',r("doExport()",'exp','Export data',M.dirty?'<b style="color:var(--acc)">Unexported changes</b>'+(M.last?'. Last exported '+stamp(M.last):''):M.last?'Last exported '+stamp(M.last):'Not exported yet')+r("openImport()",'imp','Import latest data',srcText())+r("syMore()",'share','Household sharing',HH&&HH.sync?'Live'+(packBy(HH.pack)?' from '+esc(packBy(HH.pack)):''):S.sync&&!hm?'Live sharing is on':hm?'Join with an invite link':'Invite housemates or join a household')+r("nameSheet()",'me','Your name',nm()?esc(nm()):'Not set')+r("goalSheet()",'goal','Savings goal',+S.goal.a?gbp(+S.goal.a):'Not set')+(lockOK()?r(L?"lkMore()":"lkGo('set')",'lock','Passcode lock',L?'On':'Off'):'')+r("tab('privacy')",'shield','Transparency notice','Where your data is kept and how it is protected'))
  +`<h2>Appearance</h2><div class="seg2 wide s3" id="thseg">${[['light','Light'],['dark','Dark'],['auto','Match phone']].map(x=>`<button type="button" data-t="${x[0]}" class="${themeGet()===x[0]?'on':''}" onclick="themeSet('${x[0]}')">${x[1]}</button>`).join('')}</div>`
  +sec('App',(RMOK()||RMIOS()?r("rmSheet()",'bell','Bill reminders',rmOn()?'On, 7pm the evening before':RMIOS()?'Needs YAK on your Home Screen':'Off')+r("rmTestNow()",'bell','Test notifications','Send one to this phone now'):'')+r("checkUpdate()",'upd','Check for updates',REL)+r("reset()",'rst','Reset to starting values','Export first if you want a backup','dz'))}
 function lkGo(m){sheetClose();if(S.tab!=='dash'){S.tab='dash';PLAY=true;ENTER=true;save(true)}lkMode(m);setTimeout(()=>{const c=document.getElementById('lkc');if(c)c.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});const i=document.getElementById(m==='set'?'lk-p1':'lk-cur');if(i)setTimeout(()=>i.focus({preventScroll:true}),350)},60)}
@@ -2213,7 +2326,7 @@ function hmBillList(c){const h=S.home;
  const rent=+h.rentTotal?row('Rent','Split '+c.p+' ways'+(h.rentDate?', taken '+esc(h.rentDate):''),(+h.rentTotal)/c.p,+h.rentTotal,ico('house')).replace('class="li ro"','class="li ro rent"'):'';
  return `<div class="list">${rows}${rent}<div class="li tot"><span class="tx"><b>Your share each month</b></span><span class="am">${gbp(c.share)}</span></div></div>`}
 /* ---------- Page names (the desktop tabs; phones use the bottom tab bar) ---------- */
-const TITLES={hmpay:'Payments',sim:'Simulator',log:'Changes',help:'Instructions'};
+const TITLES={hmpay:'Payments',sim:'Simulator',log:'Changes',help:'Instructions',privacy:'Transparency notice'};
 /* ---------- Ethereal 1.6: admin page ----------
    Four quick taps on the release name in the footer open it, behind its own passcode. Only a PBKDF2 hash of that passcode is here,
    and nothing behind it is secret: it shows this device's diagnostics and log (see yak.log above), which never include figures or names. */
@@ -2263,7 +2376,7 @@ function admClear(){try{localStorage.removeItem(DLK)}catch(e){}admSheet()}
 function admTest(){sheetClose();DLT=0;setTimeout(()=>{throw new Error('Test error from the admin page')},0)}
 async function admRefresh(){dlog('admin','Cleared offline copy and reloaded');try{const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}catch(e){}
  try{const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(e){}location.reload()} // never unregisters: that would end bill reminders
-const PAGES=[['dash','Home'],['home','House'],['me','Personal'],['pay','Payments'],['fc','Timeline'],['hist','Timeline'],['sim','Simulator'],['log','Changes'],['help','Instructions'],['more','More']];
+const PAGES=[['dash','Home'],['home','House'],['me','Personal'],['pay','Payments'],['fc','Timeline'],['hist','Timeline'],['sim','Simulator'],['log','Changes'],['help','Instructions'],['privacy','Transparency notice','Privacy'],['more','More']];
 let MO=false;
 function mSync(){const b=document.getElementById('mbtn'),l=document.getElementById('mlist');if(!b||!l)return;b.setAttribute('aria-expanded',String(MO));l.classList.toggle('open',MO)}
 function mToggle(){MO=!MO;if(MO){document.getElementById('mitems').innerHTML=PAGES.filter(p=>p[0]!==S.tab&&!(PAYOFF()&&p[0]==='pay')).map((p,i)=>`<button style="--i:${i}" onclick="tab('${p[0]}')">${p[1]}</button>`).join('')}mSync()}
@@ -2277,7 +2390,7 @@ function render(){
  if(snapTake())save(true);
  const c=calc(),PN=HM()?0:paySync(c);if(DDON())ddSync(c);
  navSync();hxSync();sxSync();
- document.getElementById('app').innerHTML=banner()+(['fc','hist','sim','log','help'].includes(S.tab)?`<button class="backl" onclick="tab('more')">${ico('back')}More</button>`:'')+(TITLES[tkey()]?`<h2 class="ptitle">${S.tab==='me'&&nm()?esc(nm())+'\'s Personal Finances':TITLES[tkey()]}</h2>`:'')+(S.tab==='dash'?(HM()?hmDash(c):dash(c)):S.tab==='home'?(HM()?hmHouse(c):home(c)):S.tab==='pay'?(HM()&&DDON()?hmPayPage(c):payPage(c,PN)):S.tab==='fc'?tlHead('fc')+(noInc()||fc(c)):S.tab==='sim'?(noInc()||simPage(c)):S.tab==='hist'?tlHead('hist')+(noInc()||hist(c)):S.tab==='more'?morePage():S.tab==='log'?logPage():S.tab==='help'?helpPage():me(c))+`<p style="margin-top:30px"><small>Saved automatically in this browser. </small><span class="foot-acts"><button class="ghost" style="color:var(--acc)" onclick="openImport()">Import latest data</button><button class="ghost" onclick="reset()">Reset to starting values</button><br><button class="ghost" style="color:var(--acc)" onclick="checkUpdate()">Check for updates</button></span> <small>${UPD}</small></p>
+ document.getElementById('app').innerHTML=banner()+(['fc','hist','sim','log','help','privacy'].includes(S.tab)?`<button class="backl" onclick="tab('more')">${ico('back')}More</button>`:'')+(TITLES[tkey()]?`<h2 class="ptitle">${S.tab==='me'&&nm()?esc(nm())+'\'s Personal Finances':TITLES[tkey()]}</h2>`:'')+(S.tab==='dash'?(HM()?hmDash(c):dash(c)):S.tab==='home'?(HM()?hmHouse(c):home(c)):S.tab==='pay'?(HM()&&DDON()?hmPayPage(c):payPage(c,PN)):S.tab==='fc'?tlHead('fc')+(noInc()||fc(c)):S.tab==='sim'?(noInc()||simPage(c)):S.tab==='hist'?tlHead('hist')+(noInc()||hist(c)):S.tab==='more'?morePage():S.tab==='log'?logPage():S.tab==='help'?helpPage():S.tab==='privacy'?privacyPage():me(c))+`<p style="margin-top:30px"><small>Saved automatically in this browser. </small><span class="foot-acts"><button class="ghost" style="color:var(--acc)" onclick="openImport()">Import latest data</button><button class="ghost" onclick="reset()">Reset to starting values</button><br><button class="ghost" style="color:var(--acc)" onclick="checkUpdate()">Check for updates</button></span> <small>${UPD}</small></p>
  <details><summary onclick="admTap()"><small>${REL}: version history</small></summary><table class="sum" style="margin-top:8px">${CHANGELOG.map(x=>`<tr><td><b>${x.r||'v'+x.v}</b> <small>${x.d}</small></td><td style="text-align:left"><ul style="margin:0;padding-left:18px">${x.n.map(t=>'<li>'+esc(t)+'</li>').join('')}</ul></td></tr>`).join('')}</table></details>
  <p class="copy"><small>&copy; 2026 Jake James. YAK is not licensed for reuse. All rights reserved.</small></p>`;
  if(S.tab==='sim')simDraw(PLAY);
