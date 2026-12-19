@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <!-- YAK (Your Accounts Keeper). Copyright (c) 2026 Jake James. All rights reserved. See LICENSE. -->
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>YAK – Liquid 1.1.0</title>
-<meta name="version" content="6.1.0">
-<meta name="release" content="Liquid 1.1.0">
+<title>YAK – Liquid 1.1.1</title>
+<meta name="version" content="6.1.1">
+<meta name="release" content="Liquid 1.1.1">
 <meta name="apple-mobile-web-app-title" content="YAK"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#f0eee6"><script>try{var t=localStorage.getItem("yak.theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -478,9 +478,10 @@ div.bf{cursor:default}.bf .bc{width:8px;height:34px;border-radius:4px;flex:none}
 <div class="tour" id="tour" hidden role="dialog" aria-modal="true" aria-label="Welcome tour"></div>
 <input id="imp" type="file" accept=".json,application/json" class="hide" onchange="doImport(this)">
 <script>
-const VERSION='6.1.0',REL='Liquid 1.1.0'; // VERSION is the number YAK uses to check for updates and stamp files. REL is the release name people see: dev builds are Ethereal 0.1.0, main starts at Ethereal 1.0.0, then 1.0.1 for fixes and 1.1.0 for features.
+const VERSION='6.1.1',REL='Liquid 1.1.1'; // VERSION is the number YAK uses to check for updates and stamp files. REL is the release name people see: dev builds are Ethereal 0.1.0, main starts at Ethereal 1.0.0, then 1.0.1 for fixes and 1.1.0 for features.
 // Versioning: MAJOR = breaking changes to saved data or layout, MINOR = new features, PATCH = fixes and tweaks. Add newest entry first, with at most three short bullet points (n).
 const CHANGELOG=[
+{v:'6.1.1',r:'Liquid 1.1.1',d:'19 Dec 2026',n:['Paid back shows two boxes: Owed to you, arrears included, and Overdue, with who owes each']},
 {v:'6.1.0',r:'Liquid 1.1.0',d:'19 Dec 2026',n:['Housemates can pay in advance, in the month or in arrears: set it under Pays for on Paid back','Due dates, overdue flags, what you are owed and reminders follow each housemate\'s timing']},
 {v:'6.0.3',r:'Liquid 1.0.3',d:'19 Dec 2026',n:['Copyright notice added: YAK is © 2026 Jake James, all rights reserved']},
 {v:'6.0.2',r:'Liquid 1.0.2',d:'14 Dec 2026',n:['Bills with no date now show as a list on Payments, one row each','Tap a row to open the bill and add its date']},
@@ -1158,8 +1159,9 @@ function payPageMates(c,N){
   <small>Paid ${gbp(t.paid)} of ${gbp(t.due)} owed since ${pml(first)}${i>=now?'. No longer in the household':''}</small></div>`}).join('');
  const kc=(l,v,sub,cls)=>`<div class="card ${cls||''}"><div class="lbl">${l}</div><div class="big">${v}</div><small class="ut">${sub}</small></div>`;
  const ovN=T.map((t,i)=>t.ov>.005?esc(mn(i)):'').filter(Boolean);
- return `<div class="card ${allOv>.005?'warn':allOut>.005?'hero':'good'}"><div class="lbl">${allOut>.005?'Owed to you':'All paid up'}</div><div class="big">${gbp(allOut)}</div><small>${allOv>.005?gbp(allOv)+' overdue · '+ovN.join(', '):allOut>.005?'Nothing overdue':'Everyone is up to date'}</small></div>
- <div class="glance2" style="margin-top:10px">${kc('Received for '+mname,gbp(cPaid),'of '+gbp(cTot)+(cSt==='paid'?', all paid':''))}${kc('Still to come',gbp(cOut),cSt==='none'?'Nothing owed this month':'for '+mname,cSt==='over'?'warn':'')}</div>
+ const owN=T.map((t,i)=>t.out>.005?esc(mn(i)):'').filter(Boolean);
+ return `<div class="glance2 powe">${kc(allOut>.005?'Owed to you':'All paid up',gbp(allOut),allOut>.005?'All months, arrears included · '+owN.join(', '):'Everyone is up to date',allOut>.005?'hero':'good')}${kc('Overdue',gbp(allOv),allOv>.005?'Past the due date · '+ovN.join(', '):'Nothing overdue',allOv>.005?'warn':'good')}</div>
+ <div class="glance2">${kc('Received for '+mname,gbp(cPaid),'of '+gbp(cTot)+(cSt==='paid'?', all paid':''))}${kc('Still to come',gbp(cOut),cSt==='none'?'Nothing owed this month':'for '+mname,cSt==='over'?'warn':'')}</div>
  <h2>Housemates</h2><div ${GG}>${mates}</div>
  <h2>Month by month</h2><div ${GG}>${cards}</div>
  <p style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button class="btn out" onclick="payBack()">Add an earlier month</button><small>Earlier months start from today's share of ${gbp(rd2(c.share))}.</small></p>`}
@@ -1666,7 +1668,7 @@ function helpPage(){
  ${sec('Personal: what you can save',`<p>Tap <b>Monthly income</b> (after tax) and <b>Monthly spend allocated</b> to type them in; they save as you type. Add your own bills, such as phone, gym or insurance, with <b>+</b>.</p><p>The first question matters: <b>do all the household bills come out of your account?</b></p><ul><li><b>Yes:</b> you pay the full household bills and the others pay you back. Payments then shows what you are owed.</li><li><b>No, collected separately:</b> YAK only takes off your own share. Payments lists your share of each bill and your own bills, and there is nothing to be paid back.</li></ul><p>The ring chart shows where your pay goes, and <b>How it adds up</b> walks through the sum line by line.</p>`)}
  ${sec('The welcome tour',`<p>The first time YAK opens on a new phone, a short tour shows you round: Home, House, Personal, Payments (or Forecast), More and Export, highlighting each one in the tab bar. Housemates see their own version once they have joined. You can skip it, and take it again any time from <b>More</b> → <b>Take the tour</b>.</p>`)}
  ${sec('Payments: bills out',`<p><b>Bills out</b> shows what leaves your account this month and updates by itself from each bill's date taken. There is nothing to tick.</p><ul><li>If the house bills come out of your account, the card shows what is <b>leaving your account</b>, <b>your share</b> of it and what is <b>owed to you</b>. <b>Covering for housemates</b> is their part of what is still to go. Switch the list between <b>Full</b> amounts and <b>My share</b>.</li><li>If the bills are collected separately, it shows one figure: your share of each bill plus your own bills.</li><li>On the day a bill is taken it shows as <b>Leaving today</b>. Bills with no date are not counted until you add one.</li></ul>`)}
- ${sec('Payments: paid back',`<p>When the house bills come out of your account, <b>Paid back</b> tracks what each housemate owes you, month by month. Tap a person to mark them paid in full, type a part payment, or use <b>All paid in full</b>. Past months keep the share that applied at the time, and anything late is marked overdue.</p><p>Under each housemate, <b>Pays for</b> sets which month their payment covers: <b>Advance</b> (next month's share, so next month appears early), <b>In month</b> (this month's) or <b>Arrears</b> (last month's, so a month is not overdue until their payment day the month after).</p>`)}
+ ${sec('Payments: paid back',`<p>When the house bills come out of your account, <b>Paid back</b> tracks what each housemate owes you, month by month. At the top, <b>Owed to you</b> is everything still outstanding, arrears included, and <b>Overdue</b> is the part already past its due date. Tap a person to mark them paid in full, type a part payment, or use <b>All paid in full</b>. Past months keep the share that applied at the time, and anything late is marked overdue.</p><p>Under each housemate, <b>Pays for</b> sets which month their payment covers: <b>Advance</b> (next month's share, so next month appears early), <b>In month</b> (this month's) or <b>Arrears</b> (last month's, so a month is not overdue until their payment day the month after).</p>`)}
  ${sec('Live sharing with housemates',`<p>If you manage the household bills, you can invite your housemates once and they then always see the latest bills, rent and budget in their own YAK, read only. There are no files to send.</p>
  <h3>If you manage the bills</h3>
  <ol><li>Set <b>People in household</b> on the House tab to the total number of people in the house, including you.</li>

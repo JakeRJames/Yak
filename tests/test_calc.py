@@ -139,6 +139,17 @@ def test_housemate_paying_in_advance_shows_next_month_early(open_app):
     app.no_errors()
 
 
+def test_paid_back_shows_owed_and_overdue_separately(open_app):
+    """Sam is overdue for November (575); Alex pays November in arrears, due 1 Dec (575, not overdue)."""
+    d = household(pay={'start': '2026-11', 'mates': [{'n': 'Sam', 'd': 1}, {'n': 'Alex', 'd': 1, 'w': 'arr'}], 'm': {}})
+    app = open_app(data=d)
+    app.js("(S.tab='pay',PSEG='mates',render(),0)")
+    tiles = app.page.locator('.powe .card').all_inner_texts()
+    assert 'Owed to you' in tiles[0] and '£1,150.00' in tiles[0] and 'Sam, Alex' in tiles[0]
+    assert 'Overdue' in tiles[1] and '£575.00' in tiles[1] and 'Sam' in tiles[1] and 'Alex' not in tiles[1]
+    app.no_errors()
+
+
 def test_pays_for_choice_is_saved_and_can_go_back_to_in_month(open_app):
     d = household(pay={'start': '2026-11', 'mates': [{'n': 'Sam', 'd': 1}, {'n': 'Alex', 'd': 1}], 'm': {}})
     app = open_app(data=d)
