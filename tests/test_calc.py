@@ -102,6 +102,55 @@ def test_after_the_last_bill_next_payment_is_next_month(open_app):
     assert o['n'] == ['Energy'] and o['d'].startswith('2026-12-0')
 
 
+# ---------- Payments: housemates paying in advance or in arrears (Liquid 1.1) ----------
+
+PST = '(()=>{const c=calc();return Object.fromEntries(payMonths().map(k=>[k,payIx(k,c).map(i=>{const s=pst(k,i,c);return {n:mn(i),st:s.st,out:s.out,dt:ymdS(s.dt)}})]))})()'
+
+
+def test_housemate_paying_in_arrears_is_not_overdue_until_next_month(open_app):
+    """Share 575. Sam pays in the month on the 1st; Alex pays in arrears on the 1st, so November is due 1 Dec."""
+    d = household(pay={'start': '2026-10', 'mates': [{'n': 'Sam', 'd': 1}, {'n': 'Alex', 'd': 1, 'w': 'arr'}],
+                       'm': {'2026-10': {'due': 575, 'n': 2, 'p': [575, 575]}}})
+    app = open_app(data=d)
+    m = app.js(PST)
+    assert list(m) == ['2026-11', '2026-10']
+    sam, alex = m['2026-11']
+    assert sam['st'] == 'over' and sam['dt'] == '2026-11-01'
+    assert alex['st'] == 'due' and alex['dt'] == '2026-12-01' and alex['out'] == approx(575)
+    o = app.js('(x=>({o:x.o,out:x.out}))(owedNow(calc()))')
+    assert o['o'] == approx(575) and o['out'] == approx(1150)
+    app.no_errors()
+
+
+def test_housemate_paying_in_advance_shows_next_month_early(open_app):
+    """Alex pays in advance on the 25th: November was due 25 Oct (paid), December is due 25 Nov. Sam has no December row yet."""
+    d = household(pay={'start': '2026-10', 'mates': [{'n': 'Sam', 'd': 1}, {'n': 'Alex', 'd': 25, 'w': 'adv'}],
+                       'm': {'2026-10': {'due': 575, 'n': 2, 'p': [575, 575]}, '2026-11': {'p': [0, 575]}}})
+    app = open_app(data=d)
+    m = app.js(PST)
+    assert list(m) == ['2026-12', '2026-11', '2026-10']
+    assert [x['n'] for x in m['2026-12']] == ['Alex']
+    assert m['2026-12'][0]['st'] == 'due' and m['2026-12'][0]['dt'] == '2026-11-25'
+    assert m['2026-11'][1]['st'] == 'paid' and m['2026-11'][1]['dt'] == '2026-10-25'
+    o = app.js('(x=>({o:x.o,out:x.out}))(owedNow(calc()))')
+    assert o['o'] == approx(575) and o['out'] == approx(1150)
+    app.js("(S.tab='pay',PSEG='mates',render(),0)")
+    assert 'December 2026' in app.text()
+    app.no_errors()
+
+
+def test_pays_for_choice_is_saved_and_can_go_back_to_in_month(open_app):
+    d = household(pay={'start': '2026-11', 'mates': [{'n': 'Sam', 'd': 1}, {'n': 'Alex', 'd': 1}], 'm': {}})
+    app = open_app(data=d)
+    app.js("(S.tab='pay',PSEG='mates',render(),0)")
+    app.page.get_by_role('group', name='Which month Alex pays for').get_by_role('button', name='Arrears').click()
+    assert app.js('S.pay.mates[1].w') == 'arr'
+    assert app.js("pst('2026-11',1,calc()).st") == 'due'
+    app.page.get_by_role('group', name='Which month Alex pays for').get_by_role('button', name='In month').click()
+    assert app.js("'w' in S.pay.mates[1]") is False
+    app.no_errors()
+
+
 # ---------- Savings goal ----------
 
 def test_goal_reached_already(open_app):
