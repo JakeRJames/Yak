@@ -105,6 +105,7 @@ const T={
   ['Payments: bills out',()=>{S.tab='pay';PSEG='bills';PMINE=false}],
   ['Payments: my share',()=>{S.tab='pay';PSEG='bills';PMINE=true}],
   ['Payments: paid back',()=>{S.tab='pay';PSEG='mates'}],
+  ['Payments: housemates paying in advance and in arrears',()=>{S.tab='pay';PSEG='mates';S.pay.mates[0].w='adv';S.pay.mates[1].w='arr'}],
   ['Payments: a bill leaving today',()=>{S.tab='pay';PSEG='bills';S.home.bills[1].d=ord(new Date().getDate())}],
   ['Payments: all bills paid this month',()=>{S.tab='pay';if(new Date().getDate()<2)return;[...S.home.bills,...S.me.bills].forEach(b=>{if(b.d)b.d=ord(1)});S.home.rentDate=ord(1)}],
   ['Payments: no bill dates yet',()=>{S.tab='pay';[...S.home.bills,...S.me.bills].forEach(b=>{b.d=''});S.home.rentDate=''}],

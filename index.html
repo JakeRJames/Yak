@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <!-- YAK (Your Accounts Keeper). Copyright (c) 2026 Jake James. All rights reserved. See LICENSE. -->
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>YAK – Liquid 1.0.3</title>
-<meta name="version" content="6.0.3">
-<meta name="release" content="Liquid 1.0.3">
+<title>YAK – Liquid 1.1.0</title>
+<meta name="version" content="6.1.0">
+<meta name="release" content="Liquid 1.1.0">
 <meta name="apple-mobile-web-app-title" content="YAK"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#f0eee6"><script>try{var t=localStorage.getItem("yak.theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -104,6 +104,7 @@ select{padding-right:32px;text-align-last:center;cursor:pointer;background-image
 .tk:disabled{opacity:.4;cursor:default}
 .pf{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
 .hmr{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 8px;padding-top:10px;border-top:1px solid var(--line)}
+.hmw{flex-wrap:wrap}.hmw>span:first-child{flex:1 1 100%}.hmw .seg2{flex:1 1 100%}.hmw .seg2 button{flex:1;height:36px}
 .pd{width:128px;flex:none}.pd input{padding:0 36px;height:38px}
 /* this month's bills */
 .obar{display:flex;height:8px;border-radius:99px;background:color-mix(in srgb,var(--bg) 30%,transparent);overflow:hidden;margin:12px 0 2px}.obar i{background:var(--bg)}.obar u{background:var(--bg);opacity:.5}
@@ -477,9 +478,10 @@ div.bf{cursor:default}.bf .bc{width:8px;height:34px;border-radius:4px;flex:none}
 <div class="tour" id="tour" hidden role="dialog" aria-modal="true" aria-label="Welcome tour"></div>
 <input id="imp" type="file" accept=".json,application/json" class="hide" onchange="doImport(this)">
 <script>
-const VERSION='6.0.3',REL='Liquid 1.0.3'; // VERSION is the number YAK uses to check for updates and stamp files. REL is the release name people see: dev builds are Ethereal 0.1.0, main starts at Ethereal 1.0.0, then 1.0.1 for fixes and 1.1.0 for features.
+const VERSION='6.1.0',REL='Liquid 1.1.0'; // VERSION is the number YAK uses to check for updates and stamp files. REL is the release name people see: dev builds are Ethereal 0.1.0, main starts at Ethereal 1.0.0, then 1.0.1 for fixes and 1.1.0 for features.
 // Versioning: MAJOR = breaking changes to saved data or layout, MINOR = new features, PATCH = fixes and tweaks. Add newest entry first, with at most three short bullet points (n).
 const CHANGELOG=[
+{v:'6.1.0',r:'Liquid 1.1.0',d:'19 Dec 2026',n:['Housemates can pay in advance, in the month or in arrears: set it under Pays for on Paid back','Due dates, overdue flags, what you are owed and reminders follow each housemate\'s timing']},
 {v:'6.0.3',r:'Liquid 1.0.3',d:'19 Dec 2026',n:['Copyright notice added: YAK is © 2026 Jake James, all rights reserved']},
 {v:'6.0.2',r:'Liquid 1.0.2',d:'14 Dec 2026',n:['Bills with no date now show as a list on Payments, one row each','Tap a row to open the bill and add its date']},
 {v:'6.0.1',r:'Liquid 1.0.1',d:'11 Dec 2026',n:['Export and household pack files on iPhone save as one file: the share sheet no longer adds a separate text file']},
@@ -958,7 +960,7 @@ function hShareCard(c,ro){const h=S.home,bg=+h.budget||0,sh=c.share,rent=(+h.ren
  const parts=[[rent,RENTC]].concat(h.bills.map((b,i)=>[bShare(b,c),HCOL[i%HCOL.length]])).filter(x=>x[0]>0);
  return `<section class="glass lqs"><div class="lqst"><div><div class="cap">Your share each month</div><div class="amt">${gbp(sh)}</div>${ro||c.p<2?'':`<div class="cap">of ${gbp(c.total)} household total each month</div>`}</div>${pill}</div>${parts.length?`<div class="shb" aria-hidden="true">${parts.map(x=>`<i style="width:${(x[0]/Math.max(.01,sh)*100).toFixed(1)}%;background:${x[1]}"></i>`).join('')}</div>`:''}</section>`}
 function owedNow(c){let o=0,out=0;const who=new Set();if(!(c.p>1&&S.me.fromAcct==='yes')||HM())return {o,out,who};
- payMonths().forEach(k=>{for(let i=0;i<nOf(k,c);i++){const x=pst(k,i,c);out+=x.out;if(x.st==='over'){o+=x.out;who.add(mn(i))}}});return {o:rd2(o),out:rd2(out),who}}
+ payMonths().forEach(k=>{for(const i of payIx(k,c)){const x=pst(k,i,c);out+=x.out;if(x.st==='over'){o+=x.out;who.add(mn(i))}}});return {o:rd2(o),out:rd2(out),who}}
 function hOwedRow(c){if(!(c.p>1&&S.me.fromAcct==='yes'))return '';const {o,out,who}=owedNow(c);
  return `<button class="card lqrow" onclick="tab('pay')">${ico('pay')}<span><b>Owed to you ${gbp(out)}</b><small class="${o>.005?'bad':'good'}">${o>.005?gbp(o)+' overdue'+(who.size?' · '+esc([...who].join(', ')):''):'Nothing overdue'}</small></span>${ico('chev')}</button>`}
 function hRows(c,ro){const h=S.home,rows=[];const td=new Date().getDate();
@@ -1063,10 +1065,16 @@ const kd=(k,day)=>new Date(+k.slice(0,4),+k.slice(5)-1,day==null?1:day);
 const pml=k=>kd(k).toLocaleString('en-GB',{month:'long',year:'numeric'});
 const sdm=d=>d.toLocaleDateString('en-GB',{day:'numeric',month:'short'});
 const mate=i=>S.pay.mates[i]||{n:'',d:1};
+/* When a housemate pays (Liquid 1.1): mate.w 'adv' pays for a month during the month before, 'arr' during the month after, absent pays during the month itself. */
+const wOf=m=>m&&m.w==='adv'?-1:m&&m.w==='arr'?1:0;
+const mOff=i=>wOf(mate(i));
+const ymAdd=(k,n)=>ymk(new Date(+k.slice(0,4),+k.slice(5)-1+n,1));
+const payIx=(k,c)=>{const cur=ymk(new Date());return Array.from({length:nOf(k,c)},(_,i)=>i).filter(i=>k<=cur||mOff(i)<0)};
 const mn=i=>mate(i).n||'Housemate '+(i+1);
 const nOf=(k,c)=>{const r=S.pay.m[k];return r&&r.n!=null?r.n:c.p-1};
 const dueOf=(k,c)=>{const r=S.pay.m[k];return r&&r.due!=null?r.due:rd2(c.share)};
-function payMonths(){const o=[],cur=ymk(new Date());let k=S.pay.start||cur;if(k>cur)k=cur;for(let g=0;g<240;g++){o.push(k);if(k===cur)break;k=ymk(kd(k,32))}return o.reverse()}
+function payMonths(){const o=[],cur=ymk(new Date());let k=S.pay.start||cur;if(k>cur)k=cur;for(let g=0;g<240;g++){o.push(k);if(k===cur)break;k=ymk(kd(k,32))}
+ if(S.pay.mates.slice(0,Math.max(0,Math.round(+S.home.people||1)-1)).some(m=>wOf(m)<0))o.push(ymAdd(cur,1));return o.reverse()}
 function paySync(c){const P=S.pay,cur=ymk(new Date());let ch=false;
  if(!P.start||P.start>cur){P.start=cur;ch=true}
  const ms=payMonths();
@@ -1074,17 +1082,19 @@ function paySync(c){const P=S.pay,cur=ymk(new Date());let ch=false;
  const N=Math.max(c.p-1,...ms.map(k=>nOf(k,c))),d0=Math.min(31,Math.max(1,parseInt(S.home.rentDate)||1));
  while(P.mates.length<N){P.mates.push({n:'Housemate '+(P.mates.length+1),d:d0});S.upd['pay.mates.'+(P.mates.length-1)+'.d']=iso();ch=true}
  if(ch)save(true);return N}
-function pst(k,i,c){const r=S.pay.m[k]||{},due=dueOf(k,c),paid=+(r.p||[])[i]||0,out=Math.max(0,rd2(due-paid)),end=kd(k,32);end.setDate(0);
- const day=Math.min(+mate(i).d||1,end.getDate()),late=Date.now()>=kd(k,day+1).getTime();
- return{due,paid,out,dt:kd(k,day),st:due<.005?'none':out<.005?'paid':late?'over':paid>0?'part':'due'}}
+function pst(k,i,c){const r=S.pay.m[k]||{},due=dueOf(k,c),paid=+(r.p||[])[i]||0,out=Math.max(0,rd2(due-paid)),pk=ymAdd(k,mOff(i)),end=kd(pk,32);end.setDate(0);
+ const day=Math.min(+mate(i).d||1,end.getDate()),late=Date.now()>=kd(pk,day+1).getTime();
+ return{due,paid,out,dt:kd(pk,day),st:due<.005?'none':out<.005?'paid':late?'over':paid>0?'part':'due'}}
 function ppill(st,dt){return st==='paid'?'<span class="pill paid">Paid</span>':st==='over'?'<span class="pill over">Overdue</span>':st==='part'?'<span class="pill part">Part paid</span>':st==='none'?'<span class="pill ok">Nothing owed</span>':'<span class="pill ok">Due'+(dt?' '+sdm(dt):'')+'</span>'}
 const worst=a=>a.includes('over')?'over':a.every(s=>s==='none')?'none':a.every(s=>s==='paid'||s==='none')?'paid':a.includes('part')||a.includes('paid')?'part':'due';
 function paySet(k,i,val){const r=S.pay.m[k]=S.pay.m[k]||{p:[]};r.p=r.p||[];const old=+r.p[i]||0,n=Math.max(0,rd2(val));if(Math.abs(old-n)<.005)return false;
  r.p[i]=n;(r.t=r.t||[])[i]=iso();logc({k:'chg',p:'pay.m.'+k+'.'+i,l:mn(i)+': paid for '+pml(k),f:'money',o:old,n});return true}
 function payAmt(k,i,v){if(paySet(k,i,parseFloat(v)||0))save();rr()}
 function payTick(k,i){const s=pst(k,i,calc());if(s.st==='none')return;if(paySet(k,i,s.st==='paid'?0:s.due))save();render()}
-function payAll(k){const c=calc(),ss=Array.from({length:nOf(k,c)},(_,i)=>pst(k,i,c)),all=ss.every(s=>s.st==='paid'||s.st==='none');let ch=false;
- ss.forEach((s,i)=>{if(s.st==='none')return;if(all)ch=paySet(k,i,0)||ch;else if(s.st!=='paid')ch=paySet(k,i,s.due)||ch});if(ch)save();render()}
+function payAll(k){const c=calc(),ix=payIx(k,c),ss=ix.map(i=>pst(k,i,c)),all=ss.every(s=>s.st==='paid'||s.st==='none');let ch=false;
+ ss.forEach((s,j)=>{const i=ix[j];if(s.st==='none')return;if(all)ch=paySet(k,i,0)||ch;else if(s.st!=='paid')ch=paySet(k,i,s.due)||ch});if(ch)save();render()}
+const WL={adv:'In advance (next month)','':'In the month',arr:'In arrears (last month)'};
+function mateW(i,v){const m=S.pay.mates[i];if(!m||!Object.hasOwn(WL,v))return;const o=m.w==='adv'||m.w==='arr'?m.w:'';if(o===v)return;if(v)m.w=v;else delete m.w;S.upd=S.upd||{};S.upd['pay.mates.'+i+'.w']=iso();logc({k:'chg',p:'pay.mates.'+i+'.w',l:mn(i)+': pays for',f:'text',o:WL[o],n:WL[v]});save();render()}
 function payBack(){const k=ymk(kd(S.pay.start||ymk(new Date()),0));S.pay.start=k;logc({k:'add',l:'Added a month to Payments',x:pml(k)});save();render()}
 function payDrop(){const ms=payMonths();if(ms.length<2)return;const k=ms[ms.length-1];delete S.pay.m[k];S.pay.start=ms[ms.length-2];logc({k:'del',l:'Removed a month from Payments',x:pml(k)});save();render()}
 let PSEG='bills';
@@ -1123,12 +1133,12 @@ function outCard(c){const {o,D,U,P,T,F,mname,tot,paid,tA,left,pc,nx,done}=outSum
 function payPageMates(c,N){
  if(!N)return `<div class="card ask"><b>No housemates yet</b><p class="lbl">Payments tracks what the other people in your household owe you each month. Set People in household to 2 or more on the House tab and they will appear here.</p><button class="btn" onclick="tab('home')">Go to House</button></div>`;
  if(S.me.fromAcct===null)return `<div class="card ask"><b>Do all the household bills come out of your account?</b><p class="lbl">Payments tracks what your housemates pay you back. Say yes if you pay the bills and the others pay you back. Say no if they are collected separately: Payments is then not needed and is hidden.</p><div class="bar"><button class="btn" onclick="ask('yes')">Yes, from my account</button><button class="btn" onclick="ask('no')">No, collected separately</button></div></div>`;
- const ms=payMonths(),cur=ms[0],first=ms[ms.length-1],now=c.p-1,GG='class="grid gg" style="grid-template-columns:repeat(auto-fill,minmax(290px,1fr))"';
+ const ms=payMonths(),cur=ymk(new Date()),first=ms[ms.length-1],now=c.p-1,GG='class="grid gg" style="grid-template-columns:repeat(auto-fill,minmax(290px,1fr))"';
  const T=Array.from({length:N},()=>({due:0,paid:0,out:0,ov:0,sts:[],cs:null}));
  let cOut=0,cPaid=0,cTot=0,cSt='none';
- const cards=ms.map(k=>{const n=nOf(k,c),due=dueOf(k,c),sts=[];let mp=0,mo=0;
-  const rows=Array.from({length:n},(_,i)=>{const s=pst(k,i,c),t=T[i],nm=esc(mn(i));
-   t.due+=s.due;t.paid+=Math.min(s.paid,s.due);t.out+=s.out;if(s.st==='over')t.ov+=s.out;t.sts.push(s.st);if(k===cur)t.cs=s;
+ const cards=ms.map(k=>{const ix=payIx(k,c),n=ix.length,due=dueOf(k,c),sts=[];let mp=0,mo=0;
+  const rows=ix.map(i=>{const s=pst(k,i,c),t=T[i],nm=esc(mn(i));
+   t.due+=s.due;t.paid+=Math.min(s.paid,s.due);t.out+=s.out;if(s.st==='over')t.ov+=s.out;t.sts.push(s.st);if(ymAdd(k,mOff(i))===cur||(k===cur&&!t.cs))t.cs=s;
    mp+=s.paid;mo+=s.out;sts.push(s.st);
    return `<div class="pr"><div class="ph"><b>${nm}</b>${ppill(s.st,s.dt)}</div>
    <div class="prg"><span class="mny"><span class="cur">£</span><input class="num" type="number" inputmode="decimal" step="any" min="0" data-k="pay.m.${k}.${i}" value="${s.paid||''}" placeholder="0.00" onchange="payAmt('${k}',${i},this.value)" aria-label="Amount paid by ${nm} for ${pml(k)}"></span><button type="button" class="tk${s.st==='paid'?' on':''}" aria-pressed="${s.st==='paid'}" onclick="payTick('${k}',${i})" aria-label="${nm} paid in full for ${pml(k)}"${s.st==='none'?' disabled':''}><i>✓</i>Paid in full</button></div>
@@ -1144,6 +1154,7 @@ function payPageMates(c,N){
   return `<div class="card"><div class="ph"><input class="hn" data-k="pay.mates.${i}.n" value="${esc(m.n)}" placeholder="Housemate ${i+1}" onchange="set('pay.mates.${i}.n',this.value)" aria-label="Housemate ${i+1} name">${ppill(st,t.cs&&t.cs.dt)}</div>
   <div class="big" style="color:${t.ov>.005?'var(--bad)':'inherit'}">${gbp(t.out)}</div><div class="lbl">owed to you across all months${t.ov>.005?' ('+gbp(t.ov)+' overdue)':''}</div>
   <div class="hmr"><span><b>Payment day</b><small class="ut">Day of each month they pay by</small></span><span class="mny st pd"><input class="num" type="number" inputmode="numeric" min="1" max="31" data-k="pay.mates.${i}.d" value="${m.d}" onchange="set('pay.mates.${i}.d',this.value,1)" aria-label="Payment day of the month for ${esc(mn(i))}"><button type="button" class="sb l" onclick="stp('pay.mates.${i}.d',-1)" aria-label="Earlier payment day for ${esc(mn(i))}"${m.d<=1?' disabled':''}>−</button><button type="button" class="sb r" onclick="stp('pay.mates.${i}.d',1)" aria-label="Later payment day for ${esc(mn(i))}"${m.d>=31?' disabled':''}>+</button></span></div>
+  <div class="hmr hmw"><span><b>Pays for</b><small class="ut">${['Next month','This month','Last month'][wOf(m)+1]}, on day ${m.d} of each month</small></span><span class="seg2" role="group" aria-label="Which month ${esc(mn(i))} pays for">${[['adv','Advance'],['','In month'],['arr','Arrears']].map(x=>`<button type="button" class="${(m.w==='adv'||m.w==='arr'?m.w:'')===x[0]?'on':''}" aria-pressed="${(m.w==='adv'||m.w==='arr'?m.w:'')===x[0]}" onclick="mateW(${i},'${x[0]}')">${x[1]}</button>`).join('')}</span></div>
   <small>Paid ${gbp(t.paid)} of ${gbp(t.due)} owed since ${pml(first)}${i>=now?'. No longer in the household':''}</small></div>`}).join('');
  const kc=(l,v,sub,cls)=>`<div class="card ${cls||''}"><div class="lbl">${l}</div><div class="big">${v}</div><small class="ut">${sub}</small></div>`;
  const ovN=T.map((t,i)=>t.ov>.005?esc(mn(i)):'').filter(Boolean);
@@ -1360,7 +1371,7 @@ function sLo(){const d=SDN;if(!d)return;
  SDC.forEach((x,j)=>{const e=document.getElementById('ss'+j);if(e){e.classList.remove('on','dim')}});
  const m=document.getElementById('smid');if(m)m.innerHTML=d.mid}
 function payTile(c){if(c.p<2||S.me.fromAcct!=='yes')return '';
- let ov=0,out=0;payMonths().forEach(k=>{for(let i=0;i<nOf(k,c);i++){const s=pst(k,i,c);out+=s.out;if(s.st==='over')ov+=s.out}});
+ let ov=0,out=0;payMonths().forEach(k=>{for(const i of payIx(k,c)){const s=pst(k,i,c);out+=s.out;if(s.st==='over')ov+=s.out}});
  if(ov>.005)return card('Payments overdue',gbp(ov),'warn gpay');
  if(out>.005)return card('Payments · '+gbp(out)+' still to come','Nothing overdue','gpay');
  return `<div class="card good gpay"><div class="lbl">Payments</div><div class="big">Payments up to date</div></div>`}
@@ -1426,7 +1437,7 @@ function pdSet(d){const o=payDay();if(d===o)return;if(d)S.me.payday=d;else delet
 function lqComing(c){const m=outSum(c),U=[...m.T,...m.F].slice(0,8);if(!U.length)return '';const mx=Math.max(1,...U.map(x=>x.a));
  return `<h2>Coming up</h2><div class="lqup scroll">${U.map(x=>`<button class="card" onclick="tab('pay')"><span class="w${x.st==='today'||whenTxt(x.dt)==='Tomorrow'?' a':''}">${x.st==='today'?'Today':whenTxt(x.dt)}</span><b>${esc(x.n)}</b><em>${gbp(x.a)}</em><i style="width:${Math.max(14,x.a/mx*100).toFixed(0)}%" class="${x.w==='me'?'me':''}"></i></button>`).join('')}</div>`}
 function lqPayRow(c){const m=outSum(c);let l='',ov='';
- if(c.p>1&&S.me.fromAcct==='yes'){let o=0,out=0;payMonths().forEach(k=>{for(let i=0;i<nOf(k,c);i++){const s=pst(k,i,c);out+=s.out;if(s.st==='over')o+=s.out}});
+ if(c.p>1&&S.me.fromAcct==='yes'){let o=0,out=0;payMonths().forEach(k=>{for(const i of payIx(k,c)){const s=pst(k,i,c);out+=s.out;if(s.st==='over')o+=s.out}});
   l=out>.005?gbp(out)+' still to be paid back':'Everyone has paid you back';if(o>.005)ov=gbp(o)+' overdue'}
  else l=m.D.length?(m.done?'All paid for '+m.mname:gbp(m.left)+' of bills still to leave'):'Bills out this month';
  return `<button class="card lqrow" onclick="tab('pay')">${ico('pay')}<span><b>Payments</b><small>${l}${ov?' · <em>'+ov+'</em>':''}</small></span>${ico('chev')}</button>`}
@@ -1655,7 +1666,7 @@ function helpPage(){
  ${sec('Personal: what you can save',`<p>Tap <b>Monthly income</b> (after tax) and <b>Monthly spend allocated</b> to type them in; they save as you type. Add your own bills, such as phone, gym or insurance, with <b>+</b>.</p><p>The first question matters: <b>do all the household bills come out of your account?</b></p><ul><li><b>Yes:</b> you pay the full household bills and the others pay you back. Payments then shows what you are owed.</li><li><b>No, collected separately:</b> YAK only takes off your own share. Payments lists your share of each bill and your own bills, and there is nothing to be paid back.</li></ul><p>The ring chart shows where your pay goes, and <b>How it adds up</b> walks through the sum line by line.</p>`)}
  ${sec('The welcome tour',`<p>The first time YAK opens on a new phone, a short tour shows you round: Home, House, Personal, Payments (or Forecast), More and Export, highlighting each one in the tab bar. Housemates see their own version once they have joined. You can skip it, and take it again any time from <b>More</b> → <b>Take the tour</b>.</p>`)}
  ${sec('Payments: bills out',`<p><b>Bills out</b> shows what leaves your account this month and updates by itself from each bill's date taken. There is nothing to tick.</p><ul><li>If the house bills come out of your account, the card shows what is <b>leaving your account</b>, <b>your share</b> of it and what is <b>owed to you</b>. <b>Covering for housemates</b> is their part of what is still to go. Switch the list between <b>Full</b> amounts and <b>My share</b>.</li><li>If the bills are collected separately, it shows one figure: your share of each bill plus your own bills.</li><li>On the day a bill is taken it shows as <b>Leaving today</b>. Bills with no date are not counted until you add one.</li></ul>`)}
- ${sec('Payments: paid back',`<p>When the house bills come out of your account, <b>Paid back</b> tracks what each housemate owes you, month by month. Tap a person to mark them paid in full, type a part payment, or use <b>All paid in full</b>. Past months keep the share that applied at the time, and anything late is marked overdue.</p>`)}
+ ${sec('Payments: paid back',`<p>When the house bills come out of your account, <b>Paid back</b> tracks what each housemate owes you, month by month. Tap a person to mark them paid in full, type a part payment, or use <b>All paid in full</b>. Past months keep the share that applied at the time, and anything late is marked overdue.</p><p>Under each housemate, <b>Pays for</b> sets which month their payment covers: <b>Advance</b> (next month's share, so next month appears early), <b>In month</b> (this month's) or <b>Arrears</b> (last month's, so a month is not overdue until their payment day the month after).</p>`)}
  ${sec('Live sharing with housemates',`<p>If you manage the household bills, you can invite your housemates once and they then always see the latest bills, rent and budget in their own YAK, read only. There are no files to send.</p>
  <h3>If you manage the bills</h3>
  <ol><li>Set <b>People in household</b> on the House tab to the total number of people in the house, including you.</li>
@@ -1790,7 +1801,7 @@ function rmQueue(){if(!rmOn()||window.YAKDEMO)return;clearTimeout(RMT);RMT=setTi
 const ymdS=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 function rmMirror(){const c=calc(),h=S.home,n=new Date(),t0=new Date(n.getFullYear(),n.getMonth(),n.getDate()),today=ymdS(t0),ex=[],mk=i=>ymk(new Date(t0.getFullYear(),t0.getMonth()+i,1)),eve=(d,o)=>ymdS(new Date(d.getFullYear(),d.getMonth(),d.getDate()+o));
  if(DDON()&&+S.dd.a>0)for(let i=0;i<5;i++){const d=eve(ddDate(mk(i)),-1);if(d>=today)ex.push({d,k:'dd',t:'Direct debit tomorrow',b:gbp(+S.dd.a)+' to '+mgrN()+' leaves your account tomorrow.'})}
- if(!HM()&&S.me.fromAcct==='yes'&&c.p>1)for(let i=0;i<5;i++){const k=mk(i),mon=kd(k).toLocaleString('en-GB',{month:'long'});
+ if(!HM()&&S.me.fromAcct==='yes'&&c.p>1)for(let i=-1;i<5;i++){const k=mk(i),mon=kd(k).toLocaleString('en-GB',{month:'long'});
   for(let j=0;j<nOf(k,c);j++){const s=pst(k,j,c);if(s.out<.005)continue;const d=eve(s.dt,1);if(d>=today)ex.push({d,k:'pay',n:mn(j),a:s.out,mon,t:mn(j)+' has not paid for '+mon,b:gbp(s.out)+' was due on '+sdm(s.dt)+'.'})}}
  return{v:1,role:HM()?'hm':'mgr',full:!HM()&&S.me.fromAcct==='yes',skipDue:DDON(),extra:ex,sync:HH&&HH.sync?{id:HH.sync.id,k:HH.sync.k}:null,
   home:{bills:h.bills.map(b=>({n:b.n,a:+b.a||0,t:b.t,d:b.d||''})),rentTotal:+h.rentTotal||0,rentDate:h.rentDate||'',people:Math.max(1,+h.people||1)}}}
