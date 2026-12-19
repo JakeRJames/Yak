@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Jake James. All rights reserved. See LICENSE.
 // Deploys the YAK sync Worker. Run by .github/workflows/sync.yml, never by hand.
 // dev  -> yak-sync-dev (test data, and it also serves the dev build of YAK so it can be tried on a phone)
 // main -> yak-sync     (the live household data)

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 Jake James. All rights reserved. See LICENSE.
 """YAK release tool: bump every version field in one go, and check a release is complete.
 
 Usage

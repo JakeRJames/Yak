@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Jake James. All rights reserved. See LICENSE.
 // YAK sync (Ethereal). A postbox for one encrypted blob per household, plus bill reminders.
 // The phone encrypts the house bills before sending, so nothing readable is stored here.
 // GET  /h/<id>  -> {d, t}   anyone with the household id (it is useless without the key in the invite link)

@@ -1,8 +1,9 @@
 <!DOCTYPE html>
+<!-- YAK (Your Accounts Keeper). Copyright (c) 2026 Jake James. All rights reserved. See LICENSE. -->
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>YAK – Liquid 1.0.2</title>
-<meta name="version" content="6.0.2">
-<meta name="release" content="Liquid 1.0.2">
+<title>YAK – Liquid 1.0.3</title>
+<meta name="version" content="6.0.3">
+<meta name="release" content="Liquid 1.0.3">
 <meta name="apple-mobile-web-app-title" content="YAK"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#f0eee6"><script>try{var t=localStorage.getItem("yak.theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -476,9 +477,10 @@ div.bf{cursor:default}.bf .bc{width:8px;height:34px;border-radius:4px;flex:none}
 <div class="tour" id="tour" hidden role="dialog" aria-modal="true" aria-label="Welcome tour"></div>
 <input id="imp" type="file" accept=".json,application/json" class="hide" onchange="doImport(this)">
 <script>
-const VERSION='6.0.2',REL='Liquid 1.0.2'; // VERSION is the number YAK uses to check for updates and stamp files. REL is the release name people see: dev builds are Ethereal 0.1.0, main starts at Ethereal 1.0.0, then 1.0.1 for fixes and 1.1.0 for features.
+const VERSION='6.0.3',REL='Liquid 1.0.3'; // VERSION is the number YAK uses to check for updates and stamp files. REL is the release name people see: dev builds are Ethereal 0.1.0, main starts at Ethereal 1.0.0, then 1.0.1 for fixes and 1.1.0 for features.
 // Versioning: MAJOR = breaking changes to saved data or layout, MINOR = new features, PATCH = fixes and tweaks. Add newest entry first, with at most three short bullet points (n).
 const CHANGELOG=[
+{v:'6.0.3',r:'Liquid 1.0.3',d:'19 Dec 2026',n:['Copyright notice added: YAK is © 2026 Jake James, all rights reserved']},
 {v:'6.0.2',r:'Liquid 1.0.2',d:'14 Dec 2026',n:['Bills with no date now show as a list on Payments, one row each','Tap a row to open the bill and add its date']},
 {v:'6.0.1',r:'Liquid 1.0.1',d:'11 Dec 2026',n:['Export and household pack files on iPhone save as one file: the share sheet no longer adds a separate text file']},
 {v:'6.0.0',r:'Liquid 1.0.0',d:'11 Dec 2026',n:['Liquid redesign: new light and dark look, Liquid Glass tab bar, More page, swipe between tabs, Ask YAK answered on your phone','Home graph of what is left to pay with Free till payday; House and Personal edit in sheets that save as you type, with swipe to delete and Undo','Payments shows what leaves your account, your share and what you are owed; Timeline brings Past and the next 12 months together']},
@@ -2263,7 +2265,8 @@ function render(){
  const c=calc(),PN=HM()?0:paySync(c);if(DDON())ddSync(c);
  navSync();hxSync();sxSync();
  document.getElementById('app').innerHTML=banner()+(['fc','hist','sim','log','help'].includes(S.tab)?`<button class="backl" onclick="tab('more')">${ico('back')}More</button>`:'')+(TITLES[tkey()]?`<h2 class="ptitle">${S.tab==='me'&&nm()?esc(nm())+'\'s Personal Finances':TITLES[tkey()]}</h2>`:'')+(S.tab==='dash'?(HM()?hmDash(c):dash(c)):S.tab==='home'?(HM()?hmHouse(c):home(c)):S.tab==='pay'?(HM()&&DDON()?hmPayPage(c):payPage(c,PN)):S.tab==='fc'?tlHead('fc')+(noInc()||fc(c)):S.tab==='sim'?(noInc()||simPage(c)):S.tab==='hist'?tlHead('hist')+(noInc()||hist(c)):S.tab==='more'?morePage():S.tab==='log'?logPage():S.tab==='help'?helpPage():me(c))+`<p style="margin-top:30px"><small>Saved automatically in this browser. </small><span class="foot-acts"><button class="ghost" style="color:var(--acc)" onclick="openImport()">Import latest data</button><button class="ghost" onclick="reset()">Reset to starting values</button><br><button class="ghost" style="color:var(--acc)" onclick="checkUpdate()">Check for updates</button></span> <small>${UPD}</small></p>
- <details><summary onclick="admTap()"><small>${REL}: version history</small></summary><table class="sum" style="margin-top:8px">${CHANGELOG.map(x=>`<tr><td><b>${x.r||'v'+x.v}</b> <small>${x.d}</small></td><td style="text-align:left"><ul style="margin:0;padding-left:18px">${x.n.map(t=>'<li>'+esc(t)+'</li>').join('')}</ul></td></tr>`).join('')}</table></details>`;
+ <details><summary onclick="admTap()"><small>${REL}: version history</small></summary><table class="sum" style="margin-top:8px">${CHANGELOG.map(x=>`<tr><td><b>${x.r||'v'+x.v}</b> <small>${x.d}</small></td><td style="text-align:left"><ul style="margin:0;padding-left:18px">${x.n.map(t=>'<li>'+esc(t)+'</li>').join('')}</ul></td></tr>`).join('')}</table></details>
+ <p class="copy"><small>&copy; 2026 Jake James. YAK is not licensed for reuse. All rights reserved.</small></p>`;
  if(S.tab==='sim')simDraw(PLAY);
  if(S.tab==='dash'&&!HM())lqPaint();
  if(PLAY)countUp();
