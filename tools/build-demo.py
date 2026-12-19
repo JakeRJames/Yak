@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Jake James. All rights reserved. See LICENSE.
 """Build the YAK demo page from the current index.html.
 
 Usage: python3 tools/build-demo.py [output_dir]   (default: a yak-demo folder next to the repo)
