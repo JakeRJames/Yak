@@ -41,3 +41,13 @@ def test_back_to_more(open_app):
     app.page.click('.backl')
     assert app.js('S.tab') == 'more'
     app.no_errors()
+
+
+def test_notice_gives_no_attack_hints(open_app):
+    """Liquid 1.2.1: no how-to for getting round the lock, and no promise to act on requests (a social engineering route)."""
+    app = open_app(data=household(tab='privacy'))
+    app.js('document.querySelectorAll(".hp details").forEach(d=>d.open=true)')
+    t = app.text()
+    assert 'reload' not in t.lower() and 'Ask Jake' not in t
+    assert 'Watch out for scams' in t
+    app.no_errors()
